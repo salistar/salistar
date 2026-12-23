@@ -2,15 +2,15 @@
  "slug": "powershell",
  "name": "PowerShell",
  "category": "Langages / Scripting",
- "role": "PowerShell est le shell et langage d'automatisation oriente objet de Microsoft, multiplateforme depuis PowerShell 7 (Core). Contrairement aux shells texte, le pipeline transporte des objets .NET typés, ce qui rend le traitement de donnees, l'administration Windows/Active Directory, l'automatisation cloud (Az/AWS.Tools) et les workflows multi-OS particulierement robustes et expressifs — un atout pour les environnements de test et l'exploitation heterogene.",
+ "role": "PowerShell est le shell et langage d'automatisation orienté objet de Microsoft, multiplateforme depuis PowerShell 7 (Core). Contrairement aux shells texte, le pipeline transporte des objets .NET typés, ce qui rend le traitement de données, l'administration Windows/Active Directory, l'automatisation cloud (Az/AWS.Tools) et les workflows multi-OS particulièrement robustes et expressifs — un atout pour les environnements de test et l'exploitation hétérogène.",
  "commands": [
   {
    "cmd": "$ErrorActionPreference='Stop'",
-   "desc": "Echec rapide sur erreur"
+   "desc": "Échec rapide sur erreur"
   },
   {
    "cmd": "Set-StrictMode -Version Latest",
-   "desc": "Detecter variables/usages invalides"
+   "desc": "Détecter variables/usages invalides"
   },
   {
    "cmd": "Get-Help cmdlet -Full",
@@ -30,15 +30,15 @@
   },
   {
    "cmd": "$obj | ConvertTo-Json -Depth 10",
-   "desc": "Serialiser un objet"
+   "desc": "Sérialiser un objet"
   },
   {
    "cmd": "Get-Process | Where-Object CPU -gt 100",
-   "desc": "Pipeline objet filtre"
+   "desc": "Pipeline objet filtré"
   },
   {
    "cmd": "try { } catch { } finally { }",
-   "desc": "Gestion d'erreurs structuree"
+   "desc": "Gestion d'erreurs structurée"
   },
   {
    "cmd": "Install-Module Az -Scope CurrentUser",
@@ -46,7 +46,7 @@
   },
   {
    "cmd": "Invoke-Command -ComputerName n -ScriptBlock {}",
-   "desc": "Execution distante (remoting)"
+   "desc": "Exécution distante (remoting)"
   },
   {
    "cmd": "Start-Transcript -Path log.txt",
@@ -57,23 +57,23 @@
   {
    "slug": "fondamentaux",
    "title": "PowerShell : fondamentaux et architecture",
-   "subtitle": "Le modele mental indispensable pour exploiter PowerShell sans le subir",
+   "subtitle": "Le modèle mental indispensable pour exploiter PowerShell sans le subir",
    "blocks": [
     {
      "type": "lead",
-     "text": "Cet article pose les fondamentaux et l'architecture de PowerShell. Comprendre ces mecanismes est le prerequis pour l'exploiter de maniere fiable, et non comme une boite noire."
+     "text": "Cet article pose les fondamentaux et l'architecture de PowerShell. Comprendre ces mécanismes est le prérequis pour l'exploiter de manière fiable, et non comme une boîte noire."
     },
     {
      "type": "h2",
-     "text": "Role : que fait PowerShell ?"
+     "text": "Rôle : que fait PowerShell ?"
     },
     {
      "type": "p",
-     "text": "PowerShell est le shell et langage d'automatisation oriente objet de Microsoft, multiplateforme depuis PowerShell 7 (Core). Contrairement aux shells texte, le pipeline transporte des objets .NET typés, ce qui rend le traitement de donnees, l'administration Windows/Active Directory, l'automatisation cloud (Az/AWS.Tools) et les workflows multi-OS particulierement robustes et expressifs — un atout pour les environnements de test et l'exploitation heterogene."
+     "text": "PowerShell est le shell et langage d'automatisation orienté objet de Microsoft, multiplateforme depuis PowerShell 7 (Core). Contrairement aux shells texte, le pipeline transporte des objets .NET typés, ce qui rend le traitement de données, l'administration Windows/Active Directory, l'automatisation cloud (Az/AWS.Tools) et les workflows multi-OS particulièrement robustes et expressifs — un atout pour les environnements de test et l'exploitation hétérogène."
     },
     {
      "type": "p",
-     "text": "Cet article fait partie d'une serie de cinq consacree a PowerShell, abordant successivement les fondamentaux, l'installation, l'integration CI/CD, la production et le depannage. Chaque volet est autonome et orienté pratique d'ingenierie."
+     "text": "Cet article fait partie d'une série de cinq consacrée à PowerShell, abordant successivement les fondamentaux, l'installation, l'intégration CI/CD, la production et le dépannage. Chaque volet est autonome et orienté pratique d'ingénierie."
     },
     {
      "type": "h2",
@@ -81,59 +81,59 @@
     },
     {
      "type": "p",
-     "text": "Avant toute mise en oeuvre, il faut un modele mental correct de PowerShell. Les points suivants constituent la base sans laquelle l'outil reste une boite noire fragile."
+     "text": "Avant toute mise en œuvre, il faut un modèle mental correct de PowerShell. Les points suivants constituent la base sans laquelle l'outil reste une boîte noire fragile."
     },
     {
      "type": "p",
-     "text": "Pipeline d'objets .NET typés : pas de parsing de texte fragile — proprietes/methodes directement accessibles. En pratique, c'est un facteur direct de stabilite en production et de reduction du temps de diagnostic lorsqu'un incident survient. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "Pipeline d'objets .NET typés : pas de parsing de texte fragile — propriétés/méthodes directement accessibles. En pratique, c'est un facteur direct de stabilité en production et de réduction du temps de diagnostic lorsqu'un incident survient. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "p",
-     "text": "Cmdlets Verbe-Nom coherentes et decouvrables (Get-Help/Get-Command). Bien maitrise, cet aspect reduit les interventions manuelles et securise les cycles de deploiement, ce qui est precisement l'objectif d'une demarche DevOps mature. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "Cmdlets Verbe-Nom cohérentes et découvrables (Get-Help/Get-Command). Bien maîtrisé, cet aspect réduit les interventions manuelles et sécurise les cycles de déploiement, ce qui est précisément l'objectif d'une démarche DevOps mature. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "p",
-     "text": "$ErrorActionPreference='Stop' + try/catch = gestion d'erreurs deterministe (sinon erreurs non bloquantes). Ignore, il devient une source recurrente d'incidents difficiles a tracer, car la cause racine est souvent loin du symptome observe. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "$ErrorActionPreference='Stop' + try/catch = gestion d'erreurs déterministe (sinon erreurs non bloquantes). Ignoré, il devient une source récurrente d'incidents difficiles à tracer, car la cause racine est souvent loin du symptôme observé. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "Modules (PowerShell Gallery) pour cloud (Az, AWS.Tools), AD, etc. ; fonctions avancees ([CmdletBinding()]). C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-equipes ou la moindre divergence de configuration coute cher. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "Modules (PowerShell Gallery) pour cloud (Az, AWS.Tools), AD, etc. ; fonctions avancées ([CmdletBinding()]). C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-équipes où la moindre divergence de configuration coûte cher. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "Remoting (WinRM/SSH) pour l'orchestration multi-machines, y compris cross-OS avec PS7. Dans un contexte reglemente (bancaire / PCI DSS), c'est aussi une exigence d'auditabilite : ce qui n'est pas tracable n'est pas conforme. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "Remoting (WinRM/SSH) pour l'orchestration multi-machines, y compris cross-OS avec PS7. Dans un contexte réglementé (bancaire / PCI DSS), c'est aussi une exigence d'auditabilité : ce qui n'est pas traçable n'est pas conforme. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "p",
-     "text": "Pester pour les tests, PSScriptAnalyzer pour le lint — qualite as code. Ce point fait souvent la difference entre une plateforme que l'on subit et une plateforme que l'on pilote. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. L'effet est tangible sur le temps de mise en production et sur la qualite percue par les equipes de developpement. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "Pester pour les tests, PSScriptAnalyzer pour le lint — qualité as code. Ce point fait souvent la différence entre une plateforme que l'on subit et une plateforme que l'on pilote. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. L'effet est tangible sur le temps de mise en production et sur la qualité perçue par les équipes de développement. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "h2",
-     "text": "Pieges courants et depannage"
+     "text": "Pièges courants et dépannage"
     },
     {
      "type": "p",
-     "text": "La plupart des incidents proviennent d'un petit nombre d'erreurs recurrentes. Les reconnaitre tot fait gagner un temps considerable."
+     "text": "La plupart des incidents proviennent d'un petit nombre d'erreurs récurrentes. Les reconnaître tôt fait gagner un temps considérable."
     },
     {
      "type": "p",
-     "text": "Erreurs non bloquantes par defaut : definir ErrorActionPreference='Stop'. Le negliger revient a accumuler une dette technique invisible jusqu'au jour ou elle bloque une livraison critique. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "Erreurs non bloquantes par défaut : définir ErrorActionPreference='Stop'. Le négliger revient à accumuler une dette technique invisible jusqu'au jour où elle bloque une livraison critique. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "p",
-     "text": "Cibler 5.1 pour du nouveau code multiplateforme. Concretement, ce point conditionne la fiabilite et la reproductibilite de toute la chaine de livraison : un ecart ici se propage a l'ensemble des environnements. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "Cibler 5.1 pour du nouveau code multiplateforme. Concrètement, ce point conditionne la fiabilité et la reproductibilité de toute la chaîne de livraison : un écart ici se propage à l'ensemble des environnements. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "p",
-     "text": "Invoke-Expression sur input externe : injection. En pratique, c'est un facteur direct de stabilite en production et de reduction du temps de diagnostic lorsqu'un incident survient. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "Invoke-Expression sur input externe : injection. En pratique, c'est un facteur direct de stabilité en production et de réduction du temps de diagnostic lorsqu'un incident survient. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "Verbes non approuves nuisant a la decouvrabilite. Bien maitrise, cet aspect reduit les interventions manuelles et securise les cycles de deploiement, ce qui est precisement l'objectif d'une demarche DevOps mature. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "Verbes non approuvés nuisant à la découvrabilité. Bien maîtrisé, cet aspect réduit les interventions manuelles et sécurise les cycles de déploiement, ce qui est précisément l'objectif d'une démarche DevOps mature. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "Secrets passes en arguments visibles. Ignore, il devient une source recurrente d'incidents difficiles a tracer, car la cause racine est souvent loin du symptome observe. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "Secrets passés en arguments visibles. Ignoré, il devient une source récurrente d'incidents difficiles à tracer, car la cause racine est souvent loin du symptôme observé. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "h2",
@@ -141,11 +141,11 @@
     },
     {
      "type": "p",
-     "text": "L'automatisation du provisioning et de l'orchestration SSH multi-serveurs (12+ noeuds) ainsi que des outils internes haute performance se sont appuyes sur ce socle, fiabilisant l'exploitation a grande echelle. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable."
+     "text": "L'automatisation du provisioning et de l'orchestration SSH multi-serveurs (12+ nœuds) ainsi que des outils internes haute performance se sont appuyés sur ce socle, fiabilisant l'exploitation à grande échelle. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable."
     },
     {
      "type": "h2",
-     "text": "Synthese : bonnes pratiques"
+     "text": "Synthèse : bonnes pratiques"
     },
     {
      "type": "li",
@@ -153,7 +153,7 @@
     },
     {
      "type": "li",
-     "text": "Fonctions avancees, verbes approuves, comment-based help."
+     "text": "Fonctions avancées, verbes approuvés, comment-based help."
     },
     {
      "type": "li",
@@ -161,11 +161,11 @@
     },
     {
      "type": "li",
-     "text": "SecretManagement/Vault, remoting chiffre, moindre privilege."
+     "text": "SecretManagement/Vault, remoting chiffré, moindre privilège."
     },
     {
      "type": "li",
-     "text": "-WhatIf/-Confirm sur operations destructrices, modules versionnes."
+     "text": "-WhatIf/-Confirm sur opérations destructrices, modules versionnés."
     },
     {
      "type": "h2",
@@ -173,30 +173,30 @@
     },
     {
      "type": "p",
-     "text": "Maitriser PowerShell ne se limite pas a connaitre des commandes : il s'agit de l'integrer dans une demarche d'ingenierie reproductible, observable et securisee. Applique avec rigueur, PowerShell devient un levier mesurable de fiabilite et de velocite des cycles de livraison."
+     "text": "Maîtriser PowerShell ne se limite pas à connaître des commandes : il s'agit de l'intégrer dans une démarche d'ingénierie reproductible, observable et sécurisée. Appliqué avec rigueur, PowerShell devient un levier mesurable de fiabilité et de vélocité des cycles de livraison."
     }
    ]
   },
   {
    "slug": "installation",
-   "title": "Installer et configurer PowerShell (approche industrialisee)",
-   "subtitle": "Une mise en place reproductible, versionnee et prete pour la production",
+   "title": "Installer et configurer PowerShell (approche industrialisée)",
+   "subtitle": "Une mise en place reproductible, versionnée et prête pour la production",
    "blocks": [
     {
      "type": "lead",
-     "text": "Cet article detaille l'installation et la configuration de PowerShell selon une approche industrialisee : reproductible, versionnee et prete pour la production des le depart."
+     "text": "Cet article détaille l'installation et la configuration de PowerShell selon une approche industrialisée : reproductible, versionnée et prête pour la production dès le départ."
     },
     {
      "type": "h2",
-     "text": "Role : que fait PowerShell ?"
+     "text": "Rôle : que fait PowerShell ?"
     },
     {
      "type": "p",
-     "text": "PowerShell est le shell et langage d'automatisation oriente objet de Microsoft, multiplateforme depuis PowerShell 7 (Core). Contrairement aux shells texte, le pipeline transporte des objets .NET typés, ce qui rend le traitement de donnees, l'administration Windows/Active Directory, l'automatisation cloud (Az/AWS.Tools) et les workflows multi-OS particulierement robustes et expressifs — un atout pour les environnements de test et l'exploitation heterogene."
+     "text": "PowerShell est le shell et langage d'automatisation orienté objet de Microsoft, multiplateforme depuis PowerShell 7 (Core). Contrairement aux shells texte, le pipeline transporte des objets .NET typés, ce qui rend le traitement de données, l'administration Windows/Active Directory, l'automatisation cloud (Az/AWS.Tools) et les workflows multi-OS particulièrement robustes et expressifs — un atout pour les environnements de test et l'exploitation hétérogène."
     },
     {
      "type": "p",
-     "text": "Cet article fait partie d'une serie de cinq consacree a PowerShell, abordant successivement les fondamentaux, l'installation, l'integration CI/CD, la production et le depannage. Chaque volet est autonome et orienté pratique d'ingenierie."
+     "text": "Cet article fait partie d'une série de cinq consacrée à PowerShell, abordant successivement les fondamentaux, l'installation, l'intégration CI/CD, la production et le dépannage. Chaque volet est autonome et orienté pratique d'ingénierie."
     },
     {
      "type": "h2",
@@ -204,27 +204,27 @@
     },
     {
      "type": "p",
-     "text": "Une installation 'qui marche' ne suffit pas : viser des le depart une mise en place reproductible, versionnee et conforme aux contraintes de production."
+     "text": "Une installation 'qui marche' ne suffit pas : viser dès le départ une mise en place reproductible, versionnée et conforme aux contraintes de production."
     },
     {
      "type": "p",
-     "text": "PowerShell 7+ (multiplateforme) ; #requires -Version 7 et modules epingles via PSResourceGet. Bien maitrise, cet aspect reduit les interventions manuelles et securise les cycles de deploiement, ce qui est precisement l'objectif d'une demarche DevOps mature. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "PowerShell 7+ (multiplateforme) ; #requires -Version 7 et modules épinglés via PSResourceGet. Bien maîtrisé, cet aspect réduit les interventions manuelles et sécurise les cycles de déploiement, ce qui est précisément l'objectif d'une démarche DevOps mature. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "p",
-     "text": "Set-StrictMode + $ErrorActionPreference='Stop' en tete de tout script. Ignore, il devient une source recurrente d'incidents difficiles a tracer, car la cause racine est souvent loin du symptome observe. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "Set-StrictMode + $ErrorActionPreference='Stop' en tête de tout script. Ignoré, il devient une source récurrente d'incidents difficiles à tracer, car la cause racine est souvent loin du symptôme observé. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "Structurer en modules/fonctions avancees ; PSScriptAnalyzer + Pester en pre-commit. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-equipes ou la moindre divergence de configuration coute cher. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "Structurer en modules/fonctions avancées ; PSScriptAnalyzer + Pester en pre-commit. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-équipes où la moindre divergence de configuration coûte cher. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "Eviter Windows PowerShell 5.1 pour le nouveau code (limites, fin de vie fonctionnelle). Dans un contexte reglemente (bancaire / PCI DSS), c'est aussi une exigence d'auditabilite : ce qui n'est pas tracable n'est pas conforme. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "Éviter Windows PowerShell 5.1 pour le nouveau code (limites, fin de vie fonctionnelle). Dans un contexte réglementé (bancaire / PCI DSS), c'est aussi une exigence d'auditabilité : ce qui n'est pas traçable n'est pas conforme. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "p",
-     "text": "Conventions de verbes approuves (Get-Verb) et comment-based help. Ce point fait souvent la difference entre une plateforme que l'on subit et une plateforme que l'on pilote. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. L'effet est tangible sur le temps de mise en production et sur la qualite percue par les equipes de developpement. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "Conventions de verbes approuvés (Get-Verb) et comment-based help. Ce point fait souvent la différence entre une plateforme que l'on subit et une plateforme que l'on pilote. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. L'effet est tangible sur le temps de mise en production et sur la qualité perçue par les équipes de développement. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "h2",
@@ -232,42 +232,42 @@
     },
     {
      "type": "p",
-     "text": "Avant toute mise en oeuvre, il faut un modele mental correct de PowerShell. Les points suivants constituent la base sans laquelle l'outil reste une boite noire fragile."
+     "text": "Avant toute mise en œuvre, il faut un modèle mental correct de PowerShell. Les points suivants constituent la base sans laquelle l'outil reste une boîte noire fragile."
     },
     {
      "type": "p",
-     "text": "Pipeline d'objets .NET typés : pas de parsing de texte fragile — proprietes/methodes directement accessibles. Le negliger revient a accumuler une dette technique invisible jusqu'au jour ou elle bloque une livraison critique. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "Pipeline d'objets .NET typés : pas de parsing de texte fragile — propriétés/méthodes directement accessibles. Le négliger revient à accumuler une dette technique invisible jusqu'au jour où elle bloque une livraison critique. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "p",
-     "text": "Cmdlets Verbe-Nom coherentes et decouvrables (Get-Help/Get-Command). Concretement, ce point conditionne la fiabilite et la reproductibilite de toute la chaine de livraison : un ecart ici se propage a l'ensemble des environnements. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "Cmdlets Verbe-Nom cohérentes et découvrables (Get-Help/Get-Command). Concrètement, ce point conditionne la fiabilité et la reproductibilité de toute la chaîne de livraison : un écart ici se propage à l'ensemble des environnements. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "p",
-     "text": "$ErrorActionPreference='Stop' + try/catch = gestion d'erreurs deterministe (sinon erreurs non bloquantes). En pratique, c'est un facteur direct de stabilite en production et de reduction du temps de diagnostic lorsqu'un incident survient. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "$ErrorActionPreference='Stop' + try/catch = gestion d'erreurs déterministe (sinon erreurs non bloquantes). En pratique, c'est un facteur direct de stabilité en production et de réduction du temps de diagnostic lorsqu'un incident survient. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "Modules (PowerShell Gallery) pour cloud (Az, AWS.Tools), AD, etc. ; fonctions avancees ([CmdletBinding()]). Bien maitrise, cet aspect reduit les interventions manuelles et securise les cycles de deploiement, ce qui est precisement l'objectif d'une demarche DevOps mature. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "Modules (PowerShell Gallery) pour cloud (Az, AWS.Tools), AD, etc. ; fonctions avancées ([CmdletBinding()]). Bien maîtrisé, cet aspect réduit les interventions manuelles et sécurise les cycles de déploiement, ce qui est précisément l'objectif d'une démarche DevOps mature. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "h2",
-     "text": "Resume des commandes essentielles"
+     "text": "Résumé des commandes essentielles"
     },
     {
      "type": "p",
-     "text": "Aide-memoire operationnel des commandes et configurations les plus utilisees au quotidien. Chaque entree indique la commande puis son role."
+     "text": "Aide-mémoire opérationnel des commandes et configurations les plus utilisées au quotidien. Chaque entrée indique la commande puis son rôle."
     },
     {
      "type": "cmds",
      "items": [
       {
        "cmd": "$ErrorActionPreference='Stop'",
-       "desc": "Echec rapide sur erreur"
+       "desc": "Échec rapide sur erreur"
       },
       {
        "cmd": "Set-StrictMode -Version Latest",
-       "desc": "Detecter variables/usages invalides"
+       "desc": "Détecter variables/usages invalides"
       },
       {
        "cmd": "Get-Help cmdlet -Full",
@@ -287,15 +287,15 @@
       },
       {
        "cmd": "$obj | ConvertTo-Json -Depth 10",
-       "desc": "Serialiser un objet"
+       "desc": "Sérialiser un objet"
       },
       {
        "cmd": "Get-Process | Where-Object CPU -gt 100",
-       "desc": "Pipeline objet filtre"
+       "desc": "Pipeline objet filtré"
       },
       {
        "cmd": "try { } catch { } finally { }",
-       "desc": "Gestion d'erreurs structuree"
+       "desc": "Gestion d'erreurs structurée"
       },
       {
        "cmd": "Install-Module Az -Scope CurrentUser",
@@ -303,7 +303,7 @@
       },
       {
        "cmd": "Invoke-Command -ComputerName n -ScriptBlock {}",
-       "desc": "Execution distante (remoting)"
+       "desc": "Exécution distante (remoting)"
       },
       {
        "cmd": "Start-Transcript -Path log.txt",
@@ -317,11 +317,11 @@
     },
     {
      "type": "p",
-     "text": "L'automatisation du provisioning et de l'orchestration SSH multi-serveurs (12+ noeuds) ainsi que des outils internes haute performance se sont appuyes sur ce socle, fiabilisant l'exploitation a grande echelle. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree."
+     "text": "L'automatisation du provisioning et de l'orchestration SSH multi-serveurs (12+ nœuds) ainsi que des outils internes haute performance se sont appuyés sur ce socle, fiabilisant l'exploitation à grande échelle. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée."
     },
     {
      "type": "h2",
-     "text": "Synthese : bonnes pratiques"
+     "text": "Synthèse : bonnes pratiques"
     },
     {
      "type": "li",
@@ -329,7 +329,7 @@
     },
     {
      "type": "li",
-     "text": "Fonctions avancees, verbes approuves, comment-based help."
+     "text": "Fonctions avancées, verbes approuvés, comment-based help."
     },
     {
      "type": "li",
@@ -337,11 +337,11 @@
     },
     {
      "type": "li",
-     "text": "SecretManagement/Vault, remoting chiffre, moindre privilege."
+     "text": "SecretManagement/Vault, remoting chiffré, moindre privilège."
     },
     {
      "type": "li",
-     "text": "-WhatIf/-Confirm sur operations destructrices, modules versionnes."
+     "text": "-WhatIf/-Confirm sur opérations destructrices, modules versionnés."
     },
     {
      "type": "h2",
@@ -349,86 +349,86 @@
     },
     {
      "type": "p",
-     "text": "Maitriser PowerShell ne se limite pas a connaitre des commandes : il s'agit de l'integrer dans une demarche d'ingenierie reproductible, observable et securisee. Applique avec rigueur, PowerShell devient un levier mesurable de fiabilite et de velocite des cycles de livraison."
+     "text": "Maîtriser PowerShell ne se limite pas à connaître des commandes : il s'agit de l'intégrer dans une démarche d'ingénierie reproductible, observable et sécurisée. Appliqué avec rigueur, PowerShell devient un levier mesurable de fiabilité et de vélocité des cycles de livraison."
     }
    ]
   },
   {
    "slug": "cicd",
-   "title": "PowerShell dans une chaine CI/CD",
-   "subtitle": "Ou PowerShell intervient dans le pipeline, et comment le rendre fiable",
+   "title": "PowerShell dans une chaîne CI/CD",
+   "subtitle": "Où PowerShell intervient dans le pipeline, et comment le rendre fiable",
    "blocks": [
     {
      "type": "lead",
-     "text": "Cet article montre comment integrer PowerShell dans une chaine CI/CD : ou il intervient, comment le rendre fiable, et comment il accelere et securise la livraison."
+     "text": "Cet article montre comment intégrer PowerShell dans une chaîne CI/CD : où il intervient, comment le rendre fiable, et comment il accélère et sécurise la livraison."
     },
     {
      "type": "h2",
-     "text": "Role : que fait PowerShell ?"
+     "text": "Rôle : que fait PowerShell ?"
     },
     {
      "type": "p",
-     "text": "PowerShell est le shell et langage d'automatisation oriente objet de Microsoft, multiplateforme depuis PowerShell 7 (Core). Contrairement aux shells texte, le pipeline transporte des objets .NET typés, ce qui rend le traitement de donnees, l'administration Windows/Active Directory, l'automatisation cloud (Az/AWS.Tools) et les workflows multi-OS particulierement robustes et expressifs — un atout pour les environnements de test et l'exploitation heterogene."
+     "text": "PowerShell est le shell et langage d'automatisation orienté objet de Microsoft, multiplateforme depuis PowerShell 7 (Core). Contrairement aux shells texte, le pipeline transporte des objets .NET typés, ce qui rend le traitement de données, l'administration Windows/Active Directory, l'automatisation cloud (Az/AWS.Tools) et les workflows multi-OS particulièrement robustes et expressifs — un atout pour les environnements de test et l'exploitation hétérogène."
     },
     {
      "type": "p",
-     "text": "Cet article fait partie d'une serie de cinq consacree a PowerShell, abordant successivement les fondamentaux, l'installation, l'integration CI/CD, la production et le depannage. Chaque volet est autonome et orienté pratique d'ingenierie."
+     "text": "Cet article fait partie d'une série de cinq consacrée à PowerShell, abordant successivement les fondamentaux, l'installation, l'intégration CI/CD, la production et le dépannage. Chaque volet est autonome et orienté pratique d'ingénierie."
     },
     {
      "type": "h2",
-     "text": "Integration CI/CD et automatisation"
+     "text": "Intégration CI/CD et automatisation"
     },
     {
      "type": "p",
-     "text": "L'interet de PowerShell se revele pleinement une fois integre a un pipeline automatise. Voici comment l'y inserer de maniere fiable."
+     "text": "L'intérêt de PowerShell se révèle pleinement une fois intégré à un pipeline automatisé. Voici comment l'y insérer de manière fiable."
     },
     {
      "type": "p",
-     "text": "Pipeline : Invoke-ScriptAnalyzer -> Invoke-Pester -CI -> packaging module -> publication. Ignore, il devient une source recurrente d'incidents difficiles a tracer, car la cause racine est souvent loin du symptome observe. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "Pipeline : Invoke-ScriptAnalyzer -> Invoke-Pester -CI -> packaging module -> publication. Ignoré, il devient une source récurrente d'incidents difficiles à tracer, car la cause racine est souvent loin du symptôme observé. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "Scripts d'automatisation multi-OS (PS7) reutilises entre environnements de test. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-equipes ou la moindre divergence de configuration coute cher. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "Scripts d'automatisation multi-OS (PS7) réutilisés entre environnements de test. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-équipes où la moindre divergence de configuration coûte cher. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "Az/AWS modules pour l'automatisation cloud pilotee par le pipeline. Dans un contexte reglemente (bancaire / PCI DSS), c'est aussi une exigence d'auditabilite : ce qui n'est pas tracable n'est pas conforme. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "Az/AWS modules pour l'automatisation cloud pilotée par le pipeline. Dans un contexte réglementé (bancaire / PCI DSS), c'est aussi une exigence d'auditabilité : ce qui n'est pas traçable n'est pas conforme. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "p",
-     "text": "Sortie objet -> JSON pour chainer avec d'autres etapes/outils. Ce point fait souvent la difference entre une plateforme que l'on subit et une plateforme que l'on pilote. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. L'effet est tangible sur le temps de mise en production et sur la qualite percue par les equipes de developpement. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "Sortie objet -> JSON pour chaîner avec d'autres étapes/outils. Ce point fait souvent la différence entre une plateforme que l'on subit et une plateforme que l'on pilote. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. L'effet est tangible sur le temps de mise en production et sur la qualité perçue par les équipes de développement. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "p",
-     "text": "Echec du job sur warning d'analyzer pour garantir la qualite. Le negliger revient a accumuler une dette technique invisible jusqu'au jour ou elle bloque une livraison critique. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "Échec du job sur warning d'analyzer pour garantir la qualité. Le négliger revient à accumuler une dette technique invisible jusqu'au jour où elle bloque une livraison critique. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "h2",
-     "text": "Bonnes pratiques eprouvees"
+     "text": "Bonnes pratiques éprouvées"
     },
     {
      "type": "p",
-     "text": "Ces principes condensent l'experience operationnelle : ils ne sont pas theoriques mais issus de ce qui evite reellement les incidents."
+     "text": "Ces principes condensent l'expérience opérationnelle : ils ne sont pas théoriques mais issus de ce qui évite réellement les incidents."
     },
     {
      "type": "p",
-     "text": "PS7+, StrictMode + ErrorAction Stop + try/catch. Concretement, ce point conditionne la fiabilite et la reproductibilite de toute la chaine de livraison : un ecart ici se propage a l'ensemble des environnements. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "PS7+, StrictMode + ErrorAction Stop + try/catch. Concrètement, ce point conditionne la fiabilité et la reproductibilité de toute la chaîne de livraison : un écart ici se propage à l'ensemble des environnements. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "p",
-     "text": "Fonctions avancees, verbes approuves, comment-based help. En pratique, c'est un facteur direct de stabilite en production et de reduction du temps de diagnostic lorsqu'un incident survient. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "Fonctions avancées, verbes approuvés, comment-based help. En pratique, c'est un facteur direct de stabilité en production et de réduction du temps de diagnostic lorsqu'un incident survient. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "Pester + PSScriptAnalyzer en CI. Bien maitrise, cet aspect reduit les interventions manuelles et securise les cycles de deploiement, ce qui est precisement l'objectif d'une demarche DevOps mature. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "Pester + PSScriptAnalyzer en CI. Bien maîtrisé, cet aspect réduit les interventions manuelles et sécurise les cycles de déploiement, ce qui est précisément l'objectif d'une démarche DevOps mature. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "SecretManagement/Vault, remoting chiffre, moindre privilege. Ignore, il devient une source recurrente d'incidents difficiles a tracer, car la cause racine est souvent loin du symptome observe. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "SecretManagement/Vault, remoting chiffré, moindre privilège. Ignoré, il devient une source récurrente d'incidents difficiles à tracer, car la cause racine est souvent loin du symptôme observé. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "p",
-     "text": "-WhatIf/-Confirm sur operations destructrices, modules versionnes. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-equipes ou la moindre divergence de configuration coute cher. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "-WhatIf/-Confirm sur opérations destructrices, modules versionnés. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-équipes où la moindre divergence de configuration coûte cher. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "h2",
@@ -436,11 +436,11 @@
     },
     {
      "type": "p",
-     "text": "L'automatisation du provisioning et de l'orchestration SSH multi-serveurs (12+ noeuds) ainsi que des outils internes haute performance se sont appuyes sur ce socle, fiabilisant l'exploitation a grande echelle. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien."
+     "text": "L'automatisation du provisioning et de l'orchestration SSH multi-serveurs (12+ nœuds) ainsi que des outils internes haute performance se sont appuyés sur ce socle, fiabilisant l'exploitation à grande échelle. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien."
     },
     {
      "type": "h2",
-     "text": "Synthese : bonnes pratiques"
+     "text": "Synthèse : bonnes pratiques"
     },
     {
      "type": "li",
@@ -448,7 +448,7 @@
     },
     {
      "type": "li",
-     "text": "Fonctions avancees, verbes approuves, comment-based help."
+     "text": "Fonctions avancées, verbes approuvés, comment-based help."
     },
     {
      "type": "li",
@@ -456,11 +456,11 @@
     },
     {
      "type": "li",
-     "text": "SecretManagement/Vault, remoting chiffre, moindre privilege."
+     "text": "SecretManagement/Vault, remoting chiffré, moindre privilège."
     },
     {
      "type": "li",
-     "text": "-WhatIf/-Confirm sur operations destructrices, modules versionnes."
+     "text": "-WhatIf/-Confirm sur opérations destructrices, modules versionnés."
     },
     {
      "type": "h2",
@@ -468,86 +468,86 @@
     },
     {
      "type": "p",
-     "text": "Maitriser PowerShell ne se limite pas a connaitre des commandes : il s'agit de l'integrer dans une demarche d'ingenierie reproductible, observable et securisee. Applique avec rigueur, PowerShell devient un levier mesurable de fiabilite et de velocite des cycles de livraison."
+     "text": "Maîtriser PowerShell ne se limite pas à connaître des commandes : il s'agit de l'intégrer dans une démarche d'ingénierie reproductible, observable et sécurisée. Appliqué avec rigueur, PowerShell devient un levier mesurable de fiabilité et de vélocité des cycles de livraison."
     }
    ]
   },
   {
    "slug": "production",
-   "title": "PowerShell en production : scalabilite et securite",
-   "subtitle": "Haute disponibilite, mise a l'echelle et durcissement",
+   "title": "PowerShell en production : scalabilité et sécurité",
+   "subtitle": "Haute disponibilité, mise à l'échelle et durcissement",
    "blocks": [
     {
      "type": "lead",
-     "text": "Cet article traite de PowerShell en production : scalabilite, haute disponibilite et securite, avec les exigences propres aux environnements reglementes."
+     "text": "Cet article traite de PowerShell en production : scalabilité, haute disponibilité et sécurité, avec les exigences propres aux environnements réglementés."
     },
     {
      "type": "h2",
-     "text": "Role : que fait PowerShell ?"
+     "text": "Rôle : que fait PowerShell ?"
     },
     {
      "type": "p",
-     "text": "PowerShell est le shell et langage d'automatisation oriente objet de Microsoft, multiplateforme depuis PowerShell 7 (Core). Contrairement aux shells texte, le pipeline transporte des objets .NET typés, ce qui rend le traitement de donnees, l'administration Windows/Active Directory, l'automatisation cloud (Az/AWS.Tools) et les workflows multi-OS particulierement robustes et expressifs — un atout pour les environnements de test et l'exploitation heterogene."
+     "text": "PowerShell est le shell et langage d'automatisation orienté objet de Microsoft, multiplateforme depuis PowerShell 7 (Core). Contrairement aux shells texte, le pipeline transporte des objets .NET typés, ce qui rend le traitement de données, l'administration Windows/Active Directory, l'automatisation cloud (Az/AWS.Tools) et les workflows multi-OS particulièrement robustes et expressifs — un atout pour les environnements de test et l'exploitation hétérogène."
     },
     {
      "type": "p",
-     "text": "Cet article fait partie d'une serie de cinq consacree a PowerShell, abordant successivement les fondamentaux, l'installation, l'integration CI/CD, la production et le depannage. Chaque volet est autonome et orienté pratique d'ingenierie."
+     "text": "Cet article fait partie d'une série de cinq consacrée à PowerShell, abordant successivement les fondamentaux, l'installation, l'intégration CI/CD, la production et le dépannage. Chaque volet est autonome et orienté pratique d'ingénierie."
     },
     {
      "type": "h2",
-     "text": "Production, scalabilite et fiabilite"
+     "text": "Production, scalabilité et fiabilité"
     },
     {
      "type": "p",
-     "text": "En production, les exigences changent d'echelle : disponibilite, charge, reprise. Les principes ci-dessous evitent les mauvaises surprises."
+     "text": "En production, les exigences changent d'échelle : disponibilité, charge, reprise. Les principes ci-dessous évitent les mauvaises surprises."
     },
     {
      "type": "p",
-     "text": "Idempotence et verifications prealables ; -WhatIf/-Confirm sur operations destructrices. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-equipes ou la moindre divergence de configuration coute cher. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "Idempotence et vérifications préalables ; -WhatIf/-Confirm sur opérations destructrices. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-équipes où la moindre divergence de configuration coûte cher. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "Remoting securise (SSH/WinRM HTTPS) pour l'exploitation multi-noeuds. Dans un contexte reglemente (bancaire / PCI DSS), c'est aussi une exigence d'auditabilite : ce qui n'est pas tracable n'est pas conforme. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "Remoting sécurisé (SSH/WinRM HTTPS) pour l'exploitation multi-nœuds. Dans un contexte réglementé (bancaire / PCI DSS), c'est aussi une exigence d'auditabilité : ce qui n'est pas traçable n'est pas conforme. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "p",
-     "text": "Journalisation (Start-Transcript / logs structures) pour l'audit operationnel. Ce point fait souvent la difference entre une plateforme que l'on subit et une plateforme que l'on pilote. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. L'effet est tangible sur le temps de mise en production et sur la qualite percue par les equipes de developpement. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "Journalisation (Start-Transcript / logs structurés) pour l'audit opérationnel. Ce point fait souvent la différence entre une plateforme que l'on subit et une plateforme que l'on pilote. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. L'effet est tangible sur le temps de mise en production et sur la qualité perçue par les équipes de développement. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "p",
-     "text": "Gestion d'erreurs structuree + codes de sortie pour l'integration pipeline. Le negliger revient a accumuler une dette technique invisible jusqu'au jour ou elle bloque une livraison critique. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "Gestion d'erreurs structurée + codes de sortie pour l'intégration pipeline. Le négliger revient à accumuler une dette technique invisible jusqu'au jour où elle bloque une livraison critique. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "p",
-     "text": "Modules versionnes : promotions reproductibles. Concretement, ce point conditionne la fiabilite et la reproductibilite de toute la chaine de livraison : un ecart ici se propage a l'ensemble des environnements. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "Modules versionnés : promotions reproductibles. Concrètement, ce point conditionne la fiabilité et la reproductibilité de toute la chaîne de livraison : un écart ici se propage à l'ensemble des environnements. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "h2",
-     "text": "Securite et durcissement"
+     "text": "Sécurité et durcissement"
     },
     {
      "type": "p",
-     "text": "La securite n'est pas une option ajoutee a la fin : elle se conçoit des l'architecture, surtout en environnement reglemente."
+     "text": "La sécurité n'est pas une option ajoutée à la fin : elle se conçoit dès l'architecture, surtout en environnement réglementé."
     },
     {
      "type": "p",
-     "text": "Execution policy + scripts signes en environnement Windows verrouille. En pratique, c'est un facteur direct de stabilite en production et de reduction du temps de diagnostic lorsqu'un incident survient. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "Execution policy + scripts signés en environnement Windows verrouillé. En pratique, c'est un facteur direct de stabilité en production et de réduction du temps de diagnostic lorsqu'un incident survient. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "Pas de secret en clair : SecretManagement/Vault, jamais en argument. Bien maitrise, cet aspect reduit les interventions manuelles et securise les cycles de deploiement, ce qui est precisement l'objectif d'une demarche DevOps mature. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "Pas de secret en clair : SecretManagement/Vault, jamais en argument. Bien maîtrisé, cet aspect réduit les interventions manuelles et sécurise les cycles de déploiement, ce qui est précisément l'objectif d'une démarche DevOps mature. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "Eviter Invoke-Expression sur entree non fiable (injection). Ignore, il devient une source recurrente d'incidents difficiles a tracer, car la cause racine est souvent loin du symptome observe. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "Éviter Invoke-Expression sur entrée non fiable (injection). Ignoré, il devient une source récurrente d'incidents difficiles à tracer, car la cause racine est souvent loin du symptôme observé. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "p",
-     "text": "PSScriptAnalyzer detecte les patterns dangereux ; remoting chiffre. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-equipes ou la moindre divergence de configuration coute cher. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "PSScriptAnalyzer détecte les patterns dangereux ; remoting chiffré. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-équipes où la moindre divergence de configuration coûte cher. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "p",
-     "text": "Moindre privilege pour les comptes d'execution (JEA possible). Dans un contexte reglemente (bancaire / PCI DSS), c'est aussi une exigence d'auditabilite : ce qui n'est pas tracable n'est pas conforme. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualite percue par les equipes de developpement. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "Moindre privilège pour les comptes d'exécution (JEA possible). Dans un contexte réglementé (bancaire / PCI DSS), c'est aussi une exigence d'auditabilité : ce qui n'est pas traçable n'est pas conforme. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualité perçue par les équipes de développement. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "h2",
@@ -555,11 +555,11 @@
     },
     {
      "type": "p",
-     "text": "L'automatisation du provisioning et de l'orchestration SSH multi-serveurs (12+ noeuds) ainsi que des outils internes haute performance se sont appuyes sur ce socle, fiabilisant l'exploitation a grande echelle. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien."
+     "text": "L'automatisation du provisioning et de l'orchestration SSH multi-serveurs (12+ nœuds) ainsi que des outils internes haute performance se sont appuyés sur ce socle, fiabilisant l'exploitation à grande échelle. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien."
     },
     {
      "type": "h2",
-     "text": "Synthese : bonnes pratiques"
+     "text": "Synthèse : bonnes pratiques"
     },
     {
      "type": "li",
@@ -567,7 +567,7 @@
     },
     {
      "type": "li",
-     "text": "Fonctions avancees, verbes approuves, comment-based help."
+     "text": "Fonctions avancées, verbes approuvés, comment-based help."
     },
     {
      "type": "li",
@@ -575,11 +575,11 @@
     },
     {
      "type": "li",
-     "text": "SecretManagement/Vault, remoting chiffre, moindre privilege."
+     "text": "SecretManagement/Vault, remoting chiffré, moindre privilège."
     },
     {
      "type": "li",
-     "text": "-WhatIf/-Confirm sur operations destructrices, modules versionnes."
+     "text": "-WhatIf/-Confirm sur opérations destructrices, modules versionnés."
     },
     {
      "type": "h2",
@@ -587,86 +587,86 @@
     },
     {
      "type": "p",
-     "text": "Maitriser PowerShell ne se limite pas a connaitre des commandes : il s'agit de l'integrer dans une demarche d'ingenierie reproductible, observable et securisee. Applique avec rigueur, PowerShell devient un levier mesurable de fiabilite et de velocite des cycles de livraison."
+     "text": "Maîtriser PowerShell ne se limite pas à connaître des commandes : il s'agit de l'intégrer dans une démarche d'ingénierie reproductible, observable et sécurisée. Appliqué avec rigueur, PowerShell devient un levier mesurable de fiabilité et de vélocité des cycles de livraison."
     }
    ]
   },
   {
    "slug": "depannage",
-   "title": "PowerShell : depannage et bonnes pratiques",
-   "subtitle": "Pieges recurrents, symptomes et principes qui evitent la dette",
+   "title": "PowerShell : dépannage et bonnes pratiques",
+   "subtitle": "Pièges récurrents, symptômes et principes qui évitent la dette",
    "blocks": [
     {
      "type": "lead",
-     "text": "Cet article rassemble le depannage et les bonnes pratiques de PowerShell : les pieges recurrents, leurs symptomes, et les principes qui evitent la dette operationnelle."
+     "text": "Cet article rassemble le dépannage et les bonnes pratiques de PowerShell : les pièges récurrents, leurs symptômes, et les principes qui évitent la dette opérationnelle."
     },
     {
      "type": "h2",
-     "text": "Role : que fait PowerShell ?"
+     "text": "Rôle : que fait PowerShell ?"
     },
     {
      "type": "p",
-     "text": "PowerShell est le shell et langage d'automatisation oriente objet de Microsoft, multiplateforme depuis PowerShell 7 (Core). Contrairement aux shells texte, le pipeline transporte des objets .NET typés, ce qui rend le traitement de donnees, l'administration Windows/Active Directory, l'automatisation cloud (Az/AWS.Tools) et les workflows multi-OS particulierement robustes et expressifs — un atout pour les environnements de test et l'exploitation heterogene."
+     "text": "PowerShell est le shell et langage d'automatisation orienté objet de Microsoft, multiplateforme depuis PowerShell 7 (Core). Contrairement aux shells texte, le pipeline transporte des objets .NET typés, ce qui rend le traitement de données, l'administration Windows/Active Directory, l'automatisation cloud (Az/AWS.Tools) et les workflows multi-OS particulièrement robustes et expressifs — un atout pour les environnements de test et l'exploitation hétérogène."
     },
     {
      "type": "p",
-     "text": "Cet article fait partie d'une serie de cinq consacree a PowerShell, abordant successivement les fondamentaux, l'installation, l'integration CI/CD, la production et le depannage. Chaque volet est autonome et orienté pratique d'ingenierie."
+     "text": "Cet article fait partie d'une série de cinq consacrée à PowerShell, abordant successivement les fondamentaux, l'installation, l'intégration CI/CD, la production et le dépannage. Chaque volet est autonome et orienté pratique d'ingénierie."
     },
     {
      "type": "h2",
-     "text": "Pieges courants et depannage"
+     "text": "Pièges courants et dépannage"
     },
     {
      "type": "p",
-     "text": "La plupart des incidents proviennent d'un petit nombre d'erreurs recurrentes. Les reconnaitre tot fait gagner un temps considerable."
+     "text": "La plupart des incidents proviennent d'un petit nombre d'erreurs récurrentes. Les reconnaître tôt fait gagner un temps considérable."
     },
     {
      "type": "p",
-     "text": "Erreurs non bloquantes par defaut : definir ErrorActionPreference='Stop'. Dans un contexte reglemente (bancaire / PCI DSS), c'est aussi une exigence d'auditabilite : ce qui n'est pas tracable n'est pas conforme. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "Erreurs non bloquantes par défaut : définir ErrorActionPreference='Stop'. Dans un contexte réglementé (bancaire / PCI DSS), c'est aussi une exigence d'auditabilité : ce qui n'est pas traçable n'est pas conforme. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "p",
-     "text": "Cibler 5.1 pour du nouveau code multiplateforme. Ce point fait souvent la difference entre une plateforme que l'on subit et une plateforme que l'on pilote. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. L'effet est tangible sur le temps de mise en production et sur la qualite percue par les equipes de developpement. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "Cibler 5.1 pour du nouveau code multiplateforme. Ce point fait souvent la différence entre une plateforme que l'on subit et une plateforme que l'on pilote. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. L'effet est tangible sur le temps de mise en production et sur la qualité perçue par les équipes de développement. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "p",
-     "text": "Invoke-Expression sur input externe : injection. Le negliger revient a accumuler une dette technique invisible jusqu'au jour ou elle bloque une livraison critique. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "Invoke-Expression sur input externe : injection. Le négliger revient à accumuler une dette technique invisible jusqu'au jour où elle bloque une livraison critique. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "p",
-     "text": "Verbes non approuves nuisant a la decouvrabilite. Concretement, ce point conditionne la fiabilite et la reproductibilite de toute la chaine de livraison : un ecart ici se propage a l'ensemble des environnements. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "Verbes non approuvés nuisant à la découvrabilité. Concrètement, ce point conditionne la fiabilité et la reproductibilité de toute la chaîne de livraison : un écart ici se propage à l'ensemble des environnements. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "p",
-     "text": "Secrets passes en arguments visibles. En pratique, c'est un facteur direct de stabilite en production et de reduction du temps de diagnostic lorsqu'un incident survient. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "Secrets passés en arguments visibles. En pratique, c'est un facteur direct de stabilité en production et de réduction du temps de diagnostic lorsqu'un incident survient. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "h2",
-     "text": "Bonnes pratiques eprouvees"
+     "text": "Bonnes pratiques éprouvées"
     },
     {
      "type": "p",
-     "text": "Ces principes condensent l'experience operationnelle : ils ne sont pas theoriques mais issus de ce qui evite reellement les incidents."
+     "text": "Ces principes condensent l'expérience opérationnelle : ils ne sont pas théoriques mais issus de ce qui évite réellement les incidents."
     },
     {
      "type": "p",
-     "text": "PS7+, StrictMode + ErrorAction Stop + try/catch. Bien maitrise, cet aspect reduit les interventions manuelles et securise les cycles de deploiement, ce qui est precisement l'objectif d'une demarche DevOps mature. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "PS7+, StrictMode + ErrorAction Stop + try/catch. Bien maîtrisé, cet aspect réduit les interventions manuelles et sécurise les cycles de déploiement, ce qui est précisément l'objectif d'une démarche DevOps mature. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "Fonctions avancees, verbes approuves, comment-based help. Ignore, il devient une source recurrente d'incidents difficiles a tracer, car la cause racine est souvent loin du symptome observe. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "Fonctions avancées, verbes approuvés, comment-based help. Ignoré, il devient une source récurrente d'incidents difficiles à tracer, car la cause racine est souvent loin du symptôme observé. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "p",
-     "text": "Pester + PSScriptAnalyzer en CI. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-equipes ou la moindre divergence de configuration coute cher. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "Pester + PSScriptAnalyzer en CI. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-équipes où la moindre divergence de configuration coûte cher. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "p",
-     "text": "SecretManagement/Vault, remoting chiffre, moindre privilege. Dans un contexte reglemente (bancaire / PCI DSS), c'est aussi une exigence d'auditabilite : ce qui n'est pas tracable n'est pas conforme. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualite percue par les equipes de developpement. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "SecretManagement/Vault, remoting chiffré, moindre privilège. Dans un contexte réglementé (bancaire / PCI DSS), c'est aussi une exigence d'auditabilité : ce qui n'est pas traçable n'est pas conforme. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualité perçue par les équipes de développement. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "p",
-     "text": "-WhatIf/-Confirm sur operations destructrices, modules versionnes. Ce point fait souvent la difference entre une plateforme que l'on subit et une plateforme que l'on pilote. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "-WhatIf/-Confirm sur opérations destructrices, modules versionnés. Ce point fait souvent la différence entre une plateforme que l'on subit et une plateforme que l'on pilote. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "h2",
@@ -674,11 +674,11 @@
     },
     {
      "type": "p",
-     "text": "L'automatisation du provisioning et de l'orchestration SSH multi-serveurs (12+ noeuds) ainsi que des outils internes haute performance se sont appuyes sur ce socle, fiabilisant l'exploitation a grande echelle. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien."
+     "text": "L'automatisation du provisioning et de l'orchestration SSH multi-serveurs (12+ nœuds) ainsi que des outils internes haute performance se sont appuyés sur ce socle, fiabilisant l'exploitation à grande échelle. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien."
     },
     {
      "type": "h2",
-     "text": "Synthese : bonnes pratiques"
+     "text": "Synthèse : bonnes pratiques"
     },
     {
      "type": "li",
@@ -686,7 +686,7 @@
     },
     {
      "type": "li",
-     "text": "Fonctions avancees, verbes approuves, comment-based help."
+     "text": "Fonctions avancées, verbes approuvés, comment-based help."
     },
     {
      "type": "li",
@@ -694,11 +694,11 @@
     },
     {
      "type": "li",
-     "text": "SecretManagement/Vault, remoting chiffre, moindre privilege."
+     "text": "SecretManagement/Vault, remoting chiffré, moindre privilège."
     },
     {
      "type": "li",
-     "text": "-WhatIf/-Confirm sur operations destructrices, modules versionnes."
+     "text": "-WhatIf/-Confirm sur opérations destructrices, modules versionnés."
     },
     {
      "type": "h2",
@@ -706,7 +706,7 @@
     },
     {
      "type": "p",
-     "text": "Maitriser PowerShell ne se limite pas a connaitre des commandes : il s'agit de l'integrer dans une demarche d'ingenierie reproductible, observable et securisee. Applique avec rigueur, PowerShell devient un levier mesurable de fiabilite et de velocite des cycles de livraison."
+     "text": "Maîtriser PowerShell ne se limite pas à connaître des commandes : il s'agit de l'intégrer dans une démarche d'ingénierie reproductible, observable et sécurisée. Appliqué avec rigueur, PowerShell devient un levier mesurable de fiabilité et de vélocité des cycles de livraison."
     }
    ]
   }

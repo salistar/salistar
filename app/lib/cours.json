@@ -1,0 +1,734 @@
+[
+ {
+  "cle": "istqb",
+  "titre": "Certification ISTQB Foundation (CTFL v4.0)",
+  "sousTitre": "Les six chapitres du programme, avec calculs détaillés, TP et examen blanc",
+  "niveau": "Débutant à professionnel",
+  "prerequis": [
+   "Savoir utiliser un ordinateur et un tableur",
+   "Quelques notions d'informatique ; aucune expérience du test n'est nécessaire",
+   "Python 3.9 ou plus pour les TP"
+  ],
+  "acquis": [
+   "Employer le vocabulaire du test sans confusion, de l'erreur à la défaillance",
+   "Ranger chaque tâche dans la bonne activité de test et tenir une traçabilité utile",
+   "Placer les niveaux et les types de test dans un cycle en V, agile ou DevOps",
+   "Mener une revue et choisir son degré de formalité",
+   "Concevoir des tests par partitions, valeurs limites, tables de décision et transitions d'état, et calculer leur couverture",
+   "Calculer et interpréter la couverture des instructions et des branches",
+   "Estimer un effort, ordonner des tests, évaluer un risque et écrire un rapport de défaut",
+   "Aborder l'examen CTFL v4.0 avec une méthode et un plan de révision"
+  ],
+  "duree": 0,
+  "tp": 4,
+  "pages": 20,
+  "modules": [
+   {
+    "n": 1,
+    "slug": "01-fondamentaux",
+    "titre": "Pourquoi tester : l'examen et les fondamentaux",
+    "objectif": "Comprendre l'examen CTFL v4.0, définir le test et maîtriser la chaîne erreur, défaut, défaillance ainsi que les sept principes.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 2,
+    "slug": "02-processus",
+    "titre": "Le processus de test, ses produits et ses rôles",
+    "objectif": "Savoir nommer chaque activité de test, ce qu'elle produit, qui la porte et à quoi sert la traçabilité.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 3,
+    "slug": "03-cycle-de-vie",
+    "titre": "Tester dans le cycle de vie du logiciel",
+    "objectif": "Placer les tests dans un cycle en V, agile ou DevOps, et distinguer niveaux de test, types de test, confirmation, régression et maintenance.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 4,
+    "slug": "04-test-statique",
+    "titre": "Le test statique et les revues",
+    "objectif": "Trouver des défauts sans exécuter le logiciel, choisir le bon type de revue et connaître chaque rôle.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 5,
+    "slug": "05-partitions-limites",
+    "titre": "Partitions d'équivalence et valeurs limites",
+    "objectif": "Concevoir peu de tests mais les bons, et calculer une couverture par partitions puis par valeurs limites à deux et trois valeurs.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 6,
+    "slug": "06-tables-transitions",
+    "titre": "Tables de décision et transitions d'état",
+    "objectif": "Construire et réduire une table de décision, lire un diagramme d'états et calculer trois couvertures différentes.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 7,
+    "slug": "07-boite-blanche",
+    "titre": "Boîte blanche : instructions et branches",
+    "objectif": "Calculer la couverture des instructions et des branches, et savoir ce que cent pour cent garantit vraiment.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 8,
+    "slug": "08-experience-atdd",
+    "titre": "Expérience, exploration et ATDD",
+    "objectif": "Utiliser l'estimation d'erreurs, le test exploratoire et les listes de contrôle, puis écrire des tests d'acceptation à partir d'une story.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 9,
+    "slug": "09-planifier-estimer",
+    "titre": "Planifier, estimer et ordonner les tests",
+    "objectif": "Lire un plan de test, estimer un effort avec quatre méthodes et choisir l'ordre d'exécution, calculs à l'appui.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 10,
+    "slug": "10-risques-defauts",
+    "titre": "Risques, suivi et gestion des défauts",
+    "objectif": "Évaluer un risque, choisir une réponse, lire des métriques sans se tromper et écrire un rapport de défaut utile.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 11,
+    "slug": "11-configuration-outils",
+    "titre": "Gestion de configuration, outils et automatisation",
+    "objectif": "Savoir reproduire un résultat ancien, choisir une famille d'outils et calculer quand l'automatisation devient rentable.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 12,
+    "slug": "12-examen-blanc",
+    "titre": "Examen blanc et méthode",
+    "objectif": "S'entraîner sur des questions inventées, gérer ses soixante minutes et bâtir un plan de révision réaliste.",
+    "duree": 0,
+    "chapitres": []
+   }
+  ]
+ },
+ {
+  "cle": "qa",
+  "titre": "QA : du test au pilotage de la qualité",
+  "sousTitre": "Le métier de QA de bout en bout, avec Idriss Kriouile, Tech Lead Automation et QA",
+  "niveau": "Débutant à avancé",
+  "prerequis": [
+   "Savoir utiliser un ordinateur et un navigateur",
+   "Avoir ouvert un terminal au moins une fois",
+   "Python 3.10 ou plus récent pour les TP"
+  ],
+  "acquis": [
+   "Je sais expliquer le rôle du QA à chaque étape d'un projet.",
+   "Je sais écrire un plan de test d'une page, fondé sur les risques.",
+   "Je sais écrire des cas de test clairs et des scénarios Gherkin lisibles par le métier.",
+   "Je sais décrire un défaut que l'on peut corriger sans me rappeler.",
+   "Je sais tester une API : statuts, règles, droits, répétition et effets.",
+   "Je sais choisir quoi automatiser et construire une porte qualité dans la CI.",
+   "Je sais préparer un tir de charge et contrôler la sécurité et l'accessibilité de base.",
+   "Je sais donner un avis de livraison et me préparer au rôle de QA Lead."
+  ],
+  "duree": 0,
+  "tp": 4,
+  "pages": 22,
+  "modules": [
+   {
+    "n": 1,
+    "slug": "01-role-et-mission",
+    "titre": "Le rôle et la mission du QA",
+    "objectif": "Savoir expliquer ce que fait un QA, à quel moment il agit et ce qu'il apporte à l'équipe.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 2,
+    "slug": "02-strategie-et-plan",
+    "titre": "Stratégie et plan de test",
+    "objectif": "Construire une stratégie courte et un plan d'une page qui aident vraiment à décider.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 3,
+    "slug": "03-cas-de-test-et-gherkin",
+    "titre": "Bons cas de test et scénarios Gherkin",
+    "objectif": "Écrire des cas de test que tout le monde peut rejouer, puis des scénarios que le métier peut relire.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 4,
+    "slug": "04-bugs-et-risques",
+    "titre": "Rapport de bug et priorisation par les risques",
+    "objectif": "Décrire un défaut que l'on peut corriger sans te rappeler, et choisir quoi tester quand le temps manque.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 5,
+    "slug": "05-tester-une-api",
+    "titre": "Tester une API : HTTP, statuts et contrats",
+    "objectif": "Comprendre un échange HTTP et tester une API au-delà du simple « 200 OK ».",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 6,
+    "slug": "06-donnees-et-environnements",
+    "titre": "Données de test et environnements",
+    "objectif": "Préparer des données sûres et un environnement stable, pour des résultats auxquels on peut croire.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 7,
+    "slug": "07-automatisation",
+    "titre": "Stratégie d'automatisation et pyramide des tests",
+    "objectif": "Décider quoi automatiser, à quel niveau, et garder une suite de tests fiable dans le temps.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 8,
+    "slug": "08-ci-cd-et-portes-qualite",
+    "titre": "La qualité dans la CI/CD",
+    "objectif": "Placer les bons contrôles au bon moment et construire une porte qualité que l'équipe respecte.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 9,
+    "slug": "09-performance-jmeter",
+    "titre": "Tester la performance avec JMeter",
+    "objectif": "Préparer un tir de charge réaliste, le lancer et lire les résultats sans se tromper.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 10,
+    "slug": "10-securite-et-accessibilite",
+    "titre": "Sécurité et accessibilité de base",
+    "objectif": "Intégrer les contrôles de sécurité et d'accessibilité essentiels dans ton travail de tous les jours.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 11,
+    "slug": "11-indicateurs-et-livraison",
+    "titre": "Indicateurs et décision de livraison",
+    "objectif": "Choisir quelques indicateurs utiles, éviter les chiffres trompeurs et donner un avis de livraison clair.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 12,
+    "slug": "12-devenir-qa-lead",
+    "titre": "Devenir QA Lead : équipe, communication, entretien",
+    "objectif": "Organiser une équipe, faire grandir les personnes, communiquer avec clarté et réussir un entretien.",
+    "duree": 0,
+    "chapitres": []
+   }
+  ]
+ },
+ {
+  "cle": "playwright",
+  "titre": "Playwright avec TypeScript",
+  "sousTitre": "De la première page testée à la suite complète dans la CI",
+  "niveau": "Débutant à professionnel",
+  "prerequis": [
+   "Savoir ouvrir un terminal et créer un dossier",
+   "Lire un peu de code, quel que soit le langage",
+   "Un ordinateur avec Node.js 22, 24 ou 26 et environ 2 Go libres"
+  ],
+  "acquis": [
+   "Installer Playwright et lancer un test dans Chromium, Firefox et WebKit",
+   "Trouver un élément par son rôle, son étiquette ou son texte, sans dépendre de la mise en page",
+   "Agir et vérifier sans aucune pause fixe",
+   "Organiser une suite avec des fixtures et des objets de page",
+   "Tester les rôles, les droits d'accès et l'API",
+   "Simuler une panne, une lenteur ou une coupure du réseau",
+   "Expliquer un échec avec la trace et réparer un test instable",
+   "Lancer la suite dans une CI et publier un rapport utile"
+  ],
+  "duree": 0,
+  "tp": 4,
+  "pages": 20,
+  "modules": [
+   {
+    "n": 1,
+    "slug": "01-comprendre-playwright",
+    "titre": "Comprendre Playwright",
+    "objectif": "Savoir ce que fait Playwright, comment il pilote un navigateur, et quand il faut l'utiliser ou non.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 2,
+    "slug": "02-installer-et-premier-test",
+    "titre": "Installer Playwright et lancer le premier test",
+    "objectif": "Installer Playwright pas à pas, lancer un premier test dans trois navigateurs et réparer les pannes d'installation courantes.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 3,
+    "slug": "03-locators",
+    "titre": "Trouver les éléments avec les locators",
+    "objectif": "Désigner n'importe quel élément d'une page de façon lisible et solide, même quand la mise en page change.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 4,
+    "slug": "04-actions-et-assertions",
+    "titre": "Agir et vérifier sans pause fixe",
+    "objectif": "Écrire des actions et des vérifications qui attendent juste ce qu'il faut, et reconnaître un faux vert.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 5,
+    "slug": "05-fixtures-et-page-object",
+    "titre": "Organiser avec les fixtures et le Page Object",
+    "objectif": "Ranger une suite de tests pour qu'un changement de l'application se corrige à un seul endroit.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 6,
+    "slug": "06-configuration-et-projets",
+    "titre": "Configuration et projets",
+    "objectif": "Lire et écrire un fichier de configuration clair, et choisir quels tests tournent, où et dans quel navigateur.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 7,
+    "slug": "07-connexion-et-roles",
+    "titre": "Connexion et rôles",
+    "objectif": "Se connecter une seule fois, réutiliser la session, et prouver que chaque rôle voit seulement ce qu'il doit voir.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 8,
+    "slug": "08-api-et-reseau",
+    "titre": "API et réseau",
+    "objectif": "Tester une API sans navigateur, puis simuler les pannes et les lenteurs du serveur que l'on ne peut pas provoquer autrement.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 9,
+    "slug": "09-visuel-et-accessibilite",
+    "titre": "Tests visuels et accessibilité",
+    "objectif": "Détecter un changement d'apparence non voulu et repérer les défauts qui empêchent certaines personnes d'utiliser le site.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 10,
+    "slug": "10-parallelisme-et-relances",
+    "titre": "Parallélisme, répartition et relances",
+    "objectif": "Accélérer une suite sans la rendre instable, et traiter un test instable au lieu de le relancer.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 11,
+    "slug": "11-debogage-avec-la-trace",
+    "titre": "Déboguer avec la trace",
+    "objectif": "Comprendre n'importe quel échec avec méthode, en lisant le message puis la trace, au lieu de deviner.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 12,
+    "slug": "12-integration-continue",
+    "titre": "Intégration continue",
+    "objectif": "Lancer la suite automatiquement à chaque changement, publier un rapport utile et décider quoi bloquer.",
+    "duree": 0,
+    "chapitres": []
+   }
+  ]
+ },
+ {
+  "cle": "selenium",
+  "titre": "Selenium WebDriver avec Java",
+  "sousTitre": "Du premier test à une suite fiable, rapide et lancée en continu",
+  "niveau": "Débutant à professionnel",
+  "prerequis": [
+   "Savoir utiliser un ordinateur sous Windows et une ligne de commande simple",
+   "Quelques bases de Java (classe, méthode, variable) aident ; chaque code est expliqué ligne par ligne",
+   "Un JDK 17 ou plus, Chrome et Node.js 18 ou plus pour les TP"
+  ],
+  "acquis": [
+   "Expliquer le trajet d'une commande, du code Java au navigateur, et trouver le maillon en cause",
+   "Installer Java et Maven, et laisser Selenium Manager choisir le pilote",
+   "Écrire des sélecteurs CSS et XPath qui résistent aux changements d'écran",
+   "Remplacer les pauses fixes par des attentes sur un état précis",
+   "Traiter listes, alertes, cadres, onglets, Shadow DOM et fichiers",
+   "Ranger le code en Page Objects, varier et isoler les données de test",
+   "Enquêter sur un échec avec une capture, un rapport Maven ou Allure, et corriger un test instable",
+   "Lancer les tests en parallèle et en intégration continue, et comparer Selenium à Playwright avec des arguments"
+  ],
+  "duree": 0,
+  "tp": 4,
+  "pages": 21,
+  "modules": [
+   {
+    "n": 1,
+    "slug": "01-architecture-webdriver",
+    "titre": "Comprendre Selenium et WebDriver",
+    "objectif": "Savoir expliquer le chemin d'une commande, du code Java jusqu'au navigateur, et trouver le maillon en cause quand ça casse.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 2,
+    "slug": "02-installation-selenium-manager",
+    "titre": "Installer Java, Maven et laisser faire Selenium Manager",
+    "objectif": "Préparer un poste Windows complet, vérifier chaque étape et comprendre comment le pilote est choisi.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 3,
+    "slug": "03-premier-test",
+    "titre": "Écrire et lire son premier test",
+    "objectif": "Écrire un premier test complet, le lancer, lire un résultat vert puis un résultat rouge sans paniquer.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 4,
+    "slug": "04-selecteurs",
+    "titre": "Trouver les éléments : des sélecteurs qui durent",
+    "objectif": "Choisir un localisateur stable, écrire du CSS et du XPath utiles, et réparer un sélecteur fragile.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 5,
+    "slug": "05-attentes",
+    "titre": "Attendre au bon moment, sans pause fixe",
+    "objectif": "Remplacer chaque pause fixe par une attente sur un état, choisir la bonne condition et éviter les délais cachés.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 6,
+    "slug": "06-interactions-avancees",
+    "titre": "Listes, alertes, cadres, onglets et fichiers",
+    "objectif": "Traiter les cas particuliers de l'interface et reconnaître les erreurs qu'ils provoquent.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 7,
+    "slug": "07-page-object",
+    "titre": "Ranger son code avec le Page Object",
+    "objectif": "Séparer l'histoire du test et les détails de la page, pour corriger à un seul endroit quand l'écran change.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 8,
+    "slug": "08-donnees-de-test",
+    "titre": "Maîtriser ses données de test",
+    "objectif": "Lancer un même test avec plusieurs données, isoler chaque test et préparer un état sans passer par l'écran.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 9,
+    "slug": "09-rapports-et-captures",
+    "titre": "Des échecs qui s'expliquent : captures et rapports",
+    "objectif": "Enregistrer une preuve à chaque échec, mener une enquête sur un cas réel et publier un rapport lisible.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 10,
+    "slug": "10-grid-et-navigateurs",
+    "titre": "Plusieurs navigateurs, en parallèle, puis avec la Grid",
+    "objectif": "Lancer les mêmes tests sur un autre navigateur, les exécuter en parallèle sans mélange et comprendre Selenium Grid.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 11,
+    "slug": "11-instabilite-et-debogage",
+    "titre": "Traquer les tests instables et déboguer",
+    "objectif": "Prouver qu'un test est instable, trouver sa cause avec méthode et utiliser le débogueur pas à pas.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 12,
+    "slug": "12-ci-et-suite",
+    "titre": "Des tests en continu, et la suite de ton parcours",
+    "objectif": "Lancer les tests à chaque changement sur un serveur, choisir quoi lancer et quand, puis comparer Selenium et Playwright sans parti pris.",
+    "duree": 0,
+    "chapitres": []
+   }
+  ]
+ },
+ {
+  "cle": "robot",
+  "titre": "Robot Framework",
+  "sousTitre": "Des mots-clés à l'intégration continue : web, API, données et Python",
+  "niveau": "Débutant à professionnel",
+  "prerequis": [
+   "Savoir utiliser un PC sous Windows et ouvrir PowerShell",
+   "Quelques notions d'informatique ; aucune expérience de Robot Framework n'est nécessaire",
+   "Python 3.11, Node.js 20 ou plus et Chrome pour les TP"
+  ],
+  "acquis": [
+   "Installer Robot Framework dans un environnement isolé et réparer les pannes courantes",
+   "Écrire des tests lisibles et organiser les mots-clés dans des ressources",
+   "Tester une page web avec des sélecteurs stables et de vraies attentes",
+   "Tester une API : code, forme, valeurs, effet et cas d'erreur",
+   "Multiplier les cas avec des modèles, des valeurs limites et un fichier CSV",
+   "Écrire et tester sa propre bibliothèque de mots-clés en Python",
+   "Trouver la cause d'un échec avec le rapport, le journal et les captures",
+   "Lancer les tests par tags, en parallèle et dans une chaîne d'intégration continue"
+  ],
+  "duree": 0,
+  "tp": 3,
+  "pages": 19,
+  "modules": [
+   {
+    "n": 1,
+    "slug": "01-principes-et-mots-cles",
+    "titre": "Principes et mots-clés",
+    "objectif": "Comprendre ce que fait Robot Framework, ce qu'est un mot-clé, et quand choisir cet outil.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 2,
+    "slug": "02-installation",
+    "titre": "Installer Robot Framework",
+    "objectif": "Installer un environnement propre et isolé, démarrer le site d'entraînement et réparer les pannes courantes.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 3,
+    "slug": "03-premier-test",
+    "titre": "Ton premier test",
+    "objectif": "Écrire un premier test, le lancer, le voir échouer pour de bonnes raisons, puis ouvrir un vrai navigateur.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 4,
+    "slug": "04-syntaxe-et-variables",
+    "titre": "Syntaxe, variables et types",
+    "objectif": "Utiliser les variables, comprendre pourquoi cinq n'est pas toujours cinq, et choisir la bonne portée.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 5,
+    "slug": "05-mots-cles-et-ressources",
+    "titre": "Tes mots-clés et tes ressources",
+    "objectif": "Écrire des mots-clés clairs, leur passer des valeurs, et les partager entre plusieurs fichiers.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 6,
+    "slug": "06-tests-web",
+    "titre": "Tester une page web",
+    "objectif": "Trouver les bons éléments, attendre au bon moment, et tester la connexion et le panier dans un vrai navigateur.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 7,
+    "slug": "07-tests-api",
+    "titre": "Tester une API",
+    "objectif": "Appeler un service sans navigateur, vérifier le code, le contenu et l'effet, puis simuler une panne du serveur.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 8,
+    "slug": "08-tests-pilotes-par-les-donnees",
+    "titre": "Un test, beaucoup de données",
+    "objectif": "Séparer le scénario et les valeurs, choisir les bonnes valeurs, et lire les cas dans un fichier.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 9,
+    "slug": "09-bibliotheque-python",
+    "titre": "Écrire une bibliothèque Python",
+    "objectif": "Transformer une fonction Python en mot-clé, convertir les types, produire des erreurs claires et tester sa bibliothèque.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 10,
+    "slug": "10-controle-et-erreurs",
+    "titre": "Conditions, boucles et erreurs",
+    "objectif": "Utiliser IF, FOR, WHILE et TRY à bon escient, et garantir le nettoyage même après un échec.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 11,
+    "slug": "11-rapports-et-debogage",
+    "titre": "Rapports et débogage",
+    "objectif": "Lire un échec dans le bon ordre, trouver la vraie cause, et traiter les tests instables sans se mentir.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 12,
+    "slug": "12-tags-parallele-et-ci",
+    "titre": "Tags, exécution parallèle et CI",
+    "objectif": "Choisir les tests avec des tags, diviser le temps d'attente, et lancer le tout à chaque changement de code.",
+    "duree": 0,
+    "chapitres": []
+   }
+  ]
+ },
+ {
+  "cle": "cypress",
+  "titre": "Cypress",
+  "sousTitre": "Du premier test à l'intégration continue",
+  "niveau": "Débutant à professionnel",
+  "prerequis": [
+   "Savoir ouvrir un terminal et créer un dossier",
+   "Lire un peu de JavaScript, ou accepter de l'apprendre en route",
+   "Un ordinateur avec Node.js 22, 24 ou 26, Chrome ou Edge, et environ 2 Go libres"
+  ],
+  "acquis": [
+   "Installer Cypress et réparer les pannes d'installation courantes",
+   "Choisir un sélecteur qui résiste aux changements de la page",
+   "Expliquer la file de commandes et savoir ce qui est réessayé",
+   "Écrire des vérifications qui prouvent vraiment quelque chose",
+   "Attendre, modifier ou simuler un appel réseau",
+   "Garder une connexion entre les tests sans les rendre dépendants",
+   "Lire un échec, décider qui a tort et guérir un test instable",
+   "Lancer la suite dans une CI et publier un rapport utile"
+  ],
+  "duree": 0,
+  "tp": 4,
+  "pages": 21,
+  "modules": [
+   {
+    "n": 1,
+    "slug": "01-comprendre-cypress",
+    "titre": "Comprendre Cypress",
+    "objectif": "Savoir ce que fait Cypress, où s'exécute ton test, et quand choisir cet outil.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 2,
+    "slug": "02-installer-premier-test",
+    "titre": "Installer Cypress et réussir un premier test",
+    "objectif": "Installer Cypress sous Windows, lancer un premier test vert, et résoudre les pannes de départ.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 3,
+    "slug": "03-selecteurs-requetes",
+    "titre": "Trouver les bons éléments : sélecteurs et requêtes",
+    "objectif": "Choisir un sélecteur qui résiste aux changements, et lire les messages quand Cypress ne trouve rien ou trouve trop.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 4,
+    "slug": "04-file-et-reessais",
+    "titre": "La file de commandes et les réessais",
+    "objectif": "Comprendre dans quel ordre Cypress exécute ton code, lire une valeur correctement, et savoir ce qui est réessayé.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 5,
+    "slug": "05-actions-assertions",
+    "titre": "Agir et vérifier : actions et assertions",
+    "objectif": "Simuler les gestes d'un utilisateur, écrire des vérifications qui prouvent vraiment quelque chose, et comprendre un clic refusé.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 6,
+    "slug": "06-reseau-intercept",
+    "titre": "Maîtriser le réseau avec cy.intercept",
+    "objectif": "Observer, attendre, remplacer ou casser une réponse du serveur, pour tester ce qui est difficile à provoquer.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 7,
+    "slug": "07-donnees-fixtures-taches",
+    "titre": "Données de test : fixtures, tâches et secrets",
+    "objectif": "Donner à chaque test des données propres, les ranger au bon endroit, et protéger les mots de passe.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 8,
+    "slug": "08-connexion-session",
+    "titre": "Se connecter une seule fois avec cy.session",
+    "objectif": "Garder une connexion entre les tests sans les rendre dépendants, et changer d'origine proprement.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 9,
+    "slug": "09-organiser-le-projet",
+    "titre": "Commandes personnalisées et organisation du projet",
+    "objectif": "Ranger son code pour qu'une équipe puisse le lire, le corriger et le faire grandir sans douleur.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 10,
+    "slug": "10-api-composants",
+    "titre": "Tester une API et un composant",
+    "objectif": "Descendre sous l'écran avec cy.request, et isoler un bouton ou un champ avec un test de composant.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 11,
+    "slug": "11-debogage-tests-instables",
+    "titre": "Déboguer et stabiliser les tests",
+    "objectif": "Lire un échec avec méthode, décider qui a tort, et guérir un test instable au lieu de le relancer.",
+    "duree": 0,
+    "chapitres": []
+   },
+   {
+    "n": 12,
+    "slug": "12-ci-rapports",
+    "titre": "Intégration continue et rapports",
+    "objectif": "Lancer les tests à chaque changement, publier un rapport que l'équipe lit, et répartir le travail quand la suite grandit.",
+    "duree": 0,
+    "chapitres": []
+   }
+  ]
+ }
+]

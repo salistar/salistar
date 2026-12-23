@@ -2,11 +2,11 @@
  "slug": "bash",
  "name": "Bash",
  "category": "Langages / Scripting",
- "role": "Bash est le shell et langage de script Unix omnipresent, colle universel de l'automatisation : provisioning, glue de pipelines CI, orchestration d'operations serveur et taches d'exploitation. Sa disponibilite par defaut sur quasiment tout systeme Linux en fait l'outil incontournable pour scripter rapidement, a condition d'appliquer une discipline stricte (mode strict, quoting, shellcheck) pour des scripts robustes et previsibles.",
+ "role": "Bash est le shell et langage de script Unix omniprésent, colle universel de l'automatisation : provisioning, glue de pipelines CI, orchestration d'opérations serveur et tâches d'exploitation. Sa disponibilité par défaut sur quasiment tout système Linux en fait l'outil incontournable pour scripter rapidement, à condition d'appliquer une discipline stricte (mode strict, quoting, shellcheck) pour des scripts robustes et prévisibles.",
  "commands": [
   {
    "cmd": "set -euo pipefail",
-   "desc": "Mode strict (echec rapide, vars non definies)"
+   "desc": "Mode strict (échec rapide, vars non définies)"
   },
   {
    "cmd": "trap 'cleanup' EXIT INT TERM",
@@ -18,11 +18,11 @@
   },
   {
    "cmd": "bash -n script.sh",
-   "desc": "Verifier la syntaxe sans executer"
+   "desc": "Vérifier la syntaxe sans exécuter"
   },
   {
    "cmd": "\"${VAR:?message}\"",
-   "desc": "Echouer si variable manquante"
+   "desc": "Échouer si variable manquante"
   },
   {
    "cmd": "mapfile -t arr < <(cmd)",
@@ -30,19 +30,19 @@
   },
   {
    "cmd": "while IFS= read -r l; do ...; done < f",
-   "desc": "Iterer ligne par ligne sans surprise"
+   "desc": "Itérer ligne par ligne sans surprise"
   },
   {
    "cmd": "cmd1 | cmd2 || exit 1",
-   "desc": "Chaine avec gestion d'erreur"
+   "desc": "Chaîne avec gestion d'erreur"
   },
   {
    "cmd": "[[ -n \"$x\" ]] && do_x",
-   "desc": "Test conditionnel sur"
+   "desc": "Test conditionnel sûr"
   },
   {
    "cmd": "printf '%s\\n' \"$msg\"",
-   "desc": "Sortie sure (vs echo)"
+   "desc": "Sortie sûre (vs echo)"
   },
   {
    "cmd": "getopts 'f:v' opt",
@@ -50,30 +50,30 @@
   },
   {
    "cmd": "timeout 30 cmd",
-   "desc": "Borner la duree d'une commande"
+   "desc": "Borner la durée d'une commande"
   }
  ],
  "articles": [
   {
    "slug": "fondamentaux",
    "title": "Bash : fondamentaux et architecture",
-   "subtitle": "Le modele mental indispensable pour exploiter Bash sans le subir",
+   "subtitle": "Le modèle mental indispensable pour exploiter Bash sans le subir",
    "blocks": [
     {
      "type": "lead",
-     "text": "Cet article pose les fondamentaux et l'architecture de Bash. Comprendre ces mecanismes est le prerequis pour l'exploiter de maniere fiable, et non comme une boite noire."
+     "text": "Cet article pose les fondamentaux et l'architecture de Bash. Comprendre ces mécanismes est le prérequis pour l'exploiter de manière fiable, et non comme une boîte noire."
     },
     {
      "type": "h2",
-     "text": "Role : que fait Bash ?"
+     "text": "Rôle : que fait Bash ?"
     },
     {
      "type": "p",
-     "text": "Bash est le shell et langage de script Unix omnipresent, colle universel de l'automatisation : provisioning, glue de pipelines CI, orchestration d'operations serveur et taches d'exploitation. Sa disponibilite par defaut sur quasiment tout systeme Linux en fait l'outil incontournable pour scripter rapidement, a condition d'appliquer une discipline stricte (mode strict, quoting, shellcheck) pour des scripts robustes et previsibles."
+     "text": "Bash est le shell et langage de script Unix omniprésent, colle universel de l'automatisation : provisioning, glue de pipelines CI, orchestration d'opérations serveur et tâches d'exploitation. Sa disponibilité par défaut sur quasiment tout système Linux en fait l'outil incontournable pour scripter rapidement, à condition d'appliquer une discipline stricte (mode strict, quoting, shellcheck) pour des scripts robustes et prévisibles."
     },
     {
      "type": "p",
-     "text": "Cet article fait partie d'une serie de cinq consacree a Bash, abordant successivement les fondamentaux, l'installation, l'integration CI/CD, la production et le depannage. Chaque volet est autonome et orienté pratique d'ingenierie."
+     "text": "Cet article fait partie d'une série de cinq consacrée à Bash, abordant successivement les fondamentaux, l'installation, l'intégration CI/CD, la production et le dépannage. Chaque volet est autonome et orienté pratique d'ingénierie."
     },
     {
      "type": "h2",
@@ -81,59 +81,59 @@
     },
     {
      "type": "p",
-     "text": "Avant toute mise en oeuvre, il faut un modele mental correct de Bash. Les points suivants constituent la base sans laquelle l'outil reste une boite noire fragile."
+     "text": "Avant toute mise en œuvre, il faut un modèle mental correct de Bash. Les points suivants constituent la base sans laquelle l'outil reste une boîte noire fragile."
     },
     {
      "type": "p",
-     "text": "Le mode strict (set -euo pipefail) transforme les erreurs silencieuses en echecs immediats — indispensable. En pratique, c'est un facteur direct de stabilite en production et de reduction du temps de diagnostic lorsqu'un incident survient. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "Le mode strict (set -euo pipefail) transforme les erreurs silencieuses en échecs immédiats — indispensable. En pratique, c'est un facteur direct de stabilité en production et de réduction du temps de diagnostic lorsqu'un incident survient. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "p",
-     "text": "Le quoting (\"$var\") evite le word-splitting/glob : source n1 des bugs shell. Bien maitrise, cet aspect reduit les interventions manuelles et securise les cycles de deploiement, ce qui est precisement l'objectif d'une demarche DevOps mature. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "Le quoting (\"$var\") évite le word-splitting/glob : source n1 des bugs shell. Bien maîtrisé, cet aspect réduit les interventions manuelles et sécurise les cycles de déploiement, ce qui est précisément l'objectif d'une démarche DevOps mature. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "p",
-     "text": "trap garantit le nettoyage (fichiers temporaires, verrous) meme en cas d'erreur/signal. Ignore, il devient une source recurrente d'incidents difficiles a tracer, car la cause racine est souvent loin du symptome observe. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "trap garantit le nettoyage (fichiers temporaires, verrous) même en cas d'erreur/signal. Ignoré, il devient une source récurrente d'incidents difficiles à tracer, car la cause racine est souvent loin du symptôme observé. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "Codes de retour et pipefail : controler l'echec de chaque maillon d'un pipe. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-equipes ou la moindre divergence de configuration coute cher. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "Codes de retour et pipefail : contrôler l'échec de chaque maillon d'un pipe. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-équipes où la moindre divergence de configuration coûte cher. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "Tableaux et [[ ]] (vs [ ]) pour des tests robustes ; printf plutot qu'echo. Dans un contexte reglemente (bancaire / PCI DSS), c'est aussi une exigence d'auditabilite : ce qui n'est pas tracable n'est pas conforme. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "Tableaux et [[ ]] (vs [ ]) pour des tests robustes ; printf plutôt qu'echo. Dans un contexte réglementé (bancaire / PCI DSS), c'est aussi une exigence d'auditabilité : ce qui n'est pas traçable n'est pas conforme. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "p",
-     "text": "Idempotence : verifier l'etat avant d'agir (existence, deja applique). Ce point fait souvent la difference entre une plateforme que l'on subit et une plateforme que l'on pilote. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. L'effet est tangible sur le temps de mise en production et sur la qualite percue par les equipes de developpement. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "Idempotence : vérifier l'état avant d'agir (existence, déjà appliqué). Ce point fait souvent la différence entre une plateforme que l'on subit et une plateforme que l'on pilote. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. L'effet est tangible sur le temps de mise en production et sur la qualité perçue par les équipes de développement. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "h2",
-     "text": "Pieges courants et depannage"
+     "text": "Pièges courants et dépannage"
     },
     {
      "type": "p",
-     "text": "La plupart des incidents proviennent d'un petit nombre d'erreurs recurrentes. Les reconnaitre tot fait gagner un temps considerable."
+     "text": "La plupart des incidents proviennent d'un petit nombre d'erreurs récurrentes. Les reconnaître tôt fait gagner un temps considérable."
     },
     {
      "type": "p",
-     "text": "Variables non quotees : word-splitting et glob inattendus. Le negliger revient a accumuler une dette technique invisible jusqu'au jour ou elle bloque une livraison critique. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "Variables non quotées : word-splitting et glob inattendus. Le négliger revient à accumuler une dette technique invisible jusqu'au jour où elle bloque une livraison critique. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "p",
-     "text": "Absence de set -euo pipefail : erreurs silencieuses. Concretement, ce point conditionne la fiabilite et la reproductibilite de toute la chaine de livraison : un ecart ici se propage a l'ensemble des environnements. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "Absence de set -euo pipefail : erreurs silencieuses. Concrètement, ce point conditionne la fiabilité et la reproductibilité de toute la chaîne de livraison : un écart ici se propage à l'ensemble des environnements. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "p",
-     "text": "Parser ls/echo : utiliser globbing/printf et read. En pratique, c'est un facteur direct de stabilite en production et de reduction du temps de diagnostic lorsqu'un incident survient. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "Parser ls/echo : utiliser globbing/printf et read. En pratique, c'est un facteur direct de stabilité en production et de réduction du temps de diagnostic lorsqu'un incident survient. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "Secrets en arguments visibles via ps. Bien maitrise, cet aspect reduit les interventions manuelles et securise les cycles de deploiement, ce qui est precisement l'objectif d'une demarche DevOps mature. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "Secrets en arguments visibles via ps. Bien maîtrisé, cet aspect réduit les interventions manuelles et sécurise les cycles de déploiement, ce qui est précisément l'objectif d'une démarche DevOps mature. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "Scripts trop longs : migrer vers un vrai langage. Ignore, il devient une source recurrente d'incidents difficiles a tracer, car la cause racine est souvent loin du symptome observe. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "Scripts trop longs : migrer vers un vrai langage. Ignoré, il devient une source récurrente d'incidents difficiles à tracer, car la cause racine est souvent loin du symptôme observé. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "h2",
@@ -141,15 +141,15 @@
     },
     {
      "type": "p",
-     "text": "L'automatisation du provisioning et de l'orchestration SSH multi-serveurs (12+ noeuds) ainsi que des outils internes haute performance se sont appuyes sur ce socle, fiabilisant l'exploitation a grande echelle. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable."
+     "text": "L'automatisation du provisioning et de l'orchestration SSH multi-serveurs (12+ nœuds) ainsi que des outils internes haute performance se sont appuyés sur ce socle, fiabilisant l'exploitation à grande échelle. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable."
     },
     {
      "type": "h2",
-     "text": "Synthese : bonnes pratiques"
+     "text": "Synthèse : bonnes pratiques"
     },
     {
      "type": "li",
-     "text": "set -euo pipefail + trap + shellcheck systematiques."
+     "text": "set -euo pipefail + trap + shellcheck systématiques."
     },
     {
      "type": "li",
@@ -157,15 +157,15 @@
     },
     {
      "type": "li",
-     "text": "Idempotence, timeout, flock, retries bornes."
+     "text": "Idempotence, timeout, flock, retries bornés."
     },
     {
      "type": "li",
-     "text": "Secrets via env/Vault, validation des entrees."
+     "text": "Secrets via env/Vault, validation des entrées."
     },
     {
      "type": "li",
-     "text": "Seuil de complexite : basculer vers Python/Go."
+     "text": "Seuil de complexité : basculer vers Python/Go."
     },
     {
      "type": "h2",
@@ -173,30 +173,30 @@
     },
     {
      "type": "p",
-     "text": "Maitriser Bash ne se limite pas a connaitre des commandes : il s'agit de l'integrer dans une demarche d'ingenierie reproductible, observable et securisee. Applique avec rigueur, Bash devient un levier mesurable de fiabilite et de velocite des cycles de livraison."
+     "text": "Maîtriser Bash ne se limite pas à connaître des commandes : il s'agit de l'intégrer dans une démarche d'ingénierie reproductible, observable et sécurisée. Appliqué avec rigueur, Bash devient un levier mesurable de fiabilité et de vélocité des cycles de livraison."
     }
    ]
   },
   {
    "slug": "installation",
-   "title": "Installer et configurer Bash (approche industrialisee)",
-   "subtitle": "Une mise en place reproductible, versionnee et prete pour la production",
+   "title": "Installer et configurer Bash (approche industrialisée)",
+   "subtitle": "Une mise en place reproductible, versionnée et prête pour la production",
    "blocks": [
     {
      "type": "lead",
-     "text": "Cet article detaille l'installation et la configuration de Bash selon une approche industrialisee : reproductible, versionnee et prete pour la production des le depart."
+     "text": "Cet article détaille l'installation et la configuration de Bash selon une approche industrialisée : reproductible, versionnée et prête pour la production dès le départ."
     },
     {
      "type": "h2",
-     "text": "Role : que fait Bash ?"
+     "text": "Rôle : que fait Bash ?"
     },
     {
      "type": "p",
-     "text": "Bash est le shell et langage de script Unix omnipresent, colle universel de l'automatisation : provisioning, glue de pipelines CI, orchestration d'operations serveur et taches d'exploitation. Sa disponibilite par defaut sur quasiment tout systeme Linux en fait l'outil incontournable pour scripter rapidement, a condition d'appliquer une discipline stricte (mode strict, quoting, shellcheck) pour des scripts robustes et previsibles."
+     "text": "Bash est le shell et langage de script Unix omniprésent, colle universel de l'automatisation : provisioning, glue de pipelines CI, orchestration d'opérations serveur et tâches d'exploitation. Sa disponibilité par défaut sur quasiment tout système Linux en fait l'outil incontournable pour scripter rapidement, à condition d'appliquer une discipline stricte (mode strict, quoting, shellcheck) pour des scripts robustes et prévisibles."
     },
     {
      "type": "p",
-     "text": "Cet article fait partie d'une serie de cinq consacree a Bash, abordant successivement les fondamentaux, l'installation, l'integration CI/CD, la production et le depannage. Chaque volet est autonome et orienté pratique d'ingenierie."
+     "text": "Cet article fait partie d'une série de cinq consacrée à Bash, abordant successivement les fondamentaux, l'installation, l'intégration CI/CD, la production et le dépannage. Chaque volet est autonome et orienté pratique d'ingénierie."
     },
     {
      "type": "h2",
@@ -204,27 +204,27 @@
     },
     {
      "type": "p",
-     "text": "Une installation 'qui marche' ne suffit pas : viser des le depart une mise en place reproductible, versionnee et conforme aux contraintes de production."
+     "text": "Une installation 'qui marche' ne suffit pas : viser dès le départ une mise en place reproductible, versionnée et conforme aux contraintes de production."
     },
     {
      "type": "p",
-     "text": "Bash present par defaut ; epingler #!/usr/bin/env bash et viser bash 4+ pour mapfile/associatifs. Bien maitrise, cet aspect reduit les interventions manuelles et securise les cycles de deploiement, ce qui est precisement l'objectif d'une demarche DevOps mature. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "Bash présent par défaut ; épingler #!/usr/bin/env bash et viser bash 4+ pour mapfile/associatifs. Bien maîtrisé, cet aspect réduit les interventions manuelles et sécurise les cycles de déploiement, ce qui est précisément l'objectif d'une démarche DevOps mature. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "p",
-     "text": "Integrer shellcheck en pre-commit/CI ; structurer en fonctions + main(). Ignore, il devient une source recurrente d'incidents difficiles a tracer, car la cause racine est souvent loin du symptome observe. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "Intégrer shellcheck en pre-commit/CI ; structurer en fonctions + main(). Ignoré, il devient une source récurrente d'incidents difficiles à tracer, car la cause racine est souvent loin du symptôme observé. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "Variables en lecture seule pour les constantes, locales dans les fonctions. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-equipes ou la moindre divergence de configuration coute cher. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "Variables en lecture seule pour les constantes, locales dans les fonctions. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-équipes où la moindre divergence de configuration coûte cher. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "Fichiers de conf source-es avec validation ; pas de logique metier lourde (passer a Python au-dela). Dans un contexte reglemente (bancaire / PCI DSS), c'est aussi une exigence d'auditabilite : ce qui n'est pas tracable n'est pas conforme. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "Fichiers de conf source-es avec validation ; pas de logique métier lourde (passer à Python au-delà). Dans un contexte réglementé (bancaire / PCI DSS), c'est aussi une exigence d'auditabilité : ce qui n'est pas traçable n'est pas conforme. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "p",
-     "text": "Conventions : noms explicites, usage()/help, codes de sortie documentes. Ce point fait souvent la difference entre une plateforme que l'on subit et une plateforme que l'on pilote. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. L'effet est tangible sur le temps de mise en production et sur la qualite percue par les equipes de developpement. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "Conventions : noms explicites, usage()/help, codes de sortie documentés. Ce point fait souvent la différence entre une plateforme que l'on subit et une plateforme que l'on pilote. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. L'effet est tangible sur le temps de mise en production et sur la qualité perçue par les équipes de développement. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "h2",
@@ -232,38 +232,38 @@
     },
     {
      "type": "p",
-     "text": "Avant toute mise en oeuvre, il faut un modele mental correct de Bash. Les points suivants constituent la base sans laquelle l'outil reste une boite noire fragile."
+     "text": "Avant toute mise en œuvre, il faut un modèle mental correct de Bash. Les points suivants constituent la base sans laquelle l'outil reste une boîte noire fragile."
     },
     {
      "type": "p",
-     "text": "Le mode strict (set -euo pipefail) transforme les erreurs silencieuses en echecs immediats — indispensable. Le negliger revient a accumuler une dette technique invisible jusqu'au jour ou elle bloque une livraison critique. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "Le mode strict (set -euo pipefail) transforme les erreurs silencieuses en échecs immédiats — indispensable. Le négliger revient à accumuler une dette technique invisible jusqu'au jour où elle bloque une livraison critique. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "p",
-     "text": "Le quoting (\"$var\") evite le word-splitting/glob : source n1 des bugs shell. Concretement, ce point conditionne la fiabilite et la reproductibilite de toute la chaine de livraison : un ecart ici se propage a l'ensemble des environnements. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "Le quoting (\"$var\") évite le word-splitting/glob : source n1 des bugs shell. Concrètement, ce point conditionne la fiabilité et la reproductibilité de toute la chaîne de livraison : un écart ici se propage à l'ensemble des environnements. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "p",
-     "text": "trap garantit le nettoyage (fichiers temporaires, verrous) meme en cas d'erreur/signal. En pratique, c'est un facteur direct de stabilite en production et de reduction du temps de diagnostic lorsqu'un incident survient. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "trap garantit le nettoyage (fichiers temporaires, verrous) même en cas d'erreur/signal. En pratique, c'est un facteur direct de stabilité en production et de réduction du temps de diagnostic lorsqu'un incident survient. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "Codes de retour et pipefail : controler l'echec de chaque maillon d'un pipe. Bien maitrise, cet aspect reduit les interventions manuelles et securise les cycles de deploiement, ce qui est precisement l'objectif d'une demarche DevOps mature. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "Codes de retour et pipefail : contrôler l'échec de chaque maillon d'un pipe. Bien maîtrisé, cet aspect réduit les interventions manuelles et sécurise les cycles de déploiement, ce qui est précisément l'objectif d'une démarche DevOps mature. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "h2",
-     "text": "Resume des commandes essentielles"
+     "text": "Résumé des commandes essentielles"
     },
     {
      "type": "p",
-     "text": "Aide-memoire operationnel des commandes et configurations les plus utilisees au quotidien. Chaque entree indique la commande puis son role."
+     "text": "Aide-mémoire opérationnel des commandes et configurations les plus utilisées au quotidien. Chaque entrée indique la commande puis son rôle."
     },
     {
      "type": "cmds",
      "items": [
       {
        "cmd": "set -euo pipefail",
-       "desc": "Mode strict (echec rapide, vars non definies)"
+       "desc": "Mode strict (échec rapide, vars non définies)"
       },
       {
        "cmd": "trap 'cleanup' EXIT INT TERM",
@@ -275,11 +275,11 @@
       },
       {
        "cmd": "bash -n script.sh",
-       "desc": "Verifier la syntaxe sans executer"
+       "desc": "Vérifier la syntaxe sans exécuter"
       },
       {
        "cmd": "\"${VAR:?message}\"",
-       "desc": "Echouer si variable manquante"
+       "desc": "Échouer si variable manquante"
       },
       {
        "cmd": "mapfile -t arr < <(cmd)",
@@ -287,19 +287,19 @@
       },
       {
        "cmd": "while IFS= read -r l; do ...; done < f",
-       "desc": "Iterer ligne par ligne sans surprise"
+       "desc": "Itérer ligne par ligne sans surprise"
       },
       {
        "cmd": "cmd1 | cmd2 || exit 1",
-       "desc": "Chaine avec gestion d'erreur"
+       "desc": "Chaîne avec gestion d'erreur"
       },
       {
        "cmd": "[[ -n \"$x\" ]] && do_x",
-       "desc": "Test conditionnel sur"
+       "desc": "Test conditionnel sûr"
       },
       {
        "cmd": "printf '%s\\n' \"$msg\"",
-       "desc": "Sortie sure (vs echo)"
+       "desc": "Sortie sûre (vs echo)"
       },
       {
        "cmd": "getopts 'f:v' opt",
@@ -307,7 +307,7 @@
       },
       {
        "cmd": "timeout 30 cmd",
-       "desc": "Borner la duree d'une commande"
+       "desc": "Borner la durée d'une commande"
       }
      ]
     },
@@ -317,15 +317,15 @@
     },
     {
      "type": "p",
-     "text": "L'automatisation du provisioning et de l'orchestration SSH multi-serveurs (12+ noeuds) ainsi que des outils internes haute performance se sont appuyes sur ce socle, fiabilisant l'exploitation a grande echelle. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree."
+     "text": "L'automatisation du provisioning et de l'orchestration SSH multi-serveurs (12+ nœuds) ainsi que des outils internes haute performance se sont appuyés sur ce socle, fiabilisant l'exploitation à grande échelle. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée."
     },
     {
      "type": "h2",
-     "text": "Synthese : bonnes pratiques"
+     "text": "Synthèse : bonnes pratiques"
     },
     {
      "type": "li",
-     "text": "set -euo pipefail + trap + shellcheck systematiques."
+     "text": "set -euo pipefail + trap + shellcheck systématiques."
     },
     {
      "type": "li",
@@ -333,15 +333,15 @@
     },
     {
      "type": "li",
-     "text": "Idempotence, timeout, flock, retries bornes."
+     "text": "Idempotence, timeout, flock, retries bornés."
     },
     {
      "type": "li",
-     "text": "Secrets via env/Vault, validation des entrees."
+     "text": "Secrets via env/Vault, validation des entrées."
     },
     {
      "type": "li",
-     "text": "Seuil de complexite : basculer vers Python/Go."
+     "text": "Seuil de complexité : basculer vers Python/Go."
     },
     {
      "type": "h2",
@@ -349,86 +349,86 @@
     },
     {
      "type": "p",
-     "text": "Maitriser Bash ne se limite pas a connaitre des commandes : il s'agit de l'integrer dans une demarche d'ingenierie reproductible, observable et securisee. Applique avec rigueur, Bash devient un levier mesurable de fiabilite et de velocite des cycles de livraison."
+     "text": "Maîtriser Bash ne se limite pas à connaître des commandes : il s'agit de l'intégrer dans une démarche d'ingénierie reproductible, observable et sécurisée. Appliqué avec rigueur, Bash devient un levier mesurable de fiabilité et de vélocité des cycles de livraison."
     }
    ]
   },
   {
    "slug": "cicd",
-   "title": "Bash dans une chaine CI/CD",
-   "subtitle": "Ou Bash intervient dans le pipeline, et comment le rendre fiable",
+   "title": "Bash dans une chaîne CI/CD",
+   "subtitle": "Où Bash intervient dans le pipeline, et comment le rendre fiable",
    "blocks": [
     {
      "type": "lead",
-     "text": "Cet article montre comment integrer Bash dans une chaine CI/CD : ou il intervient, comment le rendre fiable, et comment il accelere et securise la livraison."
+     "text": "Cet article montre comment intégrer Bash dans une chaîne CI/CD : où il intervient, comment le rendre fiable, et comment il accélère et sécurise la livraison."
     },
     {
      "type": "h2",
-     "text": "Role : que fait Bash ?"
+     "text": "Rôle : que fait Bash ?"
     },
     {
      "type": "p",
-     "text": "Bash est le shell et langage de script Unix omnipresent, colle universel de l'automatisation : provisioning, glue de pipelines CI, orchestration d'operations serveur et taches d'exploitation. Sa disponibilite par defaut sur quasiment tout systeme Linux en fait l'outil incontournable pour scripter rapidement, a condition d'appliquer une discipline stricte (mode strict, quoting, shellcheck) pour des scripts robustes et previsibles."
+     "text": "Bash est le shell et langage de script Unix omniprésent, colle universel de l'automatisation : provisioning, glue de pipelines CI, orchestration d'opérations serveur et tâches d'exploitation. Sa disponibilité par défaut sur quasiment tout système Linux en fait l'outil incontournable pour scripter rapidement, à condition d'appliquer une discipline stricte (mode strict, quoting, shellcheck) pour des scripts robustes et prévisibles."
     },
     {
      "type": "p",
-     "text": "Cet article fait partie d'une serie de cinq consacree a Bash, abordant successivement les fondamentaux, l'installation, l'integration CI/CD, la production et le depannage. Chaque volet est autonome et orienté pratique d'ingenierie."
+     "text": "Cet article fait partie d'une série de cinq consacrée à Bash, abordant successivement les fondamentaux, l'installation, l'intégration CI/CD, la production et le dépannage. Chaque volet est autonome et orienté pratique d'ingénierie."
     },
     {
      "type": "h2",
-     "text": "Integration CI/CD et automatisation"
+     "text": "Intégration CI/CD et automatisation"
     },
     {
      "type": "p",
-     "text": "L'interet de Bash se revele pleinement une fois integre a un pipeline automatise. Voici comment l'y inserer de maniere fiable."
+     "text": "L'intérêt de Bash se révèle pleinement une fois intégré à un pipeline automatisé. Voici comment l'y insérer de manière fiable."
     },
     {
      "type": "p",
-     "text": "Glue de pipelines : wrappers de build/deploy robustes avec set -euo pipefail + trap. Ignore, il devient une source recurrente d'incidents difficiles a tracer, car la cause racine est souvent loin du symptome observe. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "Glue de pipelines : wrappers de build/deploy robustes avec set -euo pipefail + trap. Ignoré, il devient une source récurrente d'incidents difficiles à tracer, car la cause racine est souvent loin du symptôme observé. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "shellcheck obligatoire en CI : echec sur warning pour des scripts fiables. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-equipes ou la moindre divergence de configuration coute cher. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "shellcheck obligatoire en CI : échec sur warning pour des scripts fiables. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-équipes où la moindre divergence de configuration coûte cher. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "Scripts idempotents reutilisables entre environnements (parametres, pas de hardcode). Dans un contexte reglemente (bancaire / PCI DSS), c'est aussi une exigence d'auditabilite : ce qui n'est pas tracable n'est pas conforme. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "Scripts idempotents réutilisables entre environnements (paramètres, pas de hardcode). Dans un contexte réglementé (bancaire / PCI DSS), c'est aussi une exigence d'auditabilité : ce qui n'est pas traçable n'est pas conforme. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "p",
-     "text": "timeout autour des commandes reseau pour eviter les pipelines bloques. Ce point fait souvent la difference entre une plateforme que l'on subit et une plateforme que l'on pilote. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. L'effet est tangible sur le temps de mise en production et sur la qualite percue par les equipes de developpement. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "timeout autour des commandes réseau pour éviter les pipelines bloqués. Ce point fait souvent la différence entre une plateforme que l'on subit et une plateforme que l'on pilote. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. L'effet est tangible sur le temps de mise en production et sur la qualité perçue par les équipes de développement. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "p",
-     "text": "Sortie structuree/journaux clairs pour le diagnostic des jobs. Le negliger revient a accumuler une dette technique invisible jusqu'au jour ou elle bloque une livraison critique. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "Sortie structurée/journaux clairs pour le diagnostic des jobs. Le négliger revient à accumuler une dette technique invisible jusqu'au jour où elle bloque une livraison critique. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "h2",
-     "text": "Bonnes pratiques eprouvees"
+     "text": "Bonnes pratiques éprouvées"
     },
     {
      "type": "p",
-     "text": "Ces principes condensent l'experience operationnelle : ils ne sont pas theoriques mais issus de ce qui evite reellement les incidents."
+     "text": "Ces principes condensent l'expérience opérationnelle : ils ne sont pas théoriques mais issus de ce qui évite réellement les incidents."
     },
     {
      "type": "p",
-     "text": "set -euo pipefail + trap + shellcheck systematiques. Concretement, ce point conditionne la fiabilite et la reproductibilite de toute la chaine de livraison : un ecart ici se propage a l'ensemble des environnements. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "set -euo pipefail + trap + shellcheck systématiques. Concrètement, ce point conditionne la fiabilité et la reproductibilité de toute la chaîne de livraison : un écart ici se propage à l'ensemble des environnements. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "p",
-     "text": "Quoting strict, printf, [[ ]], fonctions + main(). En pratique, c'est un facteur direct de stabilite en production et de reduction du temps de diagnostic lorsqu'un incident survient. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "Quoting strict, printf, [[ ]], fonctions + main(). En pratique, c'est un facteur direct de stabilité en production et de réduction du temps de diagnostic lorsqu'un incident survient. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "Idempotence, timeout, flock, retries bornes. Bien maitrise, cet aspect reduit les interventions manuelles et securise les cycles de deploiement, ce qui est precisement l'objectif d'une demarche DevOps mature. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "Idempotence, timeout, flock, retries bornés. Bien maîtrisé, cet aspect réduit les interventions manuelles et sécurise les cycles de déploiement, ce qui est précisément l'objectif d'une démarche DevOps mature. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "Secrets via env/Vault, validation des entrees. Ignore, il devient une source recurrente d'incidents difficiles a tracer, car la cause racine est souvent loin du symptome observe. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "Secrets via env/Vault, validation des entrées. Ignoré, il devient une source récurrente d'incidents difficiles à tracer, car la cause racine est souvent loin du symptôme observé. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "p",
-     "text": "Seuil de complexite : basculer vers Python/Go. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-equipes ou la moindre divergence de configuration coute cher. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "Seuil de complexité : basculer vers Python/Go. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-équipes où la moindre divergence de configuration coûte cher. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "h2",
@@ -436,15 +436,15 @@
     },
     {
      "type": "p",
-     "text": "L'automatisation du provisioning et de l'orchestration SSH multi-serveurs (12+ noeuds) ainsi que des outils internes haute performance se sont appuyes sur ce socle, fiabilisant l'exploitation a grande echelle. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien."
+     "text": "L'automatisation du provisioning et de l'orchestration SSH multi-serveurs (12+ nœuds) ainsi que des outils internes haute performance se sont appuyés sur ce socle, fiabilisant l'exploitation à grande échelle. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien."
     },
     {
      "type": "h2",
-     "text": "Synthese : bonnes pratiques"
+     "text": "Synthèse : bonnes pratiques"
     },
     {
      "type": "li",
-     "text": "set -euo pipefail + trap + shellcheck systematiques."
+     "text": "set -euo pipefail + trap + shellcheck systématiques."
     },
     {
      "type": "li",
@@ -452,15 +452,15 @@
     },
     {
      "type": "li",
-     "text": "Idempotence, timeout, flock, retries bornes."
+     "text": "Idempotence, timeout, flock, retries bornés."
     },
     {
      "type": "li",
-     "text": "Secrets via env/Vault, validation des entrees."
+     "text": "Secrets via env/Vault, validation des entrées."
     },
     {
      "type": "li",
-     "text": "Seuil de complexite : basculer vers Python/Go."
+     "text": "Seuil de complexité : basculer vers Python/Go."
     },
     {
      "type": "h2",
@@ -468,86 +468,86 @@
     },
     {
      "type": "p",
-     "text": "Maitriser Bash ne se limite pas a connaitre des commandes : il s'agit de l'integrer dans une demarche d'ingenierie reproductible, observable et securisee. Applique avec rigueur, Bash devient un levier mesurable de fiabilite et de velocite des cycles de livraison."
+     "text": "Maîtriser Bash ne se limite pas à connaître des commandes : il s'agit de l'intégrer dans une démarche d'ingénierie reproductible, observable et sécurisée. Appliqué avec rigueur, Bash devient un levier mesurable de fiabilité et de vélocité des cycles de livraison."
     }
    ]
   },
   {
    "slug": "production",
-   "title": "Bash en production : scalabilite et securite",
-   "subtitle": "Haute disponibilite, mise a l'echelle et durcissement",
+   "title": "Bash en production : scalabilité et sécurité",
+   "subtitle": "Haute disponibilité, mise à l'échelle et durcissement",
    "blocks": [
     {
      "type": "lead",
-     "text": "Cet article traite de Bash en production : scalabilite, haute disponibilite et securite, avec les exigences propres aux environnements reglementes."
+     "text": "Cet article traite de Bash en production : scalabilité, haute disponibilité et sécurité, avec les exigences propres aux environnements réglementés."
     },
     {
      "type": "h2",
-     "text": "Role : que fait Bash ?"
+     "text": "Rôle : que fait Bash ?"
     },
     {
      "type": "p",
-     "text": "Bash est le shell et langage de script Unix omnipresent, colle universel de l'automatisation : provisioning, glue de pipelines CI, orchestration d'operations serveur et taches d'exploitation. Sa disponibilite par defaut sur quasiment tout systeme Linux en fait l'outil incontournable pour scripter rapidement, a condition d'appliquer une discipline stricte (mode strict, quoting, shellcheck) pour des scripts robustes et previsibles."
+     "text": "Bash est le shell et langage de script Unix omniprésent, colle universel de l'automatisation : provisioning, glue de pipelines CI, orchestration d'opérations serveur et tâches d'exploitation. Sa disponibilité par défaut sur quasiment tout système Linux en fait l'outil incontournable pour scripter rapidement, à condition d'appliquer une discipline stricte (mode strict, quoting, shellcheck) pour des scripts robustes et prévisibles."
     },
     {
      "type": "p",
-     "text": "Cet article fait partie d'une serie de cinq consacree a Bash, abordant successivement les fondamentaux, l'installation, l'integration CI/CD, la production et le depannage. Chaque volet est autonome et orienté pratique d'ingenierie."
+     "text": "Cet article fait partie d'une série de cinq consacrée à Bash, abordant successivement les fondamentaux, l'installation, l'intégration CI/CD, la production et le dépannage. Chaque volet est autonome et orienté pratique d'ingénierie."
     },
     {
      "type": "h2",
-     "text": "Production, scalabilite et fiabilite"
+     "text": "Production, scalabilité et fiabilité"
     },
     {
      "type": "p",
-     "text": "En production, les exigences changent d'echelle : disponibilite, charge, reprise. Les principes ci-dessous evitent les mauvaises surprises."
+     "text": "En production, les exigences changent d'échelle : disponibilité, charge, reprise. Les principes ci-dessous évitent les mauvaises surprises."
     },
     {
      "type": "p",
-     "text": "Idempotence et verifications prealables : un re-run ne casse rien. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-equipes ou la moindre divergence de configuration coute cher. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "Idempotence et vérifications préalables : un re-run ne casse rien. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-équipes où la moindre divergence de configuration coûte cher. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "trap de nettoyage et verrous (flock) pour eviter les executions concurrentes. Dans un contexte reglemente (bancaire / PCI DSS), c'est aussi une exigence d'auditabilite : ce qui n'est pas tracable n'est pas conforme. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "trap de nettoyage et verrous (flock) pour éviter les exécutions concurrentes. Dans un contexte réglementé (bancaire / PCI DSS), c'est aussi une exigence d'auditabilité : ce qui n'est pas traçable n'est pas conforme. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "p",
-     "text": "timeout + retries bornes pour les operations reseau multi-serveurs. Ce point fait souvent la difference entre une plateforme que l'on subit et une plateforme que l'on pilote. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. L'effet est tangible sur le temps de mise en production et sur la qualite percue par les equipes de developpement. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "timeout + retries bornés pour les opérations réseau multi-serveurs. Ce point fait souvent la différence entre une plateforme que l'on subit et une plateforme que l'on pilote. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. L'effet est tangible sur le temps de mise en production et sur la qualité perçue par les équipes de développement. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "p",
-     "text": "Journalisation horodatee et codes de sortie explicites pour l'exploitation. Le negliger revient a accumuler une dette technique invisible jusqu'au jour ou elle bloque une livraison critique. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "Journalisation horodatée et codes de sortie explicites pour l'exploitation. Le négliger revient à accumuler une dette technique invisible jusqu'au jour où elle bloque une livraison critique. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "p",
-     "text": "Limiter la complexite : au-dela d'un seuil, reecrire en Python/Go. Concretement, ce point conditionne la fiabilite et la reproductibilite de toute la chaine de livraison : un ecart ici se propage a l'ensemble des environnements. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "Limiter la complexité : au-delà d'un seuil, réécrire en Python/Go. Concrètement, ce point conditionne la fiabilité et la reproductibilité de toute la chaîne de livraison : un écart ici se propage à l'ensemble des environnements. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "h2",
-     "text": "Securite et durcissement"
+     "text": "Sécurité et durcissement"
     },
     {
      "type": "p",
-     "text": "La securite n'est pas une option ajoutee a la fin : elle se conçoit des l'architecture, surtout en environnement reglemente."
+     "text": "La sécurité n'est pas une option ajoutée à la fin : elle se conçoit dès l'architecture, surtout en environnement réglementé."
     },
     {
      "type": "p",
-     "text": "Quoting systematique ; jamais d'eval sur entree non fiable. En pratique, c'est un facteur direct de stabilite en production et de reduction du temps de diagnostic lorsqu'un incident survient. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "Quoting systématique ; jamais d'eval sur entrée non fiable. En pratique, c'est un facteur direct de stabilité en production et de réduction du temps de diagnostic lorsqu'un incident survient. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "Pas de secret en dur ni en argument (visible dans ps) : variables d'env/Vault. Bien maitrise, cet aspect reduit les interventions manuelles et securise les cycles de deploiement, ce qui est precisement l'objectif d'une demarche DevOps mature. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "Pas de secret en dur ni en argument (visible dans ps) : variables d'env/Vault. Bien maîtrisé, cet aspect réduit les interventions manuelles et sécurise les cycles de déploiement, ce qui est précisément l'objectif d'une démarche DevOps mature. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "Valider/normaliser les entrees ; chemins absolus, IFS maitrise. Ignore, il devient une source recurrente d'incidents difficiles a tracer, car la cause racine est souvent loin du symptome observe. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "Valider/normaliser les entrées ; chemins absolus, IFS maîtrisé. Ignoré, il devient une source récurrente d'incidents difficiles à tracer, car la cause racine est souvent loin du symptôme observé. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "p",
-     "text": "shellcheck detecte injections et patterns dangereux. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-equipes ou la moindre divergence de configuration coute cher. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "shellcheck détecte injections et patterns dangereux. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-équipes où la moindre divergence de configuration coûte cher. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "p",
-     "text": "Permissions strictes (umask) sur fichiers temporaires sensibles. Dans un contexte reglemente (bancaire / PCI DSS), c'est aussi une exigence d'auditabilite : ce qui n'est pas tracable n'est pas conforme. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualite percue par les equipes de developpement. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "Permissions strictes (umask) sur fichiers temporaires sensibles. Dans un contexte réglementé (bancaire / PCI DSS), c'est aussi une exigence d'auditabilité : ce qui n'est pas traçable n'est pas conforme. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualité perçue par les équipes de développement. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "h2",
@@ -555,15 +555,15 @@
     },
     {
      "type": "p",
-     "text": "L'automatisation du provisioning et de l'orchestration SSH multi-serveurs (12+ noeuds) ainsi que des outils internes haute performance se sont appuyes sur ce socle, fiabilisant l'exploitation a grande echelle. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien."
+     "text": "L'automatisation du provisioning et de l'orchestration SSH multi-serveurs (12+ nœuds) ainsi que des outils internes haute performance se sont appuyés sur ce socle, fiabilisant l'exploitation à grande échelle. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien."
     },
     {
      "type": "h2",
-     "text": "Synthese : bonnes pratiques"
+     "text": "Synthèse : bonnes pratiques"
     },
     {
      "type": "li",
-     "text": "set -euo pipefail + trap + shellcheck systematiques."
+     "text": "set -euo pipefail + trap + shellcheck systématiques."
     },
     {
      "type": "li",
@@ -571,15 +571,15 @@
     },
     {
      "type": "li",
-     "text": "Idempotence, timeout, flock, retries bornes."
+     "text": "Idempotence, timeout, flock, retries bornés."
     },
     {
      "type": "li",
-     "text": "Secrets via env/Vault, validation des entrees."
+     "text": "Secrets via env/Vault, validation des entrées."
     },
     {
      "type": "li",
-     "text": "Seuil de complexite : basculer vers Python/Go."
+     "text": "Seuil de complexité : basculer vers Python/Go."
     },
     {
      "type": "h2",
@@ -587,86 +587,86 @@
     },
     {
      "type": "p",
-     "text": "Maitriser Bash ne se limite pas a connaitre des commandes : il s'agit de l'integrer dans une demarche d'ingenierie reproductible, observable et securisee. Applique avec rigueur, Bash devient un levier mesurable de fiabilite et de velocite des cycles de livraison."
+     "text": "Maîtriser Bash ne se limite pas à connaître des commandes : il s'agit de l'intégrer dans une démarche d'ingénierie reproductible, observable et sécurisée. Appliqué avec rigueur, Bash devient un levier mesurable de fiabilité et de vélocité des cycles de livraison."
     }
    ]
   },
   {
    "slug": "depannage",
-   "title": "Bash : depannage et bonnes pratiques",
-   "subtitle": "Pieges recurrents, symptomes et principes qui evitent la dette",
+   "title": "Bash : dépannage et bonnes pratiques",
+   "subtitle": "Pièges récurrents, symptômes et principes qui évitent la dette",
    "blocks": [
     {
      "type": "lead",
-     "text": "Cet article rassemble le depannage et les bonnes pratiques de Bash : les pieges recurrents, leurs symptomes, et les principes qui evitent la dette operationnelle."
+     "text": "Cet article rassemble le dépannage et les bonnes pratiques de Bash : les pièges récurrents, leurs symptômes, et les principes qui évitent la dette opérationnelle."
     },
     {
      "type": "h2",
-     "text": "Role : que fait Bash ?"
+     "text": "Rôle : que fait Bash ?"
     },
     {
      "type": "p",
-     "text": "Bash est le shell et langage de script Unix omnipresent, colle universel de l'automatisation : provisioning, glue de pipelines CI, orchestration d'operations serveur et taches d'exploitation. Sa disponibilite par defaut sur quasiment tout systeme Linux en fait l'outil incontournable pour scripter rapidement, a condition d'appliquer une discipline stricte (mode strict, quoting, shellcheck) pour des scripts robustes et previsibles."
+     "text": "Bash est le shell et langage de script Unix omniprésent, colle universel de l'automatisation : provisioning, glue de pipelines CI, orchestration d'opérations serveur et tâches d'exploitation. Sa disponibilité par défaut sur quasiment tout système Linux en fait l'outil incontournable pour scripter rapidement, à condition d'appliquer une discipline stricte (mode strict, quoting, shellcheck) pour des scripts robustes et prévisibles."
     },
     {
      "type": "p",
-     "text": "Cet article fait partie d'une serie de cinq consacree a Bash, abordant successivement les fondamentaux, l'installation, l'integration CI/CD, la production et le depannage. Chaque volet est autonome et orienté pratique d'ingenierie."
+     "text": "Cet article fait partie d'une série de cinq consacrée à Bash, abordant successivement les fondamentaux, l'installation, l'intégration CI/CD, la production et le dépannage. Chaque volet est autonome et orienté pratique d'ingénierie."
     },
     {
      "type": "h2",
-     "text": "Pieges courants et depannage"
+     "text": "Pièges courants et dépannage"
     },
     {
      "type": "p",
-     "text": "La plupart des incidents proviennent d'un petit nombre d'erreurs recurrentes. Les reconnaitre tot fait gagner un temps considerable."
+     "text": "La plupart des incidents proviennent d'un petit nombre d'erreurs récurrentes. Les reconnaître tôt fait gagner un temps considérable."
     },
     {
      "type": "p",
-     "text": "Variables non quotees : word-splitting et glob inattendus. Dans un contexte reglemente (bancaire / PCI DSS), c'est aussi une exigence d'auditabilite : ce qui n'est pas tracable n'est pas conforme. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "Variables non quotées : word-splitting et glob inattendus. Dans un contexte réglementé (bancaire / PCI DSS), c'est aussi une exigence d'auditabilité : ce qui n'est pas traçable n'est pas conforme. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "p",
-     "text": "Absence de set -euo pipefail : erreurs silencieuses. Ce point fait souvent la difference entre une plateforme que l'on subit et une plateforme que l'on pilote. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. L'effet est tangible sur le temps de mise en production et sur la qualite percue par les equipes de developpement. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "Absence de set -euo pipefail : erreurs silencieuses. Ce point fait souvent la différence entre une plateforme que l'on subit et une plateforme que l'on pilote. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. L'effet est tangible sur le temps de mise en production et sur la qualité perçue par les équipes de développement. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "p",
-     "text": "Parser ls/echo : utiliser globbing/printf et read. Le negliger revient a accumuler une dette technique invisible jusqu'au jour ou elle bloque une livraison critique. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "Parser ls/echo : utiliser globbing/printf et read. Le négliger revient à accumuler une dette technique invisible jusqu'au jour où elle bloque une livraison critique. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "p",
-     "text": "Secrets en arguments visibles via ps. Concretement, ce point conditionne la fiabilite et la reproductibilite de toute la chaine de livraison : un ecart ici se propage a l'ensemble des environnements. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "Secrets en arguments visibles via ps. Concrètement, ce point conditionne la fiabilité et la reproductibilité de toute la chaîne de livraison : un écart ici se propage à l'ensemble des environnements. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "p",
-     "text": "Scripts trop longs : migrer vers un vrai langage. En pratique, c'est un facteur direct de stabilite en production et de reduction du temps de diagnostic lorsqu'un incident survient. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "Scripts trop longs : migrer vers un vrai langage. En pratique, c'est un facteur direct de stabilité en production et de réduction du temps de diagnostic lorsqu'un incident survient. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "h2",
-     "text": "Bonnes pratiques eprouvees"
+     "text": "Bonnes pratiques éprouvées"
     },
     {
      "type": "p",
-     "text": "Ces principes condensent l'experience operationnelle : ils ne sont pas theoriques mais issus de ce qui evite reellement les incidents."
+     "text": "Ces principes condensent l'expérience opérationnelle : ils ne sont pas théoriques mais issus de ce qui évite réellement les incidents."
     },
     {
      "type": "p",
-     "text": "set -euo pipefail + trap + shellcheck systematiques. Bien maitrise, cet aspect reduit les interventions manuelles et securise les cycles de deploiement, ce qui est precisement l'objectif d'une demarche DevOps mature. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "set -euo pipefail + trap + shellcheck systématiques. Bien maîtrisé, cet aspect réduit les interventions manuelles et sécurise les cycles de déploiement, ce qui est précisément l'objectif d'une démarche DevOps mature. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "Quoting strict, printf, [[ ]], fonctions + main(). Ignore, il devient une source recurrente d'incidents difficiles a tracer, car la cause racine est souvent loin du symptome observe. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "Quoting strict, printf, [[ ]], fonctions + main(). Ignoré, il devient une source récurrente d'incidents difficiles à tracer, car la cause racine est souvent loin du symptôme observé. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "p",
-     "text": "Idempotence, timeout, flock, retries bornes. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-equipes ou la moindre divergence de configuration coute cher. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "Idempotence, timeout, flock, retries bornés. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-équipes où la moindre divergence de configuration coûte cher. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "p",
-     "text": "Secrets via env/Vault, validation des entrees. Dans un contexte reglemente (bancaire / PCI DSS), c'est aussi une exigence d'auditabilite : ce qui n'est pas tracable n'est pas conforme. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualite percue par les equipes de developpement. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "Secrets via env/Vault, validation des entrées. Dans un contexte réglementé (bancaire / PCI DSS), c'est aussi une exigence d'auditabilité : ce qui n'est pas traçable n'est pas conforme. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualité perçue par les équipes de développement. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "p",
-     "text": "Seuil de complexite : basculer vers Python/Go. Ce point fait souvent la difference entre une plateforme que l'on subit et une plateforme que l'on pilote. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "Seuil de complexité : basculer vers Python/Go. Ce point fait souvent la différence entre une plateforme que l'on subit et une plateforme que l'on pilote. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "h2",
@@ -674,15 +674,15 @@
     },
     {
      "type": "p",
-     "text": "L'automatisation du provisioning et de l'orchestration SSH multi-serveurs (12+ noeuds) ainsi que des outils internes haute performance se sont appuyes sur ce socle, fiabilisant l'exploitation a grande echelle. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien."
+     "text": "L'automatisation du provisioning et de l'orchestration SSH multi-serveurs (12+ nœuds) ainsi que des outils internes haute performance se sont appuyés sur ce socle, fiabilisant l'exploitation à grande échelle. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien."
     },
     {
      "type": "h2",
-     "text": "Synthese : bonnes pratiques"
+     "text": "Synthèse : bonnes pratiques"
     },
     {
      "type": "li",
-     "text": "set -euo pipefail + trap + shellcheck systematiques."
+     "text": "set -euo pipefail + trap + shellcheck systématiques."
     },
     {
      "type": "li",
@@ -690,15 +690,15 @@
     },
     {
      "type": "li",
-     "text": "Idempotence, timeout, flock, retries bornes."
+     "text": "Idempotence, timeout, flock, retries bornés."
     },
     {
      "type": "li",
-     "text": "Secrets via env/Vault, validation des entrees."
+     "text": "Secrets via env/Vault, validation des entrées."
     },
     {
      "type": "li",
-     "text": "Seuil de complexite : basculer vers Python/Go."
+     "text": "Seuil de complexité : basculer vers Python/Go."
     },
     {
      "type": "h2",
@@ -706,7 +706,7 @@
     },
     {
      "type": "p",
-     "text": "Maitriser Bash ne se limite pas a connaitre des commandes : il s'agit de l'integrer dans une demarche d'ingenierie reproductible, observable et securisee. Applique avec rigueur, Bash devient un levier mesurable de fiabilite et de velocite des cycles de livraison."
+     "text": "Maîtriser Bash ne se limite pas à connaître des commandes : il s'agit de l'intégrer dans une démarche d'ingénierie reproductible, observable et sécurisée. Appliqué avec rigueur, Bash devient un levier mesurable de fiabilité et de vélocité des cycles de livraison."
     }
    ]
   }

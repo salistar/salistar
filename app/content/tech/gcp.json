@@ -2,7 +2,7 @@
  "slug": "gcp",
  "name": "Google Cloud (GCP)",
  "category": "Cloud",
- "role": "Google Cloud Platform fournit calcul (GCE, GKE, Cloud Run), stockage (GCS), reseau, donnees (BigQuery) et un modele IAM hierarchique (Organisation > Dossiers > Projets). GKE est l'un des Kubernetes manages les plus aboutis, et la philosophie SRE de Google irrigue l'outillage (Cloud Operations). GCP est un socle privilegie pour des plateformes data/IA et des deploiements Kubernetes a grande echelle.",
+ "role": "Google Cloud Platform fournit calcul (GCE, GKE, Cloud Run), stockage (GCS), réseau, données (BigQuery) et un modèle IAM hiérarchique (Organisation > Dossiers > Projets). GKE est l'un des Kubernetes managés les plus aboutis, et la philosophie SRE de Google irrigue l'outillage (Cloud Operations). GCP est un socle privilégié pour des plateformes data/IA et des déploiements Kubernetes à grande échelle.",
  "commands": [
   {
    "cmd": "gcloud auth login / gcloud config set project P",
@@ -18,7 +18,7 @@
   },
   {
    "cmd": "gcloud run deploy app --image IMG --region R",
-   "desc": "Deployer sur Cloud Run"
+   "desc": "Déployer sur Cloud Run"
   },
   {
    "cmd": "gcloud compute instances list",
@@ -26,7 +26,7 @@
   },
   {
    "cmd": "gcloud iam service-accounts create sa",
-   "desc": "Creer un compte de service"
+   "desc": "Créer un compte de service"
   },
   {
    "cmd": "gcloud secrets versions access latest --secret=s",
@@ -38,7 +38,7 @@
   },
   {
    "cmd": "gcloud logging read 'severity>=ERROR' --limit 50",
-   "desc": "Logs filtres"
+   "desc": "Logs filtrés"
   },
   {
    "cmd": "gcloud projects get-iam-policy P",
@@ -50,30 +50,30 @@
   },
   {
    "cmd": "gcloud billing budgets create ...",
-   "desc": "Budget/alerting cout"
+   "desc": "Budget/alerting coût"
   }
  ],
  "articles": [
   {
    "slug": "fondamentaux",
    "title": "Google Cloud (GCP) : fondamentaux et architecture",
-   "subtitle": "Le modele mental indispensable pour exploiter Google Cloud (GCP) sans le subir",
+   "subtitle": "Le modèle mental indispensable pour exploiter Google Cloud (GCP) sans le subir",
    "blocks": [
     {
      "type": "lead",
-     "text": "Cet article pose les fondamentaux et l'architecture de Google Cloud (GCP). Comprendre ces mecanismes est le prerequis pour l'exploiter de maniere fiable, et non comme une boite noire."
+     "text": "Cet article pose les fondamentaux et l'architecture de Google Cloud (GCP). Comprendre ces mécanismes est le prérequis pour l'exploiter de manière fiable, et non comme une boîte noire."
     },
     {
      "type": "h2",
-     "text": "Role : que fait Google Cloud (GCP) ?"
+     "text": "Rôle : que fait Google Cloud (GCP) ?"
     },
     {
      "type": "p",
-     "text": "Google Cloud Platform fournit calcul (GCE, GKE, Cloud Run), stockage (GCS), reseau, donnees (BigQuery) et un modele IAM hierarchique (Organisation > Dossiers > Projets). GKE est l'un des Kubernetes manages les plus aboutis, et la philosophie SRE de Google irrigue l'outillage (Cloud Operations). GCP est un socle privilegie pour des plateformes data/IA et des deploiements Kubernetes a grande echelle."
+     "text": "Google Cloud Platform fournit calcul (GCE, GKE, Cloud Run), stockage (GCS), réseau, données (BigQuery) et un modèle IAM hiérarchique (Organisation > Dossiers > Projets). GKE est l'un des Kubernetes managés les plus aboutis, et la philosophie SRE de Google irrigue l'outillage (Cloud Operations). GCP est un socle privilégié pour des plateformes data/IA et des déploiements Kubernetes à grande échelle."
     },
     {
      "type": "p",
-     "text": "Cet article fait partie d'une serie de cinq consacree a Google Cloud (GCP), abordant successivement les fondamentaux, l'installation, l'integration CI/CD, la production et le depannage. Chaque volet est autonome et orienté pratique d'ingenierie."
+     "text": "Cet article fait partie d'une série de cinq consacrée à Google Cloud (GCP), abordant successivement les fondamentaux, l'installation, l'intégration CI/CD, la production et le dépannage. Chaque volet est autonome et orienté pratique d'ingénierie."
     },
     {
      "type": "h2",
@@ -81,59 +81,59 @@
     },
     {
      "type": "p",
-     "text": "Avant toute mise en oeuvre, il faut un modele mental correct de Google Cloud (GCP). Les points suivants constituent la base sans laquelle l'outil reste une boite noire fragile."
+     "text": "Avant toute mise en œuvre, il faut un modèle mental correct de Google Cloud (GCP). Les points suivants constituent la base sans laquelle l'outil reste une boîte noire fragile."
     },
     {
      "type": "p",
-     "text": "Hierarchie IAM : Organisation > Dossiers > Projets ; roles predefinis/custom, least privilege. Ce point fait souvent la difference entre une plateforme que l'on subit et une plateforme que l'on pilote. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. L'effet est tangible sur le temps de mise en production et sur la qualite percue par les equipes de developpement. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "Hiérarchie IAM : Organisation > Dossiers > Projets ; rôles prédéfinis/custom, least privilege. Ce point fait souvent la différence entre une plateforme que l'on subit et une plateforme que l'on pilote. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. L'effet est tangible sur le temps de mise en production et sur la qualité perçue par les équipes de développement. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "p",
-     "text": "GKE (Autopilot/Standard) : Kubernetes manage avec upgrades et scaling automatises. Le negliger revient a accumuler une dette technique invisible jusqu'au jour ou elle bloque une livraison critique. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "GKE (Autopilot/Standard) : Kubernetes managé avec upgrades et scaling automatisés. Le négliger revient à accumuler une dette technique invisible jusqu'au jour où elle bloque une livraison critique. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "p",
-     "text": "Cloud Run : conteneurs serverless scalant a zero ; Artifact Registry pour les images. Concretement, ce point conditionne la fiabilite et la reproductibilite de toute la chaine de livraison : un ecart ici se propage a l'ensemble des environnements. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "Cloud Run : conteneurs serverless scalant à zéro ; Artifact Registry pour les images. Concrètement, ce point conditionne la fiabilité et la reproductibilité de toute la chaîne de livraison : un écart ici se propage à l'ensemble des environnements. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "p",
-     "text": "Workload Identity Federation : CI/charges sans cle de compte de service. En pratique, c'est un facteur direct de stabilite en production et de reduction du temps de diagnostic lorsqu'un incident survient. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "Workload Identity Federation : CI/charges sans clé de compte de service. En pratique, c'est un facteur direct de stabilité en production et de réduction du temps de diagnostic lorsqu'un incident survient. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "Cloud Operations (Logging/Monitoring/Trace) : observabilite integree d'inspiration SRE. Bien maitrise, cet aspect reduit les interventions manuelles et securise les cycles de deploiement, ce qui est precisement l'objectif d'une demarche DevOps mature. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "Cloud Operations (Logging/Monitoring/Trace) : observabilité intégrée d'inspiration SRE. Bien maîtrisé, cet aspect réduit les interventions manuelles et sécurise les cycles de déploiement, ce qui est précisément l'objectif d'une démarche DevOps mature. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "IaC via Terraform Google provider ; projets comme unite d'isolation. Ignore, il devient une source recurrente d'incidents difficiles a tracer, car la cause racine est souvent loin du symptome observe. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "IaC via Terraform Google provider ; projets comme unité d'isolation. Ignoré, il devient une source récurrente d'incidents difficiles à tracer, car la cause racine est souvent loin du symptôme observé. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "h2",
-     "text": "Pieges courants et depannage"
+     "text": "Pièges courants et dépannage"
     },
     {
      "type": "p",
-     "text": "La plupart des incidents proviennent d'un petit nombre d'erreurs recurrentes. Les reconnaitre tot fait gagner un temps considerable."
+     "text": "La plupart des incidents proviennent d'un petit nombre d'erreurs récurrentes. Les reconnaître tôt fait gagner un temps considérable."
     },
     {
      "type": "p",
-     "text": "Cles de compte de service exportees : utiliser WIF. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-equipes ou la moindre divergence de configuration coute cher. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "Clés de compte de service exportées : utiliser WIF. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-équipes où la moindre divergence de configuration coûte cher. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "p",
-     "text": "Roles primitifs Owner/Editor trop larges : roles fins. Dans un contexte reglemente (bancaire / PCI DSS), c'est aussi une exigence d'auditabilite : ce qui n'est pas tracable n'est pas conforme. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualite percue par les equipes de developpement. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "Rôles primitifs Owner/Editor trop larges : rôles fins. Dans un contexte réglementé (bancaire / PCI DSS), c'est aussi une exigence d'auditabilité : ce qui n'est pas traçable n'est pas conforme. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualité perçue par les équipes de développement. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "p",
-     "text": "Buckets GCS publics par erreur. Ce point fait souvent la difference entre une plateforme que l'on subit et une plateforme que l'on pilote. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "Buckets GCS publics par erreur. Ce point fait souvent la différence entre une plateforme que l'on subit et une plateforme que l'on pilote. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "p",
-     "text": "Clusters publics non restreints. Le negliger revient a accumuler une dette technique invisible jusqu'au jour ou elle bloque une livraison critique. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "Clusters publics non restreints. Le négliger revient à accumuler une dette technique invisible jusqu'au jour où elle bloque une livraison critique. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "Absence de labels de cout : derive budgetaire. Concretement, ce point conditionne la fiabilite et la reproductibilite de toute la chaine de livraison : un ecart ici se propage a l'ensemble des environnements. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "Absence de labels de coût : dérive budgétaire. Concrètement, ce point conditionne la fiabilité et la reproductibilité de toute la chaîne de livraison : un écart ici se propage à l'ensemble des environnements. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "h2",
@@ -141,19 +141,19 @@
     },
     {
      "type": "p",
-     "text": "Sur des environnements multi-cloud (AWS/GCP/Hetzner), ce socle a servi a provisionner des infrastructures completes reproductibles et a operer des clusters Kubernetes manages de maniere homogene. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable."
+     "text": "Sur des environnements multi-cloud (AWS/GCP/Hetzner), ce socle a servi à provisionner des infrastructures complètes reproductibles et à opérer des clusters Kubernetes managés de manière homogène. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable."
     },
     {
      "type": "h2",
-     "text": "Synthese : bonnes pratiques"
+     "text": "Synthèse : bonnes pratiques"
     },
     {
      "type": "li",
-     "text": "Hierarchie IAM + projets isoles, WIF pour le CI."
+     "text": "Hiérarchie IAM + projets isolés, WIF pour le CI."
     },
     {
      "type": "li",
-     "text": "Terraform + state chiffre/verrouille."
+     "text": "Terraform + state chiffré/verrouillé."
     },
     {
      "type": "li",
@@ -173,30 +173,30 @@
     },
     {
      "type": "p",
-     "text": "Maitriser Google Cloud (GCP) ne se limite pas a connaitre des commandes : il s'agit de l'integrer dans une demarche d'ingenierie reproductible, observable et securisee. Applique avec rigueur, Google Cloud (GCP) devient un levier mesurable de fiabilite et de velocite des cycles de livraison."
+     "text": "Maîtriser Google Cloud (GCP) ne se limite pas à connaître des commandes : il s'agit de l'intégrer dans une démarche d'ingénierie reproductible, observable et sécurisée. Appliqué avec rigueur, Google Cloud (GCP) devient un levier mesurable de fiabilité et de vélocité des cycles de livraison."
     }
    ]
   },
   {
    "slug": "installation",
-   "title": "Installer et configurer Google Cloud (GCP) (approche industrialisee)",
-   "subtitle": "Une mise en place reproductible, versionnee et prete pour la production",
+   "title": "Installer et configurer Google Cloud (GCP) (approche industrialisée)",
+   "subtitle": "Une mise en place reproductible, versionnée et prête pour la production",
    "blocks": [
     {
      "type": "lead",
-     "text": "Cet article detaille l'installation et la configuration de Google Cloud (GCP) selon une approche industrialisee : reproductible, versionnee et prete pour la production des le depart."
+     "text": "Cet article détaille l'installation et la configuration de Google Cloud (GCP) selon une approche industrialisée : reproductible, versionnée et prête pour la production dès le départ."
     },
     {
      "type": "h2",
-     "text": "Role : que fait Google Cloud (GCP) ?"
+     "text": "Rôle : que fait Google Cloud (GCP) ?"
     },
     {
      "type": "p",
-     "text": "Google Cloud Platform fournit calcul (GCE, GKE, Cloud Run), stockage (GCS), reseau, donnees (BigQuery) et un modele IAM hierarchique (Organisation > Dossiers > Projets). GKE est l'un des Kubernetes manages les plus aboutis, et la philosophie SRE de Google irrigue l'outillage (Cloud Operations). GCP est un socle privilegie pour des plateformes data/IA et des deploiements Kubernetes a grande echelle."
+     "text": "Google Cloud Platform fournit calcul (GCE, GKE, Cloud Run), stockage (GCS), réseau, données (BigQuery) et un modèle IAM hiérarchique (Organisation > Dossiers > Projets). GKE est l'un des Kubernetes managés les plus aboutis, et la philosophie SRE de Google irrigue l'outillage (Cloud Operations). GCP est un socle privilégié pour des plateformes data/IA et des déploiements Kubernetes à grande échelle."
     },
     {
      "type": "p",
-     "text": "Cet article fait partie d'une serie de cinq consacree a Google Cloud (GCP), abordant successivement les fondamentaux, l'installation, l'integration CI/CD, la production et le depannage. Chaque volet est autonome et orienté pratique d'ingenierie."
+     "text": "Cet article fait partie d'une série de cinq consacrée à Google Cloud (GCP), abordant successivement les fondamentaux, l'installation, l'intégration CI/CD, la production et le dépannage. Chaque volet est autonome et orienté pratique d'ingénierie."
     },
     {
      "type": "h2",
@@ -204,27 +204,27 @@
     },
     {
      "type": "p",
-     "text": "Une installation 'qui marche' ne suffit pas : viser des le depart une mise en place reproductible, versionnee et conforme aux contraintes de production."
+     "text": "Une installation 'qui marche' ne suffit pas : viser dès le départ une mise en place reproductible, versionnée et conforme aux contraintes de production."
     },
     {
      "type": "p",
-     "text": "Structure Organisation/Dossiers/Projets ; projets separes prod/non-prod. Le negliger revient a accumuler une dette technique invisible jusqu'au jour ou elle bloque une livraison critique. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "Structure Organisation/Dossiers/Projets ; projets séparés prod/non-prod. Le négliger revient à accumuler une dette technique invisible jusqu'au jour où elle bloque une livraison critique. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "p",
-     "text": "Workload Identity Federation pour le CI ; SSO pour les humains. Concretement, ce point conditionne la fiabilite et la reproductibilite de toute la chaine de livraison : un ecart ici se propage a l'ensemble des environnements. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "Workload Identity Federation pour le CI ; SSO pour les humains. Concrètement, ce point conditionne la fiabilité et la reproductibilité de toute la chaîne de livraison : un écart ici se propage à l'ensemble des environnements. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "p",
-     "text": "Tout en Terraform, state distant chiffre/verrouille. En pratique, c'est un facteur direct de stabilite en production et de reduction du temps de diagnostic lorsqu'un incident survient. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "Tout en Terraform, state distant chiffré/verrouillé. En pratique, c'est un facteur direct de stabilité en production et de réduction du temps de diagnostic lorsqu'un incident survient. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "VPC partage, Private Google Access, pas d'IP publique inutile. Bien maitrise, cet aspect reduit les interventions manuelles et securise les cycles de deploiement, ce qui est precisement l'objectif d'une demarche DevOps mature. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "VPC partagé, Private Google Access, pas d'IP publique inutile. Bien maîtrisé, cet aspect réduit les interventions manuelles et sécurise les cycles de déploiement, ce qui est précisément l'objectif d'une démarche DevOps mature. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "Budgets/labels de cout et logs centralises des le depart. Ignore, il devient une source recurrente d'incidents difficiles a tracer, car la cause racine est souvent loin du symptome observe. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "Budgets/labels de coût et logs centralisés dès le départ. Ignoré, il devient une source récurrente d'incidents difficiles à tracer, car la cause racine est souvent loin du symptôme observé. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "h2",
@@ -232,31 +232,31 @@
     },
     {
      "type": "p",
-     "text": "Avant toute mise en oeuvre, il faut un modele mental correct de Google Cloud (GCP). Les points suivants constituent la base sans laquelle l'outil reste une boite noire fragile."
+     "text": "Avant toute mise en œuvre, il faut un modèle mental correct de Google Cloud (GCP). Les points suivants constituent la base sans laquelle l'outil reste une boîte noire fragile."
     },
     {
      "type": "p",
-     "text": "Hierarchie IAM : Organisation > Dossiers > Projets ; roles predefinis/custom, least privilege. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-equipes ou la moindre divergence de configuration coute cher. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "Hiérarchie IAM : Organisation > Dossiers > Projets ; rôles prédéfinis/custom, least privilege. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-équipes où la moindre divergence de configuration coûte cher. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "p",
-     "text": "GKE (Autopilot/Standard) : Kubernetes manage avec upgrades et scaling automatises. Dans un contexte reglemente (bancaire / PCI DSS), c'est aussi une exigence d'auditabilite : ce qui n'est pas tracable n'est pas conforme. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualite percue par les equipes de developpement. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "GKE (Autopilot/Standard) : Kubernetes managé avec upgrades et scaling automatisés. Dans un contexte réglementé (bancaire / PCI DSS), c'est aussi une exigence d'auditabilité : ce qui n'est pas traçable n'est pas conforme. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualité perçue par les équipes de développement. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "p",
-     "text": "Cloud Run : conteneurs serverless scalant a zero ; Artifact Registry pour les images. Ce point fait souvent la difference entre une plateforme que l'on subit et une plateforme que l'on pilote. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "Cloud Run : conteneurs serverless scalant à zéro ; Artifact Registry pour les images. Ce point fait souvent la différence entre une plateforme que l'on subit et une plateforme que l'on pilote. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "p",
-     "text": "Workload Identity Federation : CI/charges sans cle de compte de service. Le negliger revient a accumuler une dette technique invisible jusqu'au jour ou elle bloque une livraison critique. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "Workload Identity Federation : CI/charges sans clé de compte de service. Le négliger revient à accumuler une dette technique invisible jusqu'au jour où elle bloque une livraison critique. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "h2",
-     "text": "Resume des commandes essentielles"
+     "text": "Résumé des commandes essentielles"
     },
     {
      "type": "p",
-     "text": "Aide-memoire operationnel des commandes et configurations les plus utilisees au quotidien. Chaque entree indique la commande puis son role."
+     "text": "Aide-mémoire opérationnel des commandes et configurations les plus utilisées au quotidien. Chaque entrée indique la commande puis son rôle."
     },
     {
      "type": "cmds",
@@ -275,7 +275,7 @@
       },
       {
        "cmd": "gcloud run deploy app --image IMG --region R",
-       "desc": "Deployer sur Cloud Run"
+       "desc": "Déployer sur Cloud Run"
       },
       {
        "cmd": "gcloud compute instances list",
@@ -283,7 +283,7 @@
       },
       {
        "cmd": "gcloud iam service-accounts create sa",
-       "desc": "Creer un compte de service"
+       "desc": "Créer un compte de service"
       },
       {
        "cmd": "gcloud secrets versions access latest --secret=s",
@@ -295,7 +295,7 @@
       },
       {
        "cmd": "gcloud logging read 'severity>=ERROR' --limit 50",
-       "desc": "Logs filtres"
+       "desc": "Logs filtrés"
       },
       {
        "cmd": "gcloud projects get-iam-policy P",
@@ -307,7 +307,7 @@
       },
       {
        "cmd": "gcloud billing budgets create ...",
-       "desc": "Budget/alerting cout"
+       "desc": "Budget/alerting coût"
       }
      ]
     },
@@ -317,19 +317,19 @@
     },
     {
      "type": "p",
-     "text": "Sur des environnements multi-cloud (AWS/GCP/Hetzner), ce socle a servi a provisionner des infrastructures completes reproductibles et a operer des clusters Kubernetes manages de maniere homogene. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree."
+     "text": "Sur des environnements multi-cloud (AWS/GCP/Hetzner), ce socle a servi à provisionner des infrastructures complètes reproductibles et à opérer des clusters Kubernetes managés de manière homogène. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée."
     },
     {
      "type": "h2",
-     "text": "Synthese : bonnes pratiques"
+     "text": "Synthèse : bonnes pratiques"
     },
     {
      "type": "li",
-     "text": "Hierarchie IAM + projets isoles, WIF pour le CI."
+     "text": "Hiérarchie IAM + projets isolés, WIF pour le CI."
     },
     {
      "type": "li",
-     "text": "Terraform + state chiffre/verrouille."
+     "text": "Terraform + state chiffré/verrouillé."
     },
     {
      "type": "li",
@@ -349,86 +349,86 @@
     },
     {
      "type": "p",
-     "text": "Maitriser Google Cloud (GCP) ne se limite pas a connaitre des commandes : il s'agit de l'integrer dans une demarche d'ingenierie reproductible, observable et securisee. Applique avec rigueur, Google Cloud (GCP) devient un levier mesurable de fiabilite et de velocite des cycles de livraison."
+     "text": "Maîtriser Google Cloud (GCP) ne se limite pas à connaître des commandes : il s'agit de l'intégrer dans une démarche d'ingénierie reproductible, observable et sécurisée. Appliqué avec rigueur, Google Cloud (GCP) devient un levier mesurable de fiabilité et de vélocité des cycles de livraison."
     }
    ]
   },
   {
    "slug": "cicd",
-   "title": "Google Cloud (GCP) dans une chaine CI/CD",
-   "subtitle": "Ou Google Cloud (GCP) intervient dans le pipeline, et comment le rendre fiable",
+   "title": "Google Cloud (GCP) dans une chaîne CI/CD",
+   "subtitle": "Où Google Cloud (GCP) intervient dans le pipeline, et comment le rendre fiable",
    "blocks": [
     {
      "type": "lead",
-     "text": "Cet article montre comment integrer Google Cloud (GCP) dans une chaine CI/CD : ou il intervient, comment le rendre fiable, et comment il accelere et securise la livraison."
+     "text": "Cet article montre comment intégrer Google Cloud (GCP) dans une chaîne CI/CD : où il intervient, comment le rendre fiable, et comment il accélère et sécurise la livraison."
     },
     {
      "type": "h2",
-     "text": "Role : que fait Google Cloud (GCP) ?"
+     "text": "Rôle : que fait Google Cloud (GCP) ?"
     },
     {
      "type": "p",
-     "text": "Google Cloud Platform fournit calcul (GCE, GKE, Cloud Run), stockage (GCS), reseau, donnees (BigQuery) et un modele IAM hierarchique (Organisation > Dossiers > Projets). GKE est l'un des Kubernetes manages les plus aboutis, et la philosophie SRE de Google irrigue l'outillage (Cloud Operations). GCP est un socle privilegie pour des plateformes data/IA et des deploiements Kubernetes a grande echelle."
+     "text": "Google Cloud Platform fournit calcul (GCE, GKE, Cloud Run), stockage (GCS), réseau, données (BigQuery) et un modèle IAM hiérarchique (Organisation > Dossiers > Projets). GKE est l'un des Kubernetes managés les plus aboutis, et la philosophie SRE de Google irrigue l'outillage (Cloud Operations). GCP est un socle privilégié pour des plateformes data/IA et des déploiements Kubernetes à grande échelle."
     },
     {
      "type": "p",
-     "text": "Cet article fait partie d'une serie de cinq consacree a Google Cloud (GCP), abordant successivement les fondamentaux, l'installation, l'integration CI/CD, la production et le depannage. Chaque volet est autonome et orienté pratique d'ingenierie."
+     "text": "Cet article fait partie d'une série de cinq consacrée à Google Cloud (GCP), abordant successivement les fondamentaux, l'installation, l'intégration CI/CD, la production et le dépannage. Chaque volet est autonome et orienté pratique d'ingénierie."
     },
     {
      "type": "h2",
-     "text": "Integration CI/CD et automatisation"
+     "text": "Intégration CI/CD et automatisation"
     },
     {
      "type": "p",
-     "text": "L'interet de Google Cloud (GCP) se revele pleinement une fois integre a un pipeline automatise. Voici comment l'y inserer de maniere fiable."
+     "text": "L'intérêt de Google Cloud (GCP) se révèle pleinement une fois intégré à un pipeline automatisé. Voici comment l'y insérer de manière fiable."
     },
     {
      "type": "p",
-     "text": "Workload Identity Federation -> token court-vivant : pas de cle SA en CI. Concretement, ce point conditionne la fiabilite et la reproductibilite de toute la chaine de livraison : un ecart ici se propage a l'ensemble des environnements. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "Workload Identity Federation -> token court-vivant : pas de clé SA en CI. Concrètement, ce point conditionne la fiabilité et la reproductibilité de toute la chaîne de livraison : un écart ici se propage à l'ensemble des environnements. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "p",
-     "text": "Cloud Build/Actions -> Artifact Registry -> deploy GKE/Cloud Run -> health-check. En pratique, c'est un facteur direct de stabilite en production et de reduction du temps de diagnostic lorsqu'un incident survient. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "Cloud Build/Actions -> Artifact Registry -> deploy GKE/Cloud Run -> health-check. En pratique, c'est un facteur direct de stabilité en production et de réduction du temps de diagnostic lorsqu'un incident survient. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "Promotion immuable par digest ; isolation par projet. Bien maitrise, cet aspect reduit les interventions manuelles et securise les cycles de deploiement, ce qui est precisement l'objectif d'une demarche DevOps mature. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "Promotion immuable par digest ; isolation par projet. Bien maîtrisé, cet aspect réduit les interventions manuelles et sécurise les cycles de déploiement, ce qui est précisément l'objectif d'une démarche DevOps mature. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "Secrets via Secret Manager injectes au runtime. Ignore, il devient une source recurrente d'incidents difficiles a tracer, car la cause racine est souvent loin du symptome observe. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "Secrets via Secret Manager injectés au runtime. Ignoré, il devient une source récurrente d'incidents difficiles à tracer, car la cause racine est souvent loin du symptôme observé. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "p",
-     "text": "Scan IaC + cout en pipeline. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-equipes ou la moindre divergence de configuration coute cher. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "Scan IaC + coût en pipeline. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-équipes où la moindre divergence de configuration coûte cher. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "h2",
-     "text": "Bonnes pratiques eprouvees"
+     "text": "Bonnes pratiques éprouvées"
     },
     {
      "type": "p",
-     "text": "Ces principes condensent l'experience operationnelle : ils ne sont pas theoriques mais issus de ce qui evite reellement les incidents."
+     "text": "Ces principes condensent l'expérience opérationnelle : ils ne sont pas théoriques mais issus de ce qui évite réellement les incidents."
     },
     {
      "type": "p",
-     "text": "Hierarchie IAM + projets isoles, WIF pour le CI. Dans un contexte reglemente (bancaire / PCI DSS), c'est aussi une exigence d'auditabilite : ce qui n'est pas tracable n'est pas conforme. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualite percue par les equipes de developpement. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "Hiérarchie IAM + projets isolés, WIF pour le CI. Dans un contexte réglementé (bancaire / PCI DSS), c'est aussi une exigence d'auditabilité : ce qui n'est pas traçable n'est pas conforme. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualité perçue par les équipes de développement. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "p",
-     "text": "Terraform + state chiffre/verrouille. Ce point fait souvent la difference entre une plateforme que l'on subit et une plateforme que l'on pilote. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "Terraform + state chiffré/verrouillé. Ce point fait souvent la différence entre une plateforme que l'on subit et une plateforme que l'on pilote. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "p",
-     "text": "Private clusters/endpoints, CMEK, VPC-SC. Le negliger revient a accumuler une dette technique invisible jusqu'au jour ou elle bloque une livraison critique. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "Private clusters/endpoints, CMEK, VPC-SC. Le négliger revient à accumuler une dette technique invisible jusqu'au jour où elle bloque une livraison critique. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "GKE autopilot/auto-upgrade, SLO/alerting. Concretement, ce point conditionne la fiabilite et la reproductibilite de toute la chaine de livraison : un ecart ici se propage a l'ensemble des environnements. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "GKE autopilot/auto-upgrade, SLO/alerting. Concrètement, ce point conditionne la fiabilité et la reproductibilité de toute la chaîne de livraison : un écart ici se propage à l'ensemble des environnements. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "FinOps (labels, budgets, CUD). En pratique, c'est un facteur direct de stabilite en production et de reduction du temps de diagnostic lorsqu'un incident survient. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "FinOps (labels, budgets, CUD). En pratique, c'est un facteur direct de stabilité en production et de réduction du temps de diagnostic lorsqu'un incident survient. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "h2",
@@ -436,19 +436,19 @@
     },
     {
      "type": "p",
-     "text": "Sur des environnements multi-cloud (AWS/GCP/Hetzner), ce socle a servi a provisionner des infrastructures completes reproductibles et a operer des clusters Kubernetes manages de maniere homogene. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien."
+     "text": "Sur des environnements multi-cloud (AWS/GCP/Hetzner), ce socle a servi à provisionner des infrastructures complètes reproductibles et à opérer des clusters Kubernetes managés de manière homogène. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien."
     },
     {
      "type": "h2",
-     "text": "Synthese : bonnes pratiques"
+     "text": "Synthèse : bonnes pratiques"
     },
     {
      "type": "li",
-     "text": "Hierarchie IAM + projets isoles, WIF pour le CI."
+     "text": "Hiérarchie IAM + projets isolés, WIF pour le CI."
     },
     {
      "type": "li",
-     "text": "Terraform + state chiffre/verrouille."
+     "text": "Terraform + state chiffré/verrouillé."
     },
     {
      "type": "li",
@@ -468,86 +468,86 @@
     },
     {
      "type": "p",
-     "text": "Maitriser Google Cloud (GCP) ne se limite pas a connaitre des commandes : il s'agit de l'integrer dans une demarche d'ingenierie reproductible, observable et securisee. Applique avec rigueur, Google Cloud (GCP) devient un levier mesurable de fiabilite et de velocite des cycles de livraison."
+     "text": "Maîtriser Google Cloud (GCP) ne se limite pas à connaître des commandes : il s'agit de l'intégrer dans une démarche d'ingénierie reproductible, observable et sécurisée. Appliqué avec rigueur, Google Cloud (GCP) devient un levier mesurable de fiabilité et de vélocité des cycles de livraison."
     }
    ]
   },
   {
    "slug": "production",
-   "title": "Google Cloud (GCP) en production : scalabilite et securite",
-   "subtitle": "Haute disponibilite, mise a l'echelle et durcissement",
+   "title": "Google Cloud (GCP) en production : scalabilité et sécurité",
+   "subtitle": "Haute disponibilité, mise à l'échelle et durcissement",
    "blocks": [
     {
      "type": "lead",
-     "text": "Cet article traite de Google Cloud (GCP) en production : scalabilite, haute disponibilite et securite, avec les exigences propres aux environnements reglementes."
+     "text": "Cet article traite de Google Cloud (GCP) en production : scalabilité, haute disponibilité et sécurité, avec les exigences propres aux environnements réglementés."
     },
     {
      "type": "h2",
-     "text": "Role : que fait Google Cloud (GCP) ?"
+     "text": "Rôle : que fait Google Cloud (GCP) ?"
     },
     {
      "type": "p",
-     "text": "Google Cloud Platform fournit calcul (GCE, GKE, Cloud Run), stockage (GCS), reseau, donnees (BigQuery) et un modele IAM hierarchique (Organisation > Dossiers > Projets). GKE est l'un des Kubernetes manages les plus aboutis, et la philosophie SRE de Google irrigue l'outillage (Cloud Operations). GCP est un socle privilegie pour des plateformes data/IA et des deploiements Kubernetes a grande echelle."
+     "text": "Google Cloud Platform fournit calcul (GCE, GKE, Cloud Run), stockage (GCS), réseau, données (BigQuery) et un modèle IAM hiérarchique (Organisation > Dossiers > Projets). GKE est l'un des Kubernetes managés les plus aboutis, et la philosophie SRE de Google irrigue l'outillage (Cloud Operations). GCP est un socle privilégié pour des plateformes data/IA et des déploiements Kubernetes à grande échelle."
     },
     {
      "type": "p",
-     "text": "Cet article fait partie d'une serie de cinq consacree a Google Cloud (GCP), abordant successivement les fondamentaux, l'installation, l'integration CI/CD, la production et le depannage. Chaque volet est autonome et orienté pratique d'ingenierie."
+     "text": "Cet article fait partie d'une série de cinq consacrée à Google Cloud (GCP), abordant successivement les fondamentaux, l'installation, l'intégration CI/CD, la production et le dépannage. Chaque volet est autonome et orienté pratique d'ingénierie."
     },
     {
      "type": "h2",
-     "text": "Production, scalabilite et fiabilite"
+     "text": "Production, scalabilité et fiabilité"
     },
     {
      "type": "p",
-     "text": "En production, les exigences changent d'echelle : disponibilite, charge, reprise. Les principes ci-dessous evitent les mauvaises surprises."
+     "text": "En production, les exigences changent d'échelle : disponibilité, charge, reprise. Les principes ci-dessous évitent les mauvaises surprises."
     },
     {
      "type": "p",
-     "text": "GKE multi-zones, node auto-repair/upgrade, autoscaling. En pratique, c'est un facteur direct de stabilite en production et de reduction du temps de diagnostic lorsqu'un incident survient. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "GKE multi-zones, node auto-repair/upgrade, autoscaling. En pratique, c'est un facteur direct de stabilité en production et de réduction du temps de diagnostic lorsqu'un incident survient. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "Sauvegardes/DR (snapshots, GCS versioning) testees. Bien maitrise, cet aspect reduit les interventions manuelles et securise les cycles de deploiement, ce qui est precisement l'objectif d'une demarche DevOps mature. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "Sauvegardes/DR (snapshots, GCS versioning) testées. Bien maîtrisé, cet aspect réduit les interventions manuelles et sécurise les cycles de déploiement, ce qui est précisément l'objectif d'une démarche DevOps mature. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "SLO/alerting via Cloud Monitoring + export Prometheus. Ignore, il devient une source recurrente d'incidents difficiles a tracer, car la cause racine est souvent loin du symptome observe. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "SLO/alerting via Cloud Monitoring + export Prometheus. Ignoré, il devient une source récurrente d'incidents difficiles à tracer, car la cause racine est souvent loin du symptôme observé. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "p",
-     "text": "FinOps : recommandations, committed use discounts. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-equipes ou la moindre divergence de configuration coute cher. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "FinOps : recommandations, committed use discounts. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-équipes où la moindre divergence de configuration coûte cher. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "p",
-     "text": "Maintenance windows et release channels GKE maitrises. Dans un contexte reglemente (bancaire / PCI DSS), c'est aussi une exigence d'auditabilite : ce qui n'est pas tracable n'est pas conforme. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualite percue par les equipes de developpement. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "Maintenance windows et release channels GKE maîtrisés. Dans un contexte réglementé (bancaire / PCI DSS), c'est aussi une exigence d'auditabilité : ce qui n'est pas traçable n'est pas conforme. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualité perçue par les équipes de développement. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "h2",
-     "text": "Securite et durcissement"
+     "text": "Sécurité et durcissement"
     },
     {
      "type": "p",
-     "text": "La securite n'est pas une option ajoutee a la fin : elle se conçoit des l'architecture, surtout en environnement reglemente."
+     "text": "La sécurité n'est pas une option ajoutée à la fin : elle se conçoit dès l'architecture, surtout en environnement réglementé."
     },
     {
      "type": "p",
-     "text": "IAM hierarchique least privilege, pas de cle SA exportee (WIF). Ce point fait souvent la difference entre une plateforme que l'on subit et une plateforme que l'on pilote. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "IAM hiérarchique least privilege, pas de clé SA exportée (WIF). Ce point fait souvent la différence entre une plateforme que l'on subit et une plateforme que l'on pilote. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "p",
-     "text": "CMEK/chiffrement par defaut, VPC-SC pour le cloisonnement data. Le negliger revient a accumuler une dette technique invisible jusqu'au jour ou elle bloque une livraison critique. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "CMEK/chiffrement par défaut, VPC-SC pour le cloisonnement data. Le négliger revient à accumuler une dette technique invisible jusqu'au jour où elle bloque une livraison critique. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "Security Command Center pour la posture et la conformite. Concretement, ce point conditionne la fiabilite et la reproductibilite de toute la chaine de livraison : un ecart ici se propage a l'ensemble des environnements. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "Security Command Center pour la posture et la conformité. Concrètement, ce point conditionne la fiabilité et la reproductibilité de toute la chaîne de livraison : un écart ici se propage à l'ensemble des environnements. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "Secret Manager + rotation ; logs d'audit actives partout. En pratique, c'est un facteur direct de stabilite en production et de reduction du temps de diagnostic lorsqu'un incident survient. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "Secret Manager + rotation ; logs d'audit activés partout. En pratique, c'est un facteur direct de stabilité en production et de réduction du temps de diagnostic lorsqu'un incident survient. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "p",
-     "text": "Private clusters/endpoints — exigences reglementaires. Bien maitrise, cet aspect reduit les interventions manuelles et securise les cycles de deploiement, ce qui est precisement l'objectif d'une demarche DevOps mature. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "Private clusters/endpoints — exigences réglementaires. Bien maîtrisé, cet aspect réduit les interventions manuelles et sécurise les cycles de déploiement, ce qui est précisément l'objectif d'une démarche DevOps mature. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "h2",
@@ -555,19 +555,19 @@
     },
     {
      "type": "p",
-     "text": "Sur des environnements multi-cloud (AWS/GCP/Hetzner), ce socle a servi a provisionner des infrastructures completes reproductibles et a operer des clusters Kubernetes manages de maniere homogene. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien."
+     "text": "Sur des environnements multi-cloud (AWS/GCP/Hetzner), ce socle a servi à provisionner des infrastructures complètes reproductibles et à opérer des clusters Kubernetes managés de manière homogène. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien."
     },
     {
      "type": "h2",
-     "text": "Synthese : bonnes pratiques"
+     "text": "Synthèse : bonnes pratiques"
     },
     {
      "type": "li",
-     "text": "Hierarchie IAM + projets isoles, WIF pour le CI."
+     "text": "Hiérarchie IAM + projets isolés, WIF pour le CI."
     },
     {
      "type": "li",
-     "text": "Terraform + state chiffre/verrouille."
+     "text": "Terraform + state chiffré/verrouillé."
     },
     {
      "type": "li",
@@ -587,86 +587,86 @@
     },
     {
      "type": "p",
-     "text": "Maitriser Google Cloud (GCP) ne se limite pas a connaitre des commandes : il s'agit de l'integrer dans une demarche d'ingenierie reproductible, observable et securisee. Applique avec rigueur, Google Cloud (GCP) devient un levier mesurable de fiabilite et de velocite des cycles de livraison."
+     "text": "Maîtriser Google Cloud (GCP) ne se limite pas à connaître des commandes : il s'agit de l'intégrer dans une démarche d'ingénierie reproductible, observable et sécurisée. Appliqué avec rigueur, Google Cloud (GCP) devient un levier mesurable de fiabilité et de vélocité des cycles de livraison."
     }
    ]
   },
   {
    "slug": "depannage",
-   "title": "Google Cloud (GCP) : depannage et bonnes pratiques",
-   "subtitle": "Pieges recurrents, symptomes et principes qui evitent la dette",
+   "title": "Google Cloud (GCP) : dépannage et bonnes pratiques",
+   "subtitle": "Pièges récurrents, symptômes et principes qui évitent la dette",
    "blocks": [
     {
      "type": "lead",
-     "text": "Cet article rassemble le depannage et les bonnes pratiques de Google Cloud (GCP) : les pieges recurrents, leurs symptomes, et les principes qui evitent la dette operationnelle."
+     "text": "Cet article rassemble le dépannage et les bonnes pratiques de Google Cloud (GCP) : les pièges récurrents, leurs symptômes, et les principes qui évitent la dette opérationnelle."
     },
     {
      "type": "h2",
-     "text": "Role : que fait Google Cloud (GCP) ?"
+     "text": "Rôle : que fait Google Cloud (GCP) ?"
     },
     {
      "type": "p",
-     "text": "Google Cloud Platform fournit calcul (GCE, GKE, Cloud Run), stockage (GCS), reseau, donnees (BigQuery) et un modele IAM hierarchique (Organisation > Dossiers > Projets). GKE est l'un des Kubernetes manages les plus aboutis, et la philosophie SRE de Google irrigue l'outillage (Cloud Operations). GCP est un socle privilegie pour des plateformes data/IA et des deploiements Kubernetes a grande echelle."
+     "text": "Google Cloud Platform fournit calcul (GCE, GKE, Cloud Run), stockage (GCS), réseau, données (BigQuery) et un modèle IAM hiérarchique (Organisation > Dossiers > Projets). GKE est l'un des Kubernetes managés les plus aboutis, et la philosophie SRE de Google irrigue l'outillage (Cloud Operations). GCP est un socle privilégié pour des plateformes data/IA et des déploiements Kubernetes à grande échelle."
     },
     {
      "type": "p",
-     "text": "Cet article fait partie d'une serie de cinq consacree a Google Cloud (GCP), abordant successivement les fondamentaux, l'installation, l'integration CI/CD, la production et le depannage. Chaque volet est autonome et orienté pratique d'ingenierie."
+     "text": "Cet article fait partie d'une série de cinq consacrée à Google Cloud (GCP), abordant successivement les fondamentaux, l'installation, l'intégration CI/CD, la production et le dépannage. Chaque volet est autonome et orienté pratique d'ingénierie."
     },
     {
      "type": "h2",
-     "text": "Pieges courants et depannage"
+     "text": "Pièges courants et dépannage"
     },
     {
      "type": "p",
-     "text": "La plupart des incidents proviennent d'un petit nombre d'erreurs recurrentes. Les reconnaitre tot fait gagner un temps considerable."
+     "text": "La plupart des incidents proviennent d'un petit nombre d'erreurs récurrentes. Les reconnaître tôt fait gagner un temps considérable."
     },
     {
      "type": "p",
-     "text": "Cles de compte de service exportees : utiliser WIF. Bien maitrise, cet aspect reduit les interventions manuelles et securise les cycles de deploiement, ce qui est precisement l'objectif d'une demarche DevOps mature. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "Clés de compte de service exportées : utiliser WIF. Bien maîtrisé, cet aspect réduit les interventions manuelles et sécurise les cycles de déploiement, ce qui est précisément l'objectif d'une démarche DevOps mature. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "Roles primitifs Owner/Editor trop larges : roles fins. Ignore, il devient une source recurrente d'incidents difficiles a tracer, car la cause racine est souvent loin du symptome observe. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "Rôles primitifs Owner/Editor trop larges : rôles fins. Ignoré, il devient une source récurrente d'incidents difficiles à tracer, car la cause racine est souvent loin du symptôme observé. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "p",
-     "text": "Buckets GCS publics par erreur. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-equipes ou la moindre divergence de configuration coute cher. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "Buckets GCS publics par erreur. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-équipes où la moindre divergence de configuration coûte cher. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "p",
-     "text": "Clusters publics non restreints. Dans un contexte reglemente (bancaire / PCI DSS), c'est aussi une exigence d'auditabilite : ce qui n'est pas tracable n'est pas conforme. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualite percue par les equipes de developpement. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "Clusters publics non restreints. Dans un contexte réglementé (bancaire / PCI DSS), c'est aussi une exigence d'auditabilité : ce qui n'est pas traçable n'est pas conforme. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualité perçue par les équipes de développement. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "p",
-     "text": "Absence de labels de cout : derive budgetaire. Ce point fait souvent la difference entre une plateforme que l'on subit et une plateforme que l'on pilote. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "Absence de labels de coût : dérive budgétaire. Ce point fait souvent la différence entre une plateforme que l'on subit et une plateforme que l'on pilote. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "h2",
-     "text": "Bonnes pratiques eprouvees"
+     "text": "Bonnes pratiques éprouvées"
     },
     {
      "type": "p",
-     "text": "Ces principes condensent l'experience operationnelle : ils ne sont pas theoriques mais issus de ce qui evite reellement les incidents."
+     "text": "Ces principes condensent l'expérience opérationnelle : ils ne sont pas théoriques mais issus de ce qui évite réellement les incidents."
     },
     {
      "type": "p",
-     "text": "Hierarchie IAM + projets isoles, WIF pour le CI. Le negliger revient a accumuler une dette technique invisible jusqu'au jour ou elle bloque une livraison critique. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "Hiérarchie IAM + projets isolés, WIF pour le CI. Le négliger revient à accumuler une dette technique invisible jusqu'au jour où elle bloque une livraison critique. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "Terraform + state chiffre/verrouille. Concretement, ce point conditionne la fiabilite et la reproductibilite de toute la chaine de livraison : un ecart ici se propage a l'ensemble des environnements. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "Terraform + state chiffré/verrouillé. Concrètement, ce point conditionne la fiabilité et la reproductibilité de toute la chaîne de livraison : un écart ici se propage à l'ensemble des environnements. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "Private clusters/endpoints, CMEK, VPC-SC. En pratique, c'est un facteur direct de stabilite en production et de reduction du temps de diagnostic lorsqu'un incident survient. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "Private clusters/endpoints, CMEK, VPC-SC. En pratique, c'est un facteur direct de stabilité en production et de réduction du temps de diagnostic lorsqu'un incident survient. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "p",
-     "text": "GKE autopilot/auto-upgrade, SLO/alerting. Bien maitrise, cet aspect reduit les interventions manuelles et securise les cycles de deploiement, ce qui est precisement l'objectif d'une demarche DevOps mature. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "GKE autopilot/auto-upgrade, SLO/alerting. Bien maîtrisé, cet aspect réduit les interventions manuelles et sécurise les cycles de déploiement, ce qui est précisément l'objectif d'une démarche DevOps mature. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "p",
-     "text": "FinOps (labels, budgets, CUD). Ignore, il devient une source recurrente d'incidents difficiles a tracer, car la cause racine est souvent loin du symptome observe. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "FinOps (labels, budgets, CUD). Ignoré, il devient une source récurrente d'incidents difficiles à tracer, car la cause racine est souvent loin du symptôme observé. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "h2",
@@ -674,19 +674,19 @@
     },
     {
      "type": "p",
-     "text": "Sur des environnements multi-cloud (AWS/GCP/Hetzner), ce socle a servi a provisionner des infrastructures completes reproductibles et a operer des clusters Kubernetes manages de maniere homogene. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien."
+     "text": "Sur des environnements multi-cloud (AWS/GCP/Hetzner), ce socle a servi à provisionner des infrastructures complètes reproductibles et à opérer des clusters Kubernetes managés de manière homogène. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien."
     },
     {
      "type": "h2",
-     "text": "Synthese : bonnes pratiques"
+     "text": "Synthèse : bonnes pratiques"
     },
     {
      "type": "li",
-     "text": "Hierarchie IAM + projets isoles, WIF pour le CI."
+     "text": "Hiérarchie IAM + projets isolés, WIF pour le CI."
     },
     {
      "type": "li",
-     "text": "Terraform + state chiffre/verrouille."
+     "text": "Terraform + state chiffré/verrouillé."
     },
     {
      "type": "li",
@@ -706,7 +706,7 @@
     },
     {
      "type": "p",
-     "text": "Maitriser Google Cloud (GCP) ne se limite pas a connaitre des commandes : il s'agit de l'integrer dans une demarche d'ingenierie reproductible, observable et securisee. Applique avec rigueur, Google Cloud (GCP) devient un levier mesurable de fiabilite et de velocite des cycles de livraison."
+     "text": "Maîtriser Google Cloud (GCP) ne se limite pas à connaître des commandes : il s'agit de l'intégrer dans une démarche d'ingénierie reproductible, observable et sécurisée. Appliqué avec rigueur, Google Cloud (GCP) devient un levier mesurable de fiabilité et de vélocité des cycles de livraison."
     }
    ]
   }

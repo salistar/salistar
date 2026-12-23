@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { Mail, Globe, Trash2, LogOut, Inbox, CheckCheck, RefreshCw } from 'lucide-react';
 import type { Message } from '../lib/messages';
 
-const OR = '#FCD34D';
+const OR = '#FFC247';
 const CLAIR = '#F8FAFC';
 const GRIS = '#97a0b4';
 
@@ -76,8 +76,7 @@ export function VueMessages({ initiaux }: { initiaux: Message[] }) {
   }
 
   return (
-    <main className="min-h-screen">
-      <div className="grid-pattern fixed inset-0 -z-10 opacity-50" aria-hidden />
+    <main className="prive">
 
       <header
         className="sticky top-0 z-40 border-b"
@@ -92,7 +91,7 @@ export function VueMessages({ initiaux }: { initiaux: Message[] }) {
             <Inbox size={20} color={OR} />
             <h1
               className="text-lg font-bold"
-              style={{ color: CLAIR, fontFamily: "'Playfair Display', Georgia, serif" }}
+              style={{ color: CLAIR }}
             >
               Messages
             </h1>

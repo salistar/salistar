@@ -2,11 +2,11 @@
  "slug": "github-actions",
  "name": "GitHub Actions",
  "category": "CI/CD",
- "role": "GitHub Actions est la plateforme d'automatisation et CI/CD integree a GitHub. Les workflows YAML places dans .github/workflows reagissent a des evenements (push, pull_request, schedule, workflow_dispatch) et s'executent sur des runners hebergees ou auto-hebergees. L'ecosysteme du Marketplace fournit des milliers d'actions reutilisables (build, tests, deploiement cloud, scan securite). Matrices, environnements avec approbations, OIDC pour un acces cloud sans secret de longue duree et reusable workflows en font un outil moderne pour livrer en continu, du portfolio statique aux microservices conteneurises.",
+ "role": "GitHub Actions est la plateforme d'automatisation et CI/CD intégrée à GitHub. Les workflows YAML placés dans .github/workflows réagissent à des événements (push, pull_request, schedule, workflow_dispatch) et s'exécutent sur des runners hébergés ou auto-hébergées. L'écosystème du Marketplace fournit des milliers d'actions réutilisables (build, tests, déploiement cloud, scan sécurité). Matrices, environnements avec approbations, OIDC pour un accès cloud sans secret de longue durée et reusable workflows en font un outil moderne pour livrer en continu, du portfolio statique aux microservices conteneurisés.",
  "commands": [
   {
    "cmd": "on: { push: { branches: [main] }, workflow_dispatch: {} }",
-   "desc": "Declencheurs d'un workflow"
+   "desc": "Déclencheurs d'un workflow"
   },
   {
    "cmd": "runs-on: ubuntu-latest",
@@ -14,7 +14,7 @@
   },
   {
    "cmd": "uses: actions/checkout@v4",
-   "desc": "Recuperer le code"
+   "desc": "Récupérer le code"
   },
   {
    "cmd": "uses: docker/build-push-action@v6",
@@ -22,7 +22,7 @@
   },
   {
    "cmd": "strategy: { matrix: { node: [18,20,22] } }",
-   "desc": "Matrice de builds paralleles"
+   "desc": "Matrice de builds parallèles"
   },
   {
    "cmd": "permissions: { contents: read, packages: write, id-token: write }",
@@ -30,19 +30,19 @@
   },
   {
    "cmd": "environment: production",
-   "desc": "Environnement avec regles d'approbation"
+   "desc": "Environnement avec règles d'approbation"
   },
   {
    "cmd": "secrets.GITHUB_TOKEN / secrets.MY_SECRET",
-   "desc": "Acces aux secrets"
+   "desc": "Accès aux secrets"
   },
   {
    "cmd": "if: github.ref == 'refs/heads/main'",
-   "desc": "Condition d'execution"
+   "desc": "Condition d'exécution"
   },
   {
    "cmd": "needs: [build]",
-   "desc": "Dependance entre jobs"
+   "desc": "Dépendance entre jobs"
   },
   {
    "cmd": "uses: ./.github/workflows/reusable.yml",
@@ -50,38 +50,38 @@
   },
   {
    "cmd": "concurrency: { group: deploy, cancel-in-progress: true }",
-   "desc": "Eviter les deploiements concurrents"
+   "desc": "Éviter les déploiements concurrents"
   },
   {
    "cmd": "gh workflow run deploy.yml -f env=prod",
-   "desc": "Declencher via GitHub CLI"
+   "desc": "Déclencher via GitHub CLI"
   },
   {
    "cmd": "gh run watch",
-   "desc": "Suivre l'execution en direct"
+   "desc": "Suivre l'exécution en direct"
   }
  ],
  "articles": [
   {
    "slug": "fondamentaux",
    "title": "GitHub Actions : fondamentaux et architecture",
-   "subtitle": "Le modele mental indispensable pour exploiter GitHub Actions sans le subir",
+   "subtitle": "Le modèle mental indispensable pour exploiter GitHub Actions sans le subir",
    "blocks": [
     {
      "type": "lead",
-     "text": "Cet article pose les fondamentaux et l'architecture de GitHub Actions. Comprendre ces mecanismes est le prerequis pour l'exploiter de maniere fiable, et non comme une boite noire."
+     "text": "Cet article pose les fondamentaux et l'architecture de GitHub Actions. Comprendre ces mécanismes est le prérequis pour l'exploiter de manière fiable, et non comme une boîte noire."
     },
     {
      "type": "h2",
-     "text": "Role : que fait GitHub Actions ?"
+     "text": "Rôle : que fait GitHub Actions ?"
     },
     {
      "type": "p",
-     "text": "GitHub Actions est la plateforme d'automatisation et CI/CD integree a GitHub. Les workflows YAML places dans .github/workflows reagissent a des evenements (push, pull_request, schedule, workflow_dispatch) et s'executent sur des runners hebergees ou auto-hebergees. L'ecosysteme du Marketplace fournit des milliers d'actions reutilisables (build, tests, deploiement cloud, scan securite). Matrices, environnements avec approbations, OIDC pour un acces cloud sans secret de longue duree et reusable workflows en font un outil moderne pour livrer en continu, du portfolio statique aux microservices conteneurises."
+     "text": "GitHub Actions est la plateforme d'automatisation et CI/CD intégrée à GitHub. Les workflows YAML placés dans .github/workflows réagissent à des événements (push, pull_request, schedule, workflow_dispatch) et s'exécutent sur des runners hébergés ou auto-hébergées. L'écosystème du Marketplace fournit des milliers d'actions réutilisables (build, tests, déploiement cloud, scan sécurité). Matrices, environnements avec approbations, OIDC pour un accès cloud sans secret de longue durée et reusable workflows en font un outil moderne pour livrer en continu, du portfolio statique aux microservices conteneurisés."
     },
     {
      "type": "p",
-     "text": "Cet article fait partie d'une serie de cinq consacree a GitHub Actions, abordant successivement les fondamentaux, l'installation, l'integration CI/CD, la production et le depannage. Chaque volet est autonome et orienté pratique d'ingenierie."
+     "text": "Cet article fait partie d'une série de cinq consacrée à GitHub Actions, abordant successivement les fondamentaux, l'installation, l'intégration CI/CD, la production et le dépannage. Chaque volet est autonome et orienté pratique d'ingénierie."
     },
     {
      "type": "h2",
@@ -89,63 +89,63 @@
     },
     {
      "type": "p",
-     "text": "Avant toute mise en oeuvre, il faut un modele mental correct de GitHub Actions. Les points suivants constituent la base sans laquelle l'outil reste une boite noire fragile."
+     "text": "Avant toute mise en œuvre, il faut un modèle mental correct de GitHub Actions. Les points suivants constituent la base sans laquelle l'outil reste une boîte noire fragile."
     },
     {
      "type": "p",
-     "text": "Un workflow contient des jobs ; chaque job s'execute sur un runner et regroupe des steps (commandes shell ou actions reutilisables). Ce point fait souvent la difference entre une plateforme que l'on subit et une plateforme que l'on pilote. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. L'effet est tangible sur le temps de mise en production et sur la qualite percue par les equipes de developpement. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "Un workflow contient des jobs ; chaque job s'exécute sur un runner et regroupe des steps (commandes shell ou actions réutilisables). Ce point fait souvent la différence entre une plateforme que l'on subit et une plateforme que l'on pilote. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. L'effet est tangible sur le temps de mise en production et sur la qualité perçue par les équipes de développement. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "p",
-     "text": "Les evenements declencheurs vont du push/PR au cron (schedule), a l'appel manuel (workflow_dispatch) et aux evenements repo (issues, release). Le negliger revient a accumuler une dette technique invisible jusqu'au jour ou elle bloque une livraison critique. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "Les événements déclencheurs vont du push/PR au cron (schedule), à l'appel manuel (workflow_dispatch) et aux événements repo (issues, release). Le négliger revient à accumuler une dette technique invisible jusqu'au jour où elle bloque une livraison critique. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "p",
-     "text": "Les actions du Marketplace (composite, JavaScript, Docker) encapsulent une logique reutilisable et versionnee par tag/SHA. Concretement, ce point conditionne la fiabilite et la reproductibilite de toute la chaine de livraison : un ecart ici se propage a l'ensemble des environnements. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "Les actions du Marketplace (composite, JavaScript, Docker) encapsulent une logique réutilisable et versionnée par tag/SHA. Concrètement, ce point conditionne la fiabilité et la reproductibilité de toute la chaîne de livraison : un écart ici se propage à l'ensemble des environnements. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "p",
-     "text": "La matrice genere des combinaisons de jobs (OS x versions) pour tester largement en parallele. En pratique, c'est un facteur direct de stabilite en production et de reduction du temps de diagnostic lorsqu'un incident survient. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "La matrice génère des combinaisons de jobs (OS x versions) pour tester largement en parallèle. En pratique, c'est un facteur direct de stabilité en production et de réduction du temps de diagnostic lorsqu'un incident survient. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "OIDC permet d'obtenir des credentials cloud court-vivants (AWS/GCP/Azure) sans stocker de cle longue duree. Bien maitrise, cet aspect reduit les interventions manuelles et securise les cycles de deploiement, ce qui est precisement l'objectif d'une demarche DevOps mature. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "OIDC permet d'obtenir des credentials cloud court-vivants (AWS/GCP/Azure) sans stocker de clé longue durée. Bien maîtrisé, cet aspect réduit les interventions manuelles et sécurise les cycles de déploiement, ce qui est précisément l'objectif d'une démarche DevOps mature. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "Les environnements ajoutent des reviewers obligatoires, des wait timers et des secrets dedies par cible (staging/prod). Ignore, il devient une source recurrente d'incidents difficiles a tracer, car la cause racine est souvent loin du symptome observe. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "Les environnements ajoutent des reviewers obligatoires, des wait timers et des secrets dédiés par cible (staging/prod). Ignoré, il devient une source récurrente d'incidents difficiles à tracer, car la cause racine est souvent loin du symptôme observé. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "p",
-     "text": "Reusable workflows et composite actions centralisent la logique commune entre depots d'une organisation. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-equipes ou la moindre divergence de configuration coute cher. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "Reusable workflows et composite actions centralisent la logique commune entre dépôts d'une organisation. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-équipes où la moindre divergence de configuration coûte cher. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "h2",
-     "text": "Pieges courants et depannage"
+     "text": "Pièges courants et dépannage"
     },
     {
      "type": "p",
-     "text": "La plupart des incidents proviennent d'un petit nombre d'erreurs recurrentes. Les reconnaitre tot fait gagner un temps considerable."
+     "text": "La plupart des incidents proviennent d'un petit nombre d'erreurs récurrentes. Les reconnaître tôt fait gagner un temps considérable."
     },
     {
      "type": "p",
-     "text": "Actions tierces non epinglees : risque d'execution de code malveillant — epingler par SHA. Dans un contexte reglemente (bancaire / PCI DSS), c'est aussi une exigence d'auditabilite : ce qui n'est pas tracable n'est pas conforme. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualite percue par les equipes de developpement. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "Actions tierces non épinglées : risque d'exécution de code malveillant — épingler par SHA. Dans un contexte réglementé (bancaire / PCI DSS), c'est aussi une exigence d'auditabilité : ce qui n'est pas traçable n'est pas conforme. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualité perçue par les équipes de développement. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "p",
-     "text": "pull_request_target mal utilise exposant des secrets aux PR de forks. Ce point fait souvent la difference entre une plateforme que l'on subit et une plateforme que l'on pilote. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "pull_request_target mal utilisé exposant des secrets aux PR de forks. Ce point fait souvent la différence entre une plateforme que l'on subit et une plateforme que l'on pilote. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "p",
-     "text": "Deploiements concurrents qui se telescopent : ajouter un bloc concurrency. Le negliger revient a accumuler une dette technique invisible jusqu'au jour ou elle bloque une livraison critique. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "Déploiements concurrents qui se télescopent : ajouter un bloc concurrency. Le négliger revient à accumuler une dette technique invisible jusqu'au jour où elle bloque une livraison critique. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "Builds lents sans cache buildx/dependances : activer le cache GHA. Concretement, ce point conditionne la fiabilite et la reproductibilite de toute la chaine de livraison : un ecart ici se propage a l'ensemble des environnements. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "Builds lents sans cache buildx/dépendances : activer le cache GHA. Concrètement, ce point conditionne la fiabilité et la reproductibilité de toute la chaîne de livraison : un écart ici se propage à l'ensemble des environnements. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "GITHUB_TOKEN trop permissif par defaut : declarer permissions explicitement. En pratique, c'est un facteur direct de stabilite en production et de reduction du temps de diagnostic lorsqu'un incident survient. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "GITHUB_TOKEN trop permissif par défaut : déclarer permissions explicitement. En pratique, c'est un facteur direct de stabilité en production et de réduction du temps de diagnostic lorsqu'un incident survient. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "h2",
@@ -153,31 +153,31 @@
     },
     {
      "type": "p",
-     "text": "Sur le projet Worldline OMS (modules XMLCONV, BWB Web Statements, FileNet Archiving), ce type de mise en oeuvre a permis d'industrialiser des pipelines multi-environnements (Dev/Recette/Prod) avec build, tests, packaging et rollbacks automatises, contribuant a la reduction de 40% du temps de deploiement. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois."
+     "text": "Sur le projet Worldline OMS (modules XMLCONV, BWB Web Statements, FileNet Archiving), ce type de mise en œuvre a permis d'industrialiser des pipelines multi-environnements (Dev/Recette/Prod) avec build, tests, packaging et rollbacks automatisés, contribuant à la réduction de 40% du temps de déploiement. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois."
     },
     {
      "type": "h2",
-     "text": "Synthese : bonnes pratiques"
+     "text": "Synthèse : bonnes pratiques"
     },
     {
      "type": "li",
-     "text": "Least privilege systematique (permissions) et OIDC pour le cloud."
+     "text": "Least privilege systématique (permissions) et OIDC pour le cloud."
     },
     {
      "type": "li",
-     "text": "Reusable workflows + actions epinglees par SHA, versionnees et testees."
+     "text": "Reusable workflows + actions épinglées par SHA, versionnées et testées."
     },
     {
      "type": "li",
-     "text": "Un workflow lisible par finalite, jobs avec needs pour un DAG clair."
+     "text": "Un workflow lisible par finalité, jobs avec needs pour un DAG clair."
     },
     {
      "type": "li",
-     "text": "Environnements proteges, approbations et health-check obligatoires avant de declarer un deploiement reussi."
+     "text": "Environnements protégés, approbations et health-check obligatoires avant de déclarer un déploiement réussi."
     },
     {
      "type": "li",
-     "text": "Mesurer lead time et taux d'echec via l'API runs pour piloter l'amelioration continue."
+     "text": "Mesurer lead time et taux d'échec via l'API runs pour piloter l'amélioration continue."
     },
     {
      "type": "h2",
@@ -185,30 +185,30 @@
     },
     {
      "type": "p",
-     "text": "Maitriser GitHub Actions ne se limite pas a connaitre des commandes : il s'agit de l'integrer dans une demarche d'ingenierie reproductible, observable et securisee. Applique avec rigueur, GitHub Actions devient un levier mesurable de fiabilite et de velocite des cycles de livraison."
+     "text": "Maîtriser GitHub Actions ne se limite pas à connaître des commandes : il s'agit de l'intégrer dans une démarche d'ingénierie reproductible, observable et sécurisée. Appliqué avec rigueur, GitHub Actions devient un levier mesurable de fiabilité et de vélocité des cycles de livraison."
     }
    ]
   },
   {
    "slug": "installation",
-   "title": "Installer et configurer GitHub Actions (approche industrialisee)",
-   "subtitle": "Une mise en place reproductible, versionnee et prete pour la production",
+   "title": "Installer et configurer GitHub Actions (approche industrialisée)",
+   "subtitle": "Une mise en place reproductible, versionnée et prête pour la production",
    "blocks": [
     {
      "type": "lead",
-     "text": "Cet article detaille l'installation et la configuration de GitHub Actions selon une approche industrialisee : reproductible, versionnee et prete pour la production des le depart."
+     "text": "Cet article détaille l'installation et la configuration de GitHub Actions selon une approche industrialisée : reproductible, versionnée et prête pour la production dès le départ."
     },
     {
      "type": "h2",
-     "text": "Role : que fait GitHub Actions ?"
+     "text": "Rôle : que fait GitHub Actions ?"
     },
     {
      "type": "p",
-     "text": "GitHub Actions est la plateforme d'automatisation et CI/CD integree a GitHub. Les workflows YAML places dans .github/workflows reagissent a des evenements (push, pull_request, schedule, workflow_dispatch) et s'executent sur des runners hebergees ou auto-hebergees. L'ecosysteme du Marketplace fournit des milliers d'actions reutilisables (build, tests, deploiement cloud, scan securite). Matrices, environnements avec approbations, OIDC pour un acces cloud sans secret de longue duree et reusable workflows en font un outil moderne pour livrer en continu, du portfolio statique aux microservices conteneurises."
+     "text": "GitHub Actions est la plateforme d'automatisation et CI/CD intégrée à GitHub. Les workflows YAML placés dans .github/workflows réagissent à des événements (push, pull_request, schedule, workflow_dispatch) et s'exécutent sur des runners hébergés ou auto-hébergées. L'écosystème du Marketplace fournit des milliers d'actions réutilisables (build, tests, déploiement cloud, scan sécurité). Matrices, environnements avec approbations, OIDC pour un accès cloud sans secret de longue durée et reusable workflows en font un outil moderne pour livrer en continu, du portfolio statique aux microservices conteneurisés."
     },
     {
      "type": "p",
-     "text": "Cet article fait partie d'une serie de cinq consacree a GitHub Actions, abordant successivement les fondamentaux, l'installation, l'integration CI/CD, la production et le depannage. Chaque volet est autonome et orienté pratique d'ingenierie."
+     "text": "Cet article fait partie d'une série de cinq consacrée à GitHub Actions, abordant successivement les fondamentaux, l'installation, l'intégration CI/CD, la production et le dépannage. Chaque volet est autonome et orienté pratique d'ingénierie."
     },
     {
      "type": "h2",
@@ -216,27 +216,27 @@
     },
     {
      "type": "p",
-     "text": "Une installation 'qui marche' ne suffit pas : viser des le depart une mise en place reproductible, versionnee et conforme aux contraintes de production."
+     "text": "Une installation 'qui marche' ne suffit pas : viser dès le départ une mise en place reproductible, versionnée et conforme aux contraintes de production."
     },
     {
      "type": "p",
-     "text": "Aucune installation pour les runners GitHub-hosted ; pour les self-hosted, installer le runner agent et l'enregistrer (token repo/org). Le negliger revient a accumuler une dette technique invisible jusqu'au jour ou elle bloque une livraison critique. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "Aucune installation pour les runners GitHub-hosted ; pour les self-hosted, installer le runner agent et l'enregistrer (token repo/org). Le négliger revient à accumuler une dette technique invisible jusqu'au jour où elle bloque une livraison critique. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "p",
-     "text": "Structurer .github/workflows avec un fichier par finalite (ci.yml, deploy.yml, security.yml) et des reusable workflows partages. Concretement, ce point conditionne la fiabilite et la reproductibilite de toute la chaine de livraison : un ecart ici se propage a l'ensemble des environnements. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "Structurer .github/workflows avec un fichier par finalité (ci.yml, deploy.yml, security.yml) et des reusable workflows partagés. Concrètement, ce point conditionne la fiabilité et la reproductibilité de toute la chaîne de livraison : un écart ici se propage à l'ensemble des environnements. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "p",
-     "text": "Definir permissions au plus juste au niveau workflow/job (principe du moindre privilege du GITHUB_TOKEN). En pratique, c'est un facteur direct de stabilite en production et de reduction du temps de diagnostic lorsqu'un incident survient. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "Définir permissions au plus juste au niveau workflow/job (principe du moindre privilège du GITHUB_TOKEN). En pratique, c'est un facteur direct de stabilité en production et de réduction du temps de diagnostic lorsqu'un incident survient. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "Configurer les environnements (protection rules, required reviewers) avant tout job de deploiement production. Bien maitrise, cet aspect reduit les interventions manuelles et securise les cycles de deploiement, ce qui est precisement l'objectif d'une demarche DevOps mature. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "Configurer les environnements (protection rules, required reviewers) avant tout job de déploiement production. Bien maîtrisé, cet aspect réduit les interventions manuelles et sécurise les cycles de déploiement, ce qui est précisément l'objectif d'une démarche DevOps mature. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "Mettre en cache dependances (actions/cache ou cache integre setup-*) pour accelerer les builds. Ignore, il devient une source recurrente d'incidents difficiles a tracer, car la cause racine est souvent loin du symptome observe. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "Mettre en cache dépendances (actions/cache ou cache intégré setup-*) pour accélérer les builds. Ignoré, il devient une source récurrente d'incidents difficiles à tracer, car la cause racine est souvent loin du symptôme observé. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "h2",
@@ -244,38 +244,38 @@
     },
     {
      "type": "p",
-     "text": "Avant toute mise en oeuvre, il faut un modele mental correct de GitHub Actions. Les points suivants constituent la base sans laquelle l'outil reste une boite noire fragile."
+     "text": "Avant toute mise en œuvre, il faut un modèle mental correct de GitHub Actions. Les points suivants constituent la base sans laquelle l'outil reste une boîte noire fragile."
     },
     {
      "type": "p",
-     "text": "Un workflow contient des jobs ; chaque job s'execute sur un runner et regroupe des steps (commandes shell ou actions reutilisables). C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-equipes ou la moindre divergence de configuration coute cher. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "Un workflow contient des jobs ; chaque job s'exécute sur un runner et regroupe des steps (commandes shell ou actions réutilisables). C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-équipes où la moindre divergence de configuration coûte cher. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "p",
-     "text": "Les evenements declencheurs vont du push/PR au cron (schedule), a l'appel manuel (workflow_dispatch) et aux evenements repo (issues, release). Dans un contexte reglemente (bancaire / PCI DSS), c'est aussi une exigence d'auditabilite : ce qui n'est pas tracable n'est pas conforme. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualite percue par les equipes de developpement. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "Les événements déclencheurs vont du push/PR au cron (schedule), à l'appel manuel (workflow_dispatch) et aux événements repo (issues, release). Dans un contexte réglementé (bancaire / PCI DSS), c'est aussi une exigence d'auditabilité : ce qui n'est pas traçable n'est pas conforme. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualité perçue par les équipes de développement. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "p",
-     "text": "Les actions du Marketplace (composite, JavaScript, Docker) encapsulent une logique reutilisable et versionnee par tag/SHA. Ce point fait souvent la difference entre une plateforme que l'on subit et une plateforme que l'on pilote. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "Les actions du Marketplace (composite, JavaScript, Docker) encapsulent une logique réutilisable et versionnée par tag/SHA. Ce point fait souvent la différence entre une plateforme que l'on subit et une plateforme que l'on pilote. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "p",
-     "text": "La matrice genere des combinaisons de jobs (OS x versions) pour tester largement en parallele. Le negliger revient a accumuler une dette technique invisible jusqu'au jour ou elle bloque une livraison critique. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "La matrice génère des combinaisons de jobs (OS x versions) pour tester largement en parallèle. Le négliger revient à accumuler une dette technique invisible jusqu'au jour où elle bloque une livraison critique. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "h2",
-     "text": "Resume des commandes essentielles"
+     "text": "Résumé des commandes essentielles"
     },
     {
      "type": "p",
-     "text": "Aide-memoire operationnel des commandes et configurations les plus utilisees au quotidien. Chaque entree indique la commande puis son role."
+     "text": "Aide-mémoire opérationnel des commandes et configurations les plus utilisées au quotidien. Chaque entrée indique la commande puis son rôle."
     },
     {
      "type": "cmds",
      "items": [
       {
        "cmd": "on: { push: { branches: [main] }, workflow_dispatch: {} }",
-       "desc": "Declencheurs d'un workflow"
+       "desc": "Déclencheurs d'un workflow"
       },
       {
        "cmd": "runs-on: ubuntu-latest",
@@ -283,7 +283,7 @@
       },
       {
        "cmd": "uses: actions/checkout@v4",
-       "desc": "Recuperer le code"
+       "desc": "Récupérer le code"
       },
       {
        "cmd": "uses: docker/build-push-action@v6",
@@ -291,7 +291,7 @@
       },
       {
        "cmd": "strategy: { matrix: { node: [18,20,22] } }",
-       "desc": "Matrice de builds paralleles"
+       "desc": "Matrice de builds parallèles"
       },
       {
        "cmd": "permissions: { contents: read, packages: write, id-token: write }",
@@ -299,19 +299,19 @@
       },
       {
        "cmd": "environment: production",
-       "desc": "Environnement avec regles d'approbation"
+       "desc": "Environnement avec règles d'approbation"
       },
       {
        "cmd": "secrets.GITHUB_TOKEN / secrets.MY_SECRET",
-       "desc": "Acces aux secrets"
+       "desc": "Accès aux secrets"
       },
       {
        "cmd": "if: github.ref == 'refs/heads/main'",
-       "desc": "Condition d'execution"
+       "desc": "Condition d'exécution"
       },
       {
        "cmd": "needs: [build]",
-       "desc": "Dependance entre jobs"
+       "desc": "Dépendance entre jobs"
       },
       {
        "cmd": "uses: ./.github/workflows/reusable.yml",
@@ -319,15 +319,15 @@
       },
       {
        "cmd": "concurrency: { group: deploy, cancel-in-progress: true }",
-       "desc": "Eviter les deploiements concurrents"
+       "desc": "Éviter les déploiements concurrents"
       },
       {
        "cmd": "gh workflow run deploy.yml -f env=prod",
-       "desc": "Declencher via GitHub CLI"
+       "desc": "Déclencher via GitHub CLI"
       },
       {
        "cmd": "gh run watch",
-       "desc": "Suivre l'execution en direct"
+       "desc": "Suivre l'exécution en direct"
       }
      ]
     },
@@ -337,31 +337,31 @@
     },
     {
      "type": "p",
-     "text": "Sur le projet Worldline OMS (modules XMLCONV, BWB Web Statements, FileNet Archiving), ce type de mise en oeuvre a permis d'industrialiser des pipelines multi-environnements (Dev/Recette/Prod) avec build, tests, packaging et rollbacks automatises, contribuant a la reduction de 40% du temps de deploiement. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree."
+     "text": "Sur le projet Worldline OMS (modules XMLCONV, BWB Web Statements, FileNet Archiving), ce type de mise en œuvre a permis d'industrialiser des pipelines multi-environnements (Dev/Recette/Prod) avec build, tests, packaging et rollbacks automatisés, contribuant à la réduction de 40% du temps de déploiement. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée."
     },
     {
      "type": "h2",
-     "text": "Synthese : bonnes pratiques"
+     "text": "Synthèse : bonnes pratiques"
     },
     {
      "type": "li",
-     "text": "Least privilege systematique (permissions) et OIDC pour le cloud."
+     "text": "Least privilege systématique (permissions) et OIDC pour le cloud."
     },
     {
      "type": "li",
-     "text": "Reusable workflows + actions epinglees par SHA, versionnees et testees."
+     "text": "Reusable workflows + actions épinglées par SHA, versionnées et testées."
     },
     {
      "type": "li",
-     "text": "Un workflow lisible par finalite, jobs avec needs pour un DAG clair."
+     "text": "Un workflow lisible par finalité, jobs avec needs pour un DAG clair."
     },
     {
      "type": "li",
-     "text": "Environnements proteges, approbations et health-check obligatoires avant de declarer un deploiement reussi."
+     "text": "Environnements protégés, approbations et health-check obligatoires avant de déclarer un déploiement réussi."
     },
     {
      "type": "li",
-     "text": "Mesurer lead time et taux d'echec via l'API runs pour piloter l'amelioration continue."
+     "text": "Mesurer lead time et taux d'échec via l'API runs pour piloter l'amélioration continue."
     },
     {
      "type": "h2",
@@ -369,86 +369,86 @@
     },
     {
      "type": "p",
-     "text": "Maitriser GitHub Actions ne se limite pas a connaitre des commandes : il s'agit de l'integrer dans une demarche d'ingenierie reproductible, observable et securisee. Applique avec rigueur, GitHub Actions devient un levier mesurable de fiabilite et de velocite des cycles de livraison."
+     "text": "Maîtriser GitHub Actions ne se limite pas à connaître des commandes : il s'agit de l'intégrer dans une démarche d'ingénierie reproductible, observable et sécurisée. Appliqué avec rigueur, GitHub Actions devient un levier mesurable de fiabilité et de vélocité des cycles de livraison."
     }
    ]
   },
   {
    "slug": "cicd",
-   "title": "GitHub Actions dans une chaine CI/CD",
-   "subtitle": "Ou GitHub Actions intervient dans le pipeline, et comment le rendre fiable",
+   "title": "GitHub Actions dans une chaîne CI/CD",
+   "subtitle": "Où GitHub Actions intervient dans le pipeline, et comment le rendre fiable",
    "blocks": [
     {
      "type": "lead",
-     "text": "Cet article montre comment integrer GitHub Actions dans une chaine CI/CD : ou il intervient, comment le rendre fiable, et comment il accelere et securise la livraison."
+     "text": "Cet article montre comment intégrer GitHub Actions dans une chaîne CI/CD : où il intervient, comment le rendre fiable, et comment il accélère et sécurise la livraison."
     },
     {
      "type": "h2",
-     "text": "Role : que fait GitHub Actions ?"
+     "text": "Rôle : que fait GitHub Actions ?"
     },
     {
      "type": "p",
-     "text": "GitHub Actions est la plateforme d'automatisation et CI/CD integree a GitHub. Les workflows YAML places dans .github/workflows reagissent a des evenements (push, pull_request, schedule, workflow_dispatch) et s'executent sur des runners hebergees ou auto-hebergees. L'ecosysteme du Marketplace fournit des milliers d'actions reutilisables (build, tests, deploiement cloud, scan securite). Matrices, environnements avec approbations, OIDC pour un acces cloud sans secret de longue duree et reusable workflows en font un outil moderne pour livrer en continu, du portfolio statique aux microservices conteneurises."
+     "text": "GitHub Actions est la plateforme d'automatisation et CI/CD intégrée à GitHub. Les workflows YAML placés dans .github/workflows réagissent à des événements (push, pull_request, schedule, workflow_dispatch) et s'exécutent sur des runners hébergés ou auto-hébergées. L'écosystème du Marketplace fournit des milliers d'actions réutilisables (build, tests, déploiement cloud, scan sécurité). Matrices, environnements avec approbations, OIDC pour un accès cloud sans secret de longue durée et reusable workflows en font un outil moderne pour livrer en continu, du portfolio statique aux microservices conteneurisés."
     },
     {
      "type": "p",
-     "text": "Cet article fait partie d'une serie de cinq consacree a GitHub Actions, abordant successivement les fondamentaux, l'installation, l'integration CI/CD, la production et le depannage. Chaque volet est autonome et orienté pratique d'ingenierie."
+     "text": "Cet article fait partie d'une série de cinq consacrée à GitHub Actions, abordant successivement les fondamentaux, l'installation, l'intégration CI/CD, la production et le dépannage. Chaque volet est autonome et orienté pratique d'ingénierie."
     },
     {
      "type": "h2",
-     "text": "Integration CI/CD et automatisation"
+     "text": "Intégration CI/CD et automatisation"
     },
     {
      "type": "p",
-     "text": "L'interet de GitHub Actions se revele pleinement une fois integre a un pipeline automatise. Voici comment l'y inserer de maniere fiable."
+     "text": "L'intérêt de GitHub Actions se révèle pleinement une fois intégré à un pipeline automatisé. Voici comment l'y insérer de manière fiable."
     },
     {
      "type": "p",
-     "text": "Pipeline type : checkout -> setup -> lint/test -> build image (buildx + cache GHA) -> push GHCR -> deploy via SSH/kubectl. Concretement, ce point conditionne la fiabilite et la reproductibilite de toute la chaine de livraison : un ecart ici se propage a l'ensemble des environnements. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "Pipeline type : checkout -> setup -> lint/test -> build image (buildx + cache GHA) -> push GHCR -> deploy via SSH/kubectl. Concrètement, ce point conditionne la fiabilité et la reproductibilité de toute la chaîne de livraison : un écart ici se propage à l'ensemble des environnements. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "p",
-     "text": "Utiliser concurrency pour serialiser les deploiements et annuler les runs obsoletes sur une meme branche. En pratique, c'est un facteur direct de stabilite en production et de reduction du temps de diagnostic lorsqu'un incident survient. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "Utiliser concurrency pour sérialiser les déploiements et annuler les runs obsolètes sur une même branche. En pratique, c'est un facteur direct de stabilité en production et de réduction du temps de diagnostic lorsqu'un incident survient. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "Promotion via environnements : job deploy-staging automatique, deploy-prod soumis a required reviewers. Bien maitrise, cet aspect reduit les interventions manuelles et securise les cycles de deploiement, ce qui est precisement l'objectif d'une demarche DevOps mature. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "Promotion via environnements : job deploy-staging automatique, deploy-prod soumis à required reviewers. Bien maîtrisé, cet aspect réduit les interventions manuelles et sécurise les cycles de déploiement, ce qui est précisément l'objectif d'une démarche DevOps mature. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "Centraliser la logique de build/scan dans un reusable workflow appele par tous les services de l'organisation. Ignore, il devient une source recurrente d'incidents difficiles a tracer, car la cause racine est souvent loin du symptome observe. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "Centraliser la logique de build/scan dans un reusable workflow appelé par tous les services de l'organisation. Ignoré, il devient une source récurrente d'incidents difficiles à tracer, car la cause racine est souvent loin du symptôme observé. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "p",
-     "text": "Declencher des deploiements multi-serveurs via appleboy/ssh-action puis purge CDN et health-check en jobs dependants. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-equipes ou la moindre divergence de configuration coute cher. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "Déclencher des déploiements multi-serveurs via appleboy/ssh-action puis purge CDN et health-check en jobs dépendants. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-équipes où la moindre divergence de configuration coûte cher. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "h2",
-     "text": "Bonnes pratiques eprouvees"
+     "text": "Bonnes pratiques éprouvées"
     },
     {
      "type": "p",
-     "text": "Ces principes condensent l'experience operationnelle : ils ne sont pas theoriques mais issus de ce qui evite reellement les incidents."
+     "text": "Ces principes condensent l'expérience opérationnelle : ils ne sont pas théoriques mais issus de ce qui évite réellement les incidents."
     },
     {
      "type": "p",
-     "text": "Least privilege systematique (permissions) et OIDC pour le cloud. Dans un contexte reglemente (bancaire / PCI DSS), c'est aussi une exigence d'auditabilite : ce qui n'est pas tracable n'est pas conforme. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualite percue par les equipes de developpement. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "Least privilege systématique (permissions) et OIDC pour le cloud. Dans un contexte réglementé (bancaire / PCI DSS), c'est aussi une exigence d'auditabilité : ce qui n'est pas traçable n'est pas conforme. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualité perçue par les équipes de développement. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "p",
-     "text": "Reusable workflows + actions epinglees par SHA, versionnees et testees. Ce point fait souvent la difference entre une plateforme que l'on subit et une plateforme que l'on pilote. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "Reusable workflows + actions épinglées par SHA, versionnées et testées. Ce point fait souvent la différence entre une plateforme que l'on subit et une plateforme que l'on pilote. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "p",
-     "text": "Un workflow lisible par finalite, jobs avec needs pour un DAG clair. Le negliger revient a accumuler une dette technique invisible jusqu'au jour ou elle bloque une livraison critique. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "Un workflow lisible par finalité, jobs avec needs pour un DAG clair. Le négliger revient à accumuler une dette technique invisible jusqu'au jour où elle bloque une livraison critique. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "Environnements proteges, approbations et health-check obligatoires avant de declarer un deploiement reussi. Concretement, ce point conditionne la fiabilite et la reproductibilite de toute la chaine de livraison : un ecart ici se propage a l'ensemble des environnements. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "Environnements protégés, approbations et health-check obligatoires avant de déclarer un déploiement réussi. Concrètement, ce point conditionne la fiabilité et la reproductibilité de toute la chaîne de livraison : un écart ici se propage à l'ensemble des environnements. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "Mesurer lead time et taux d'echec via l'API runs pour piloter l'amelioration continue. En pratique, c'est un facteur direct de stabilite en production et de reduction du temps de diagnostic lorsqu'un incident survient. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "Mesurer lead time et taux d'échec via l'API runs pour piloter l'amélioration continue. En pratique, c'est un facteur direct de stabilité en production et de réduction du temps de diagnostic lorsqu'un incident survient. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "h2",
@@ -456,31 +456,31 @@
     },
     {
      "type": "p",
-     "text": "Sur le projet Worldline OMS (modules XMLCONV, BWB Web Statements, FileNet Archiving), ce type de mise en oeuvre a permis d'industrialiser des pipelines multi-environnements (Dev/Recette/Prod) avec build, tests, packaging et rollbacks automatises, contribuant a la reduction de 40% du temps de deploiement. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien."
+     "text": "Sur le projet Worldline OMS (modules XMLCONV, BWB Web Statements, FileNet Archiving), ce type de mise en œuvre a permis d'industrialiser des pipelines multi-environnements (Dev/Recette/Prod) avec build, tests, packaging et rollbacks automatisés, contribuant à la réduction de 40% du temps de déploiement. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien."
     },
     {
      "type": "h2",
-     "text": "Synthese : bonnes pratiques"
+     "text": "Synthèse : bonnes pratiques"
     },
     {
      "type": "li",
-     "text": "Least privilege systematique (permissions) et OIDC pour le cloud."
+     "text": "Least privilege systématique (permissions) et OIDC pour le cloud."
     },
     {
      "type": "li",
-     "text": "Reusable workflows + actions epinglees par SHA, versionnees et testees."
+     "text": "Reusable workflows + actions épinglées par SHA, versionnées et testées."
     },
     {
      "type": "li",
-     "text": "Un workflow lisible par finalite, jobs avec needs pour un DAG clair."
+     "text": "Un workflow lisible par finalité, jobs avec needs pour un DAG clair."
     },
     {
      "type": "li",
-     "text": "Environnements proteges, approbations et health-check obligatoires avant de declarer un deploiement reussi."
+     "text": "Environnements protégés, approbations et health-check obligatoires avant de déclarer un déploiement réussi."
     },
     {
      "type": "li",
-     "text": "Mesurer lead time et taux d'echec via l'API runs pour piloter l'amelioration continue."
+     "text": "Mesurer lead time et taux d'échec via l'API runs pour piloter l'amélioration continue."
     },
     {
      "type": "h2",
@@ -488,86 +488,86 @@
     },
     {
      "type": "p",
-     "text": "Maitriser GitHub Actions ne se limite pas a connaitre des commandes : il s'agit de l'integrer dans une demarche d'ingenierie reproductible, observable et securisee. Applique avec rigueur, GitHub Actions devient un levier mesurable de fiabilite et de velocite des cycles de livraison."
+     "text": "Maîtriser GitHub Actions ne se limite pas à connaître des commandes : il s'agit de l'intégrer dans une démarche d'ingénierie reproductible, observable et sécurisée. Appliqué avec rigueur, GitHub Actions devient un levier mesurable de fiabilité et de vélocité des cycles de livraison."
     }
    ]
   },
   {
    "slug": "production",
-   "title": "GitHub Actions en production : scalabilite et securite",
-   "subtitle": "Haute disponibilite, mise a l'echelle et durcissement",
+   "title": "GitHub Actions en production : scalabilité et sécurité",
+   "subtitle": "Haute disponibilité, mise à l'échelle et durcissement",
    "blocks": [
     {
      "type": "lead",
-     "text": "Cet article traite de GitHub Actions en production : scalabilite, haute disponibilite et securite, avec les exigences propres aux environnements reglementes."
+     "text": "Cet article traite de GitHub Actions en production : scalabilité, haute disponibilité et sécurité, avec les exigences propres aux environnements réglementés."
     },
     {
      "type": "h2",
-     "text": "Role : que fait GitHub Actions ?"
+     "text": "Rôle : que fait GitHub Actions ?"
     },
     {
      "type": "p",
-     "text": "GitHub Actions est la plateforme d'automatisation et CI/CD integree a GitHub. Les workflows YAML places dans .github/workflows reagissent a des evenements (push, pull_request, schedule, workflow_dispatch) et s'executent sur des runners hebergees ou auto-hebergees. L'ecosysteme du Marketplace fournit des milliers d'actions reutilisables (build, tests, deploiement cloud, scan securite). Matrices, environnements avec approbations, OIDC pour un acces cloud sans secret de longue duree et reusable workflows en font un outil moderne pour livrer en continu, du portfolio statique aux microservices conteneurises."
+     "text": "GitHub Actions est la plateforme d'automatisation et CI/CD intégrée à GitHub. Les workflows YAML placés dans .github/workflows réagissent à des événements (push, pull_request, schedule, workflow_dispatch) et s'exécutent sur des runners hébergés ou auto-hébergées. L'écosystème du Marketplace fournit des milliers d'actions réutilisables (build, tests, déploiement cloud, scan sécurité). Matrices, environnements avec approbations, OIDC pour un accès cloud sans secret de longue durée et reusable workflows en font un outil moderne pour livrer en continu, du portfolio statique aux microservices conteneurisés."
     },
     {
      "type": "p",
-     "text": "Cet article fait partie d'une serie de cinq consacree a GitHub Actions, abordant successivement les fondamentaux, l'installation, l'integration CI/CD, la production et le depannage. Chaque volet est autonome et orienté pratique d'ingenierie."
+     "text": "Cet article fait partie d'une série de cinq consacrée à GitHub Actions, abordant successivement les fondamentaux, l'installation, l'intégration CI/CD, la production et le dépannage. Chaque volet est autonome et orienté pratique d'ingénierie."
     },
     {
      "type": "h2",
-     "text": "Production, scalabilite et fiabilite"
+     "text": "Production, scalabilité et fiabilité"
     },
     {
      "type": "p",
-     "text": "En production, les exigences changent d'echelle : disponibilite, charge, reprise. Les principes ci-dessous evitent les mauvaises surprises."
+     "text": "En production, les exigences changent d'échelle : disponibilité, charge, reprise. Les principes ci-dessous évitent les mauvaises surprises."
     },
     {
      "type": "p",
-     "text": "Runners self-hosted autoscalables (ARC sur Kubernetes) pour les charges lourdes ou besoins reseau internes. En pratique, c'est un facteur direct de stabilite en production et de reduction du temps de diagnostic lorsqu'un incident survient. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "Runners self-hosted autoscalables (ARC sur Kubernetes) pour les charges lourdes ou besoins réseau internes. En pratique, c'est un facteur direct de stabilité en production et de réduction du temps de diagnostic lorsqu'un incident survient. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "Cache type=gha pour Docker buildx : builds incrementaux rapides et reproductibles. Bien maitrise, cet aspect reduit les interventions manuelles et securise les cycles de deploiement, ce qui est precisement l'objectif d'une demarche DevOps mature. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "Cache type=gha pour Docker buildx : builds incrémentaux rapides et reproductibles. Bien maîtrisé, cet aspect réduit les interventions manuelles et sécurise les cycles de déploiement, ce qui est précisément l'objectif d'une démarche DevOps mature. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "Jobs idempotents avec git reset --hard origin/main + docker compose pull/up pour des deploiements deterministes. Ignore, il devient une source recurrente d'incidents difficiles a tracer, car la cause racine est souvent loin du symptome observe. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "Jobs idempotents avec git reset --hard origin/main + docker compose pull/up pour des déploiements déterministes. Ignoré, il devient une source récurrente d'incidents difficiles à tracer, car la cause racine est souvent loin du symptôme observé. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "p",
-     "text": "Health-check post-deploy (curl -fsS) et purge cache CDN comme jobs dependants du deploiement. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-equipes ou la moindre divergence de configuration coute cher. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "Health-check post-deploy (curl -fsS) et purge cache CDN comme jobs dépendants du déploiement. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-équipes où la moindre divergence de configuration coûte cher. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "p",
-     "text": "Surveiller la consommation de minutes et la duree des workflows ; alerter sur les echecs de la branche principale. Dans un contexte reglemente (bancaire / PCI DSS), c'est aussi une exigence d'auditabilite : ce qui n'est pas tracable n'est pas conforme. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualite percue par les equipes de developpement. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "Surveiller la consommation de minutes et la durée des workflows ; alerter sur les échecs de la branche principale. Dans un contexte réglementé (bancaire / PCI DSS), c'est aussi une exigence d'auditabilité : ce qui n'est pas traçable n'est pas conforme. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualité perçue par les équipes de développement. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "h2",
-     "text": "Securite et durcissement"
+     "text": "Sécurité et durcissement"
     },
     {
      "type": "p",
-     "text": "La securite n'est pas une option ajoutee a la fin : elle se conçoit des l'architecture, surtout en environnement reglemente."
+     "text": "La sécurité n'est pas une option ajoutée à la fin : elle se conçoit dès l'architecture, surtout en environnement réglementé."
     },
     {
      "type": "p",
-     "text": "Privilegier OIDC plutot que des cles cloud statiques ; restreindre la confiance par sujet (repo:org/name:ref). Ce point fait souvent la difference entre une plateforme que l'on subit et une plateforme que l'on pilote. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "Privilégier OIDC plutôt que des clés cloud statiques ; restreindre la confiance par sujet (repo:org/name:ref). Ce point fait souvent la différence entre une plateforme que l'on subit et une plateforme que l'on pilote. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "p",
-     "text": "Epingler les actions tierces par SHA (pas @v3 mutable) pour se premunir d'une compromission de la supply chain. Le negliger revient a accumuler une dette technique invisible jusqu'au jour ou elle bloque une livraison critique. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "Épingler les actions tierces par SHA (pas @v3 mutable) pour se prémunir d'une compromission de la supply chain. Le négliger revient à accumuler une dette technique invisible jusqu'au jour où elle bloque une livraison critique. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "permissions minimales du GITHUB_TOKEN ; secrets d'environnement isoles, jamais exposes aux forks (pull_request_target prudent). Concretement, ce point conditionne la fiabilite et la reproductibilite de toute la chaine de livraison : un ecart ici se propage a l'ensemble des environnements. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "permissions minimales du GITHUB_TOKEN ; secrets d'environnement isolés, jamais exposés aux forks (pull_request_target prudent). Concrètement, ce point conditionne la fiabilité et la reproductibilité de toute la chaîne de livraison : un écart ici se propage à l'ensemble des environnements. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "Scanner avec CodeQL et integrer Trivy/Dependency Review pour bloquer les vulnerabilites avant merge. En pratique, c'est un facteur direct de stabilite en production et de reduction du temps de diagnostic lorsqu'un incident survient. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "Scanner avec CodeQL et intégrer Trivy/Dependency Review pour bloquer les vulnérabilités avant merge. En pratique, c'est un facteur direct de stabilité en production et de réduction du temps de diagnostic lorsqu'un incident survient. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "p",
-     "text": "Approbations obligatoires sur l'environnement production et runners self-hosted dedies pour les jobs sensibles. Bien maitrise, cet aspect reduit les interventions manuelles et securise les cycles de deploiement, ce qui est precisement l'objectif d'une demarche DevOps mature. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "Approbations obligatoires sur l'environnement production et runners self-hosted dédiés pour les jobs sensibles. Bien maîtrisé, cet aspect réduit les interventions manuelles et sécurise les cycles de déploiement, ce qui est précisément l'objectif d'une démarche DevOps mature. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "h2",
@@ -575,31 +575,31 @@
     },
     {
      "type": "p",
-     "text": "Sur le projet Worldline OMS (modules XMLCONV, BWB Web Statements, FileNet Archiving), ce type de mise en oeuvre a permis d'industrialiser des pipelines multi-environnements (Dev/Recette/Prod) avec build, tests, packaging et rollbacks automatises, contribuant a la reduction de 40% du temps de deploiement. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien."
+     "text": "Sur le projet Worldline OMS (modules XMLCONV, BWB Web Statements, FileNet Archiving), ce type de mise en œuvre a permis d'industrialiser des pipelines multi-environnements (Dev/Recette/Prod) avec build, tests, packaging et rollbacks automatisés, contribuant à la réduction de 40% du temps de déploiement. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien."
     },
     {
      "type": "h2",
-     "text": "Synthese : bonnes pratiques"
+     "text": "Synthèse : bonnes pratiques"
     },
     {
      "type": "li",
-     "text": "Least privilege systematique (permissions) et OIDC pour le cloud."
+     "text": "Least privilege systématique (permissions) et OIDC pour le cloud."
     },
     {
      "type": "li",
-     "text": "Reusable workflows + actions epinglees par SHA, versionnees et testees."
+     "text": "Reusable workflows + actions épinglées par SHA, versionnées et testées."
     },
     {
      "type": "li",
-     "text": "Un workflow lisible par finalite, jobs avec needs pour un DAG clair."
+     "text": "Un workflow lisible par finalité, jobs avec needs pour un DAG clair."
     },
     {
      "type": "li",
-     "text": "Environnements proteges, approbations et health-check obligatoires avant de declarer un deploiement reussi."
+     "text": "Environnements protégés, approbations et health-check obligatoires avant de déclarer un déploiement réussi."
     },
     {
      "type": "li",
-     "text": "Mesurer lead time et taux d'echec via l'API runs pour piloter l'amelioration continue."
+     "text": "Mesurer lead time et taux d'échec via l'API runs pour piloter l'amélioration continue."
     },
     {
      "type": "h2",
@@ -607,86 +607,86 @@
     },
     {
      "type": "p",
-     "text": "Maitriser GitHub Actions ne se limite pas a connaitre des commandes : il s'agit de l'integrer dans une demarche d'ingenierie reproductible, observable et securisee. Applique avec rigueur, GitHub Actions devient un levier mesurable de fiabilite et de velocite des cycles de livraison."
+     "text": "Maîtriser GitHub Actions ne se limite pas à connaître des commandes : il s'agit de l'intégrer dans une démarche d'ingénierie reproductible, observable et sécurisée. Appliqué avec rigueur, GitHub Actions devient un levier mesurable de fiabilité et de vélocité des cycles de livraison."
     }
    ]
   },
   {
    "slug": "depannage",
-   "title": "GitHub Actions : depannage et bonnes pratiques",
-   "subtitle": "Pieges recurrents, symptomes et principes qui evitent la dette",
+   "title": "GitHub Actions : dépannage et bonnes pratiques",
+   "subtitle": "Pièges récurrents, symptômes et principes qui évitent la dette",
    "blocks": [
     {
      "type": "lead",
-     "text": "Cet article rassemble le depannage et les bonnes pratiques de GitHub Actions : les pieges recurrents, leurs symptomes, et les principes qui evitent la dette operationnelle."
+     "text": "Cet article rassemble le dépannage et les bonnes pratiques de GitHub Actions : les pièges récurrents, leurs symptômes, et les principes qui évitent la dette opérationnelle."
     },
     {
      "type": "h2",
-     "text": "Role : que fait GitHub Actions ?"
+     "text": "Rôle : que fait GitHub Actions ?"
     },
     {
      "type": "p",
-     "text": "GitHub Actions est la plateforme d'automatisation et CI/CD integree a GitHub. Les workflows YAML places dans .github/workflows reagissent a des evenements (push, pull_request, schedule, workflow_dispatch) et s'executent sur des runners hebergees ou auto-hebergees. L'ecosysteme du Marketplace fournit des milliers d'actions reutilisables (build, tests, deploiement cloud, scan securite). Matrices, environnements avec approbations, OIDC pour un acces cloud sans secret de longue duree et reusable workflows en font un outil moderne pour livrer en continu, du portfolio statique aux microservices conteneurises."
+     "text": "GitHub Actions est la plateforme d'automatisation et CI/CD intégrée à GitHub. Les workflows YAML placés dans .github/workflows réagissent à des événements (push, pull_request, schedule, workflow_dispatch) et s'exécutent sur des runners hébergés ou auto-hébergées. L'écosystème du Marketplace fournit des milliers d'actions réutilisables (build, tests, déploiement cloud, scan sécurité). Matrices, environnements avec approbations, OIDC pour un accès cloud sans secret de longue durée et reusable workflows en font un outil moderne pour livrer en continu, du portfolio statique aux microservices conteneurisés."
     },
     {
      "type": "p",
-     "text": "Cet article fait partie d'une serie de cinq consacree a GitHub Actions, abordant successivement les fondamentaux, l'installation, l'integration CI/CD, la production et le depannage. Chaque volet est autonome et orienté pratique d'ingenierie."
+     "text": "Cet article fait partie d'une série de cinq consacrée à GitHub Actions, abordant successivement les fondamentaux, l'installation, l'intégration CI/CD, la production et le dépannage. Chaque volet est autonome et orienté pratique d'ingénierie."
     },
     {
      "type": "h2",
-     "text": "Pieges courants et depannage"
+     "text": "Pièges courants et dépannage"
     },
     {
      "type": "p",
-     "text": "La plupart des incidents proviennent d'un petit nombre d'erreurs recurrentes. Les reconnaitre tot fait gagner un temps considerable."
+     "text": "La plupart des incidents proviennent d'un petit nombre d'erreurs récurrentes. Les reconnaître tôt fait gagner un temps considérable."
     },
     {
      "type": "p",
-     "text": "Actions tierces non epinglees : risque d'execution de code malveillant — epingler par SHA. Bien maitrise, cet aspect reduit les interventions manuelles et securise les cycles de deploiement, ce qui est precisement l'objectif d'une demarche DevOps mature. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "Actions tierces non épinglées : risque d'exécution de code malveillant — épingler par SHA. Bien maîtrisé, cet aspect réduit les interventions manuelles et sécurise les cycles de déploiement, ce qui est précisément l'objectif d'une démarche DevOps mature. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "pull_request_target mal utilise exposant des secrets aux PR de forks. Ignore, il devient une source recurrente d'incidents difficiles a tracer, car la cause racine est souvent loin du symptome observe. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "pull_request_target mal utilisé exposant des secrets aux PR de forks. Ignoré, il devient une source récurrente d'incidents difficiles à tracer, car la cause racine est souvent loin du symptôme observé. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "p",
-     "text": "Deploiements concurrents qui se telescopent : ajouter un bloc concurrency. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-equipes ou la moindre divergence de configuration coute cher. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "Déploiements concurrents qui se télescopent : ajouter un bloc concurrency. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-équipes où la moindre divergence de configuration coûte cher. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "p",
-     "text": "Builds lents sans cache buildx/dependances : activer le cache GHA. Dans un contexte reglemente (bancaire / PCI DSS), c'est aussi une exigence d'auditabilite : ce qui n'est pas tracable n'est pas conforme. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualite percue par les equipes de developpement. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "Builds lents sans cache buildx/dépendances : activer le cache GHA. Dans un contexte réglementé (bancaire / PCI DSS), c'est aussi une exigence d'auditabilité : ce qui n'est pas traçable n'est pas conforme. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualité perçue par les équipes de développement. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "p",
-     "text": "GITHUB_TOKEN trop permissif par defaut : declarer permissions explicitement. Ce point fait souvent la difference entre une plateforme que l'on subit et une plateforme que l'on pilote. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "GITHUB_TOKEN trop permissif par défaut : déclarer permissions explicitement. Ce point fait souvent la différence entre une plateforme que l'on subit et une plateforme que l'on pilote. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "h2",
-     "text": "Bonnes pratiques eprouvees"
+     "text": "Bonnes pratiques éprouvées"
     },
     {
      "type": "p",
-     "text": "Ces principes condensent l'experience operationnelle : ils ne sont pas theoriques mais issus de ce qui evite reellement les incidents."
+     "text": "Ces principes condensent l'expérience opérationnelle : ils ne sont pas théoriques mais issus de ce qui évite réellement les incidents."
     },
     {
      "type": "p",
-     "text": "Least privilege systematique (permissions) et OIDC pour le cloud. Le negliger revient a accumuler une dette technique invisible jusqu'au jour ou elle bloque une livraison critique. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "Least privilege systématique (permissions) et OIDC pour le cloud. Le négliger revient à accumuler une dette technique invisible jusqu'au jour où elle bloque une livraison critique. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "Reusable workflows + actions epinglees par SHA, versionnees et testees. Concretement, ce point conditionne la fiabilite et la reproductibilite de toute la chaine de livraison : un ecart ici se propage a l'ensemble des environnements. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "Reusable workflows + actions épinglées par SHA, versionnées et testées. Concrètement, ce point conditionne la fiabilité et la reproductibilité de toute la chaîne de livraison : un écart ici se propage à l'ensemble des environnements. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "Un workflow lisible par finalite, jobs avec needs pour un DAG clair. En pratique, c'est un facteur direct de stabilite en production et de reduction du temps de diagnostic lorsqu'un incident survient. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "Un workflow lisible par finalité, jobs avec needs pour un DAG clair. En pratique, c'est un facteur direct de stabilité en production et de réduction du temps de diagnostic lorsqu'un incident survient. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "p",
-     "text": "Environnements proteges, approbations et health-check obligatoires avant de declarer un deploiement reussi. Bien maitrise, cet aspect reduit les interventions manuelles et securise les cycles de deploiement, ce qui est precisement l'objectif d'une demarche DevOps mature. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "Environnements protégés, approbations et health-check obligatoires avant de déclarer un déploiement réussi. Bien maîtrisé, cet aspect réduit les interventions manuelles et sécurise les cycles de déploiement, ce qui est précisément l'objectif d'une démarche DevOps mature. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "p",
-     "text": "Mesurer lead time et taux d'echec via l'API runs pour piloter l'amelioration continue. Ignore, il devient une source recurrente d'incidents difficiles a tracer, car la cause racine est souvent loin du symptome observe. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "Mesurer lead time et taux d'échec via l'API runs pour piloter l'amélioration continue. Ignoré, il devient une source récurrente d'incidents difficiles à tracer, car la cause racine est souvent loin du symptôme observé. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "h2",
@@ -694,31 +694,31 @@
     },
     {
      "type": "p",
-     "text": "Sur le projet Worldline OMS (modules XMLCONV, BWB Web Statements, FileNet Archiving), ce type de mise en oeuvre a permis d'industrialiser des pipelines multi-environnements (Dev/Recette/Prod) avec build, tests, packaging et rollbacks automatises, contribuant a la reduction de 40% du temps de deploiement. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien."
+     "text": "Sur le projet Worldline OMS (modules XMLCONV, BWB Web Statements, FileNet Archiving), ce type de mise en œuvre a permis d'industrialiser des pipelines multi-environnements (Dev/Recette/Prod) avec build, tests, packaging et rollbacks automatisés, contribuant à la réduction de 40% du temps de déploiement. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien."
     },
     {
      "type": "h2",
-     "text": "Synthese : bonnes pratiques"
+     "text": "Synthèse : bonnes pratiques"
     },
     {
      "type": "li",
-     "text": "Least privilege systematique (permissions) et OIDC pour le cloud."
+     "text": "Least privilege systématique (permissions) et OIDC pour le cloud."
     },
     {
      "type": "li",
-     "text": "Reusable workflows + actions epinglees par SHA, versionnees et testees."
+     "text": "Reusable workflows + actions épinglées par SHA, versionnées et testées."
     },
     {
      "type": "li",
-     "text": "Un workflow lisible par finalite, jobs avec needs pour un DAG clair."
+     "text": "Un workflow lisible par finalité, jobs avec needs pour un DAG clair."
     },
     {
      "type": "li",
-     "text": "Environnements proteges, approbations et health-check obligatoires avant de declarer un deploiement reussi."
+     "text": "Environnements protégés, approbations et health-check obligatoires avant de déclarer un déploiement réussi."
     },
     {
      "type": "li",
-     "text": "Mesurer lead time et taux d'echec via l'API runs pour piloter l'amelioration continue."
+     "text": "Mesurer lead time et taux d'échec via l'API runs pour piloter l'amélioration continue."
     },
     {
      "type": "h2",
@@ -726,7 +726,7 @@
     },
     {
      "type": "p",
-     "text": "Maitriser GitHub Actions ne se limite pas a connaitre des commandes : il s'agit de l'integrer dans une demarche d'ingenierie reproductible, observable et securisee. Applique avec rigueur, GitHub Actions devient un levier mesurable de fiabilite et de velocite des cycles de livraison."
+     "text": "Maîtriser GitHub Actions ne se limite pas à connaître des commandes : il s'agit de l'intégrer dans une démarche d'ingénierie reproductible, observable et sécurisée. Appliqué avec rigueur, GitHub Actions devient un levier mesurable de fiabilité et de vélocité des cycles de livraison."
     }
    ]
   }

@@ -1,3 +1,4 @@
+raise SystemExit("Obsolète : les articles sont maintenus directement dans app/content (accents corrigés). Relancer ce script les effacerait.")
 # -*- coding: utf-8 -*-
 """
 Generateur de contenu pour la bibliotheque technique de salistar.com.

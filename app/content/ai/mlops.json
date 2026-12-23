@@ -1,15 +1,15 @@
 {
  "slug": "mlops",
- "title": "MLOps : cycle de vie des modeles en production",
- "subtitle": "Du notebook a la production fiable, reproductible et surveillee",
+ "title": "MLOps : cycle de vie des modèles en production",
+ "subtitle": "Du notebook à la production fiable, reproductible et surveillée",
  "blocks": [
   {
    "type": "lead",
-   "text": "Du notebook a la production fiable, reproductible et surveillee."
+   "text": "Du notebook à la production fiable, reproductible et surveillée."
   },
   {
    "type": "p",
-   "text": "Cet article fait partie d'une serie de vingt analyses approfondies sur l'intelligence artificielle generative et son industrialisation. L'angle retenu est resolument ingenierie : ce qui fait fonctionner ces systemes en production, leurs limites et leur gouvernance."
+   "text": "Cet article fait partie d'une série de vingt analyses approfondies sur l'intelligence artificielle générative et son industrialisation. L'angle retenu est résolument ingénierie : ce qui fait fonctionner ces systèmes en production, leurs limites et leur gouvernance."
   },
   {
    "type": "h2",
@@ -17,39 +17,39 @@
   },
   {
    "type": "p",
-   "text": "Un modele en notebook n'est pas un produit : il faut reproductibilite, deploiement, monitoring. Concretement, ce point conditionne la fiabilite et la reproductibilite de toute la chaine de livraison : un ecart ici se propage a l'ensemble des environnements. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR."
+   "text": "Un modèle en notebook n'est pas un produit : il faut reproductibilité, déploiement, monitoring. Concrètement, ce point conditionne la fiabilité et la reproductibilité de toute la chaîne de livraison : un écart ici se propage à l'ensemble des environnements. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR."
   },
   {
    "type": "p",
-   "text": "La dette technique ML est specifique (donnees, derive, dependance entrainement/serving). En pratique, c'est un facteur direct de stabilite en production et de reduction du temps de diagnostic lorsqu'un incident survient. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. L'effet est tangible sur le temps de mise en production et sur la qualite percue par les equipes de developpement."
+   "text": "La dette technique ML est spécifique (données, dérive, dépendance entraînement/serving). En pratique, c'est un facteur direct de stabilité en production et de réduction du temps de diagnostic lorsqu'un incident survient. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. L'effet est tangible sur le temps de mise en production et sur la qualité perçue par les équipes de développement."
   },
   {
    "type": "p",
-   "text": "MLOps = DevOps + gestion des donnees/modeles/experiences. Bien maitrise, cet aspect reduit les interventions manuelles et securise les cycles de deploiement, ce qui est precisement l'objectif d'une demarche DevOps mature. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree."
+   "text": "MLOps = DevOps + gestion des données/modèles/expériences. Bien maîtrisé, cet aspect réduit les interventions manuelles et sécurise les cycles de déploiement, ce qui est précisément l'objectif d'une démarche DevOps mature. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée."
   },
   {
    "type": "p",
-   "text": "Objectif : iterer vite ET de maniere fiable et auditable. Ignore, il devient une source recurrente d'incidents difficiles a tracer, car la cause racine est souvent loin du symptome observe. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien."
+   "text": "Objectif : itérer vite ET de manière fiable et auditable. Ignoré, il devient une source récurrente d'incidents difficiles à tracer, car la cause racine est souvent loin du symptôme observé. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien."
   },
   {
    "type": "h2",
-   "text": "Reproductibilite"
+   "text": "Reproductibilité"
   },
   {
    "type": "p",
-   "text": "Versionner code, donnees, features, hyperparametres et artefacts modele. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-equipes ou la moindre divergence de configuration coute cher. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable."
+   "text": "Versionner code, données, features, hyperparamètres et artefacts modèle. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-équipes où la moindre divergence de configuration coûte cher. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable."
   },
   {
    "type": "p",
-   "text": "Suivi d'experiences (params/metriques/artefacts). Dans un contexte reglemente (bancaire / PCI DSS), c'est aussi une exigence d'auditabilite : ce qui n'est pas tracable n'est pas conforme. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois."
+   "text": "Suivi d'expériences (params/métriques/artefacts). Dans un contexte réglementé (bancaire / PCI DSS), c'est aussi une exigence d'auditabilité : ce qui n'est pas traçable n'est pas conforme. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois."
   },
   {
    "type": "p",
-   "text": "Environnements conteneurises, seeds, pipelines deterministes. Ce point fait souvent la difference entre une plateforme que l'on subit et une plateforme que l'on pilote. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables."
+   "text": "Environnements conteneurisés, seeds, pipelines déterministes. Ce point fait souvent la différence entre une plateforme que l'on subit et une plateforme que l'on pilote. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables."
   },
   {
    "type": "p",
-   "text": "Registre de modeles avec stades (staging/prod) et metadonnees. Le negliger revient a accumuler une dette technique invisible jusqu'au jour ou elle bloque une livraison critique. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR."
+   "text": "Registre de modèles avec stades (staging/prod) et métadonnées. Le négliger revient à accumuler une dette technique invisible jusqu'au jour où elle bloque une livraison critique. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR."
   },
   {
    "type": "h2",
@@ -57,19 +57,19 @@
   },
   {
    "type": "p",
-   "text": "CI : tests code + tests de donnees + validation modele. Concretement, ce point conditionne la fiabilite et la reproductibilite de toute la chaine de livraison : un ecart ici se propage a l'ensemble des environnements. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. L'effet est tangible sur le temps de mise en production et sur la qualite percue par les equipes de developpement."
+   "text": "CI : tests code + tests de données + validation modèle. Concrètement, ce point conditionne la fiabilité et la reproductibilité de toute la chaîne de livraison : un écart ici se propage à l'ensemble des environnements. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. L'effet est tangible sur le temps de mise en production et sur la qualité perçue par les équipes de développement."
   },
   {
    "type": "p",
-   "text": "CD : deploiement (batch/online) automatise et versionne. En pratique, c'est un facteur direct de stabilite en production et de reduction du temps de diagnostic lorsqu'un incident survient. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree."
+   "text": "CD : déploiement (batch/online) automatisé et versionné. En pratique, c'est un facteur direct de stabilité en production et de réduction du temps de diagnostic lorsqu'un incident survient. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée."
   },
   {
    "type": "p",
-   "text": "Continuous Training : reentrainement declenche par derive/donnees. Bien maitrise, cet aspect reduit les interventions manuelles et securise les cycles de deploiement, ce qui est precisement l'objectif d'une demarche DevOps mature. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien."
+   "text": "Continuous Training : réentraînement déclenché par dérive/données. Bien maîtrisé, cet aspect réduit les interventions manuelles et sécurise les cycles de déploiement, ce qui est précisément l'objectif d'une démarche DevOps mature. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien."
   },
   {
    "type": "p",
-   "text": "Gate de promotion basee sur l'evaluation (pas l'intuition). Ignore, il devient une source recurrente d'incidents difficiles a tracer, car la cause racine est souvent loin du symptome observe. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable."
+   "text": "Gate de promotion basée sur l'évaluation (pas l'intuition). Ignoré, il devient une source récurrente d'incidents difficiles à tracer, car la cause racine est souvent loin du symptôme observé. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable."
   },
   {
    "type": "h2",
@@ -77,19 +77,19 @@
   },
   {
    "type": "p",
-   "text": "Online (API faible latence) vs batch ; arbitrage selon l'usage. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-equipes ou la moindre divergence de configuration coute cher. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois."
+   "text": "Online (API faible latence) vs batch ; arbitrage selon l'usage. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-équipes où la moindre divergence de configuration coûte cher. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois."
   },
   {
    "type": "p",
-   "text": "Parite entrainement/serving (memes features/transformations). Dans un contexte reglemente (bancaire / PCI DSS), c'est aussi une exigence d'auditabilite : ce qui n'est pas tracable n'est pas conforme. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables."
+   "text": "Parité entraînement/serving (mêmes features/transformations). Dans un contexte réglementé (bancaire / PCI DSS), c'est aussi une exigence d'auditabilité : ce qui n'est pas traçable n'est pas conforme. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables."
   },
   {
    "type": "p",
-   "text": "Canary/shadow deployment pour valider sans risque. Ce point fait souvent la difference entre une plateforme que l'on subit et une plateforme que l'on pilote. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR."
+   "text": "Canary/shadow deployment pour valider sans risque. Ce point fait souvent la différence entre une plateforme que l'on subit et une plateforme que l'on pilote. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR."
   },
   {
    "type": "p",
-   "text": "Rollback rapide (artefact versionne). Le negliger revient a accumuler une dette technique invisible jusqu'au jour ou elle bloque une livraison critique. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. L'effet est tangible sur le temps de mise en production et sur la qualite percue par les equipes de developpement."
+   "text": "Rollback rapide (artefact versionné). Le négliger revient à accumuler une dette technique invisible jusqu'au jour où elle bloque une livraison critique. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. L'effet est tangible sur le temps de mise en production et sur la qualité perçue par les équipes de développement."
   },
   {
    "type": "h2",
@@ -97,19 +97,19 @@
   },
   {
    "type": "p",
-   "text": "Performance modele en prod (pas seulement infra) : qualite, derive, biais. Concretement, ce point conditionne la fiabilite et la reproductibilite de toute la chaine de livraison : un ecart ici se propage a l'ensemble des environnements. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree."
+   "text": "Performance modèle en prod (pas seulement infra) : qualité, dérive, biais. Concrètement, ce point conditionne la fiabilité et la reproductibilité de toute la chaîne de livraison : un écart ici se propage à l'ensemble des environnements. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée."
   },
   {
    "type": "p",
-   "text": "Data drift / concept drift -> alerting et reentrainement. En pratique, c'est un facteur direct de stabilite en production et de reduction du temps de diagnostic lorsqu'un incident survient. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien."
+   "text": "Data drift / concept drift -> alerting et réentraînement. En pratique, c'est un facteur direct de stabilité en production et de réduction du temps de diagnostic lorsqu'un incident survient. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien."
   },
   {
    "type": "p",
-   "text": "Boucle de feedback (labels reels) pour l'amelioration. Bien maitrise, cet aspect reduit les interventions manuelles et securise les cycles de deploiement, ce qui est precisement l'objectif d'une demarche DevOps mature. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable."
+   "text": "Boucle de feedback (labels réels) pour l'amélioration. Bien maîtrisé, cet aspect réduit les interventions manuelles et sécurise les cycles de déploiement, ce qui est précisément l'objectif d'une démarche DevOps mature. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable."
   },
   {
    "type": "p",
-   "text": "Observabilite et SLO comme tout service critique. Ignore, il devient une source recurrente d'incidents difficiles a tracer, car la cause racine est souvent loin du symptome observe. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois."
+   "text": "Observabilité et SLO comme tout service critique. Ignoré, il devient une source récurrente d'incidents difficiles à tracer, car la cause racine est souvent loin du symptôme observé. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois."
   },
   {
    "type": "h2",
@@ -117,19 +117,19 @@
   },
   {
    "type": "p",
-   "text": "Tracabilite/audit (qui a deploye quel modele, sur quelles donnees). C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-equipes ou la moindre divergence de configuration coute cher. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables."
+   "text": "Traçabilité/audit (qui a déployé quel modèle, sur quelles données). C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-équipes où la moindre divergence de configuration coûte cher. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables."
   },
   {
    "type": "p",
-   "text": "Conformite et documentation (model cards). Dans un contexte reglemente (bancaire / PCI DSS), c'est aussi une exigence d'auditabilite : ce qui n'est pas tracable n'est pas conforme. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR."
+   "text": "Conformité et documentation (model cards). Dans un contexte réglementé (bancaire / PCI DSS), c'est aussi une exigence d'auditabilité : ce qui n'est pas traçable n'est pas conforme. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR."
   },
   {
    "type": "p",
-   "text": "Gestion des risques (biais, robustesse, securite). Ce point fait souvent la difference entre une plateforme que l'on subit et une plateforme que l'on pilote. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. L'effet est tangible sur le temps de mise en production et sur la qualite percue par les equipes de developpement."
+   "text": "Gestion des risques (biais, robustesse, sécurité). Ce point fait souvent la différence entre une plateforme que l'on subit et une plateforme que l'on pilote. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. L'effet est tangible sur le temps de mise en production et sur la qualité perçue par les équipes de développement."
   },
   {
    "type": "p",
-   "text": "Cout du cycle de vie pilote (FinOps ML). Le negliger revient a accumuler une dette technique invisible jusqu'au jour ou elle bloque une livraison critique. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree."
+   "text": "Coût du cycle de vie piloté (FinOps ML). Le négliger revient à accumuler une dette technique invisible jusqu'au jour où elle bloque une livraison critique. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée."
   },
   {
    "type": "h2",
@@ -137,7 +137,7 @@
   },
   {
    "type": "p",
-   "text": "L'IA generative n'est pas une formule magique mais un systeme a ingenierie : donnees, evaluation, securite, coût et observabilite decident du succes en production. Les principes ci-dessus forment une base solide pour concevoir des systemes IA fiables et gouvernes."
+   "text": "L'IA générative n'est pas une formule magique mais un système à ingénierie : données, évaluation, sécurité, coût et observabilité décident du succès en production. Les principes ci-dessus forment une base solide pour concevoir des systèmes IA fiables et gouvernés."
   }
  ]
 }

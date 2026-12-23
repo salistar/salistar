@@ -26,7 +26,7 @@ export async function POST(req: Request) {
   const recents = (envois.get(cle) || []).filter((t) => maintenant - t < FENETRE_MS);
   if (recents.length >= MAX_PAR_HEURE) {
     return NextResponse.json(
-      { ok: false, error: 'Trop de messages envoyes. Reessaie dans une heure.' },
+      { ok: false, error: 'Trop de messages envoyés. Réessayez dans une heure.' },
       { status: 429 },
     );
   }
@@ -35,7 +35,7 @@ export async function POST(req: Request) {
   try {
     corps = await req.json();
   } catch {
-    return NextResponse.json({ ok: false, error: 'Requete invalide.' }, { status: 400 });
+    return NextResponse.json({ ok: false, error: 'Requête invalide.' }, { status: 400 });
   }
 
   const nom = String(corps.name || '').trim().slice(0, 120);
@@ -49,11 +49,11 @@ export async function POST(req: Request) {
   if (piege) return NextResponse.json({ ok: true });
 
   if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-    return NextResponse.json({ ok: false, error: 'Adresse email invalide.' }, { status: 400 });
+    return NextResponse.json({ ok: false, error: 'Adresse e-mail invalide.' }, { status: 400 });
   }
   if (texte.length < 10) {
     return NextResponse.json(
-      { ok: false, error: 'Message trop court (10 caracteres minimum).' },
+      { ok: false, error: 'Message trop court (10 caractères minimum).' },
       { status: 400 },
     );
   }

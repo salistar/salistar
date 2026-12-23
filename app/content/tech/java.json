@@ -2,7 +2,7 @@
  "slug": "java",
  "name": "Java",
  "category": "Langages / Scripting",
- "role": "Java est un langage objet, statiquement type, compile en bytecode portable execute par la JVM. Robustesse, ecosysteme mature (Spring Boot, Maven/Gradle) et outillage industriel en font le socle de nombreuses applications d'entreprise et bancaires. La maitrise du build (Maven/Gradle), du packaging conteneur et du tuning JVM est centrale pour industrialiser des pipelines CI/CD de microservices Spring Boot deployes sur Kubernetes.",
+ "role": "Java est un langage objet, statiquement typé, compilé en bytecode portable exécuté par la JVM. Robustesse, écosystème mature (Spring Boot, Maven/Gradle) et outillage industriel en font le socle de nombreuses applications d'entreprise et bancaires. La maîtrise du build (Maven/Gradle), du packaging conteneur et du tuning JVM est centrale pour industrialiser des pipelines CI/CD de microservices Spring Boot déployés sur Kubernetes.",
  "commands": [
   {
    "cmd": "mvn -B clean package",
@@ -10,15 +10,15 @@
   },
   {
    "cmd": "mvn -B verify -Pintegration",
-   "desc": "Tests d'integration (profil)"
+   "desc": "Tests d'intégration (profil)"
   },
   {
    "cmd": "mvn dependency:tree",
-   "desc": "Arbre des dependances"
+   "desc": "Arbre des dépendances"
   },
   {
    "cmd": "mvn versions:display-dependency-updates",
-   "desc": "Mises a jour disponibles"
+   "desc": "Mises à jour disponibles"
   },
   {
    "cmd": "./gradlew build --scan",
@@ -46,7 +46,7 @@
   },
   {
    "cmd": "mvn org.owasp:dependency-check:check",
-   "desc": "Scan vulnerabilites deps"
+   "desc": "Scan vulnérabilités deps"
   },
   {
    "cmd": "jib build (plugin)",
@@ -57,23 +57,23 @@
   {
    "slug": "fondamentaux",
    "title": "Java : fondamentaux et architecture",
-   "subtitle": "Le modele mental indispensable pour exploiter Java sans le subir",
+   "subtitle": "Le modèle mental indispensable pour exploiter Java sans le subir",
    "blocks": [
     {
      "type": "lead",
-     "text": "Cet article pose les fondamentaux et l'architecture de Java. Comprendre ces mecanismes est le prerequis pour l'exploiter de maniere fiable, et non comme une boite noire."
+     "text": "Cet article pose les fondamentaux et l'architecture de Java. Comprendre ces mécanismes est le prérequis pour l'exploiter de manière fiable, et non comme une boîte noire."
     },
     {
      "type": "h2",
-     "text": "Role : que fait Java ?"
+     "text": "Rôle : que fait Java ?"
     },
     {
      "type": "p",
-     "text": "Java est un langage objet, statiquement type, compile en bytecode portable execute par la JVM. Robustesse, ecosysteme mature (Spring Boot, Maven/Gradle) et outillage industriel en font le socle de nombreuses applications d'entreprise et bancaires. La maitrise du build (Maven/Gradle), du packaging conteneur et du tuning JVM est centrale pour industrialiser des pipelines CI/CD de microservices Spring Boot deployes sur Kubernetes."
+     "text": "Java est un langage objet, statiquement typé, compilé en bytecode portable exécuté par la JVM. Robustesse, écosystème mature (Spring Boot, Maven/Gradle) et outillage industriel en font le socle de nombreuses applications d'entreprise et bancaires. La maîtrise du build (Maven/Gradle), du packaging conteneur et du tuning JVM est centrale pour industrialiser des pipelines CI/CD de microservices Spring Boot déployés sur Kubernetes."
     },
     {
      "type": "p",
-     "text": "Cet article fait partie d'une serie de cinq consacree a Java, abordant successivement les fondamentaux, l'installation, l'integration CI/CD, la production et le depannage. Chaque volet est autonome et orienté pratique d'ingenierie."
+     "text": "Cet article fait partie d'une série de cinq consacrée à Java, abordant successivement les fondamentaux, l'installation, l'intégration CI/CD, la production et le dépannage. Chaque volet est autonome et orienté pratique d'ingénierie."
     },
     {
      "type": "h2",
@@ -81,59 +81,59 @@
     },
     {
      "type": "p",
-     "text": "Avant toute mise en oeuvre, il faut un modele mental correct de Java. Les points suivants constituent la base sans laquelle l'outil reste une boite noire fragile."
+     "text": "Avant toute mise en œuvre, il faut un modèle mental correct de Java. Les points suivants constituent la base sans laquelle l'outil reste une boîte noire fragile."
     },
     {
      "type": "p",
-     "text": "Compilation en bytecode portable ; la JVM JIT-compile a chaud pour de hautes performances. Dans un contexte reglemente (bancaire / PCI DSS), c'est aussi une exigence d'auditabilite : ce qui n'est pas tracable n'est pas conforme. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "Compilation en bytecode portable ; la JVM JIT-compile à chaud pour de hautes performances. Dans un contexte réglementé (bancaire / PCI DSS), c'est aussi une exigence d'auditabilité : ce qui n'est pas traçable n'est pas conforme. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "p",
-     "text": "Maven/Gradle gerent dependances, build reproductible, profils et lifecycle de tests. Ce point fait souvent la difference entre une plateforme que l'on subit et une plateforme que l'on pilote. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. L'effet est tangible sur le temps de mise en production et sur la qualite percue par les equipes de developpement. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "Maven/Gradle gèrent dépendances, build reproductible, profils et lifecycle de tests. Ce point fait souvent la différence entre une plateforme que l'on subit et une plateforme que l'on pilote. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. L'effet est tangible sur le temps de mise en production et sur la qualité perçue par les équipes de développement. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "p",
-     "text": "Spring Boot : autoconfiguration, actuator (health/metrics), packaging fat-jar. Le negliger revient a accumuler une dette technique invisible jusqu'au jour ou elle bloque une livraison critique. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "Spring Boot : autoconfiguration, actuator (health/metrics), packaging fat-jar. Le négliger revient à accumuler une dette technique invisible jusqu'au jour où elle bloque une livraison critique. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "p",
-     "text": "GC (G1/ZGC) et heap a dimensionner ; -XX:+UseContainerSupport respecte les cgroups. Concretement, ce point conditionne la fiabilite et la reproductibilite de toute la chaine de livraison : un ecart ici se propage a l'ensemble des environnements. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "GC (G1/ZGC) et heap à dimensionner ; -XX:+UseContainerSupport respecte les cgroups. Concrètement, ce point conditionne la fiabilité et la reproductibilité de toute la chaîne de livraison : un écart ici se propage à l'ensemble des environnements. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "p",
-     "text": "Tests : JUnit5/Mockito (unit), Testcontainers (integration realiste). En pratique, c'est un facteur direct de stabilite en production et de reduction du temps de diagnostic lorsqu'un incident survient. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "Tests : JUnit5/Mockito (unit), Testcontainers (intégration réaliste). En pratique, c'est un facteur direct de stabilité en production et de réduction du temps de diagnostic lorsqu'un incident survient. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "Observabilite : Micrometer -> Prometheus, actuator endpoints. Bien maitrise, cet aspect reduit les interventions manuelles et securise les cycles de deploiement, ce qui est precisement l'objectif d'une demarche DevOps mature. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "Observabilité : Micrometer -> Prometheus, actuator endpoints. Bien maîtrisé, cet aspect réduit les interventions manuelles et sécurise les cycles de déploiement, ce qui est précisément l'objectif d'une démarche DevOps mature. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "h2",
-     "text": "Pieges courants et depannage"
+     "text": "Pièges courants et dépannage"
     },
     {
      "type": "p",
-     "text": "La plupart des incidents proviennent d'un petit nombre d'erreurs recurrentes. Les reconnaitre tot fait gagner un temps considerable."
+     "text": "La plupart des incidents proviennent d'un petit nombre d'erreurs récurrentes. Les reconnaître tôt fait gagner un temps considérable."
     },
     {
      "type": "p",
-     "text": "Heap non aligne aux cgroups : OOMKilled en conteneur. Ignore, il devient une source recurrente d'incidents difficiles a tracer, car la cause racine est souvent loin du symptome observe. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "Heap non aligné aux cgroups : OOMKilled en conteneur. Ignoré, il devient une source récurrente d'incidents difficiles à tracer, car la cause racine est souvent loin du symptôme observé. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "p",
-     "text": "Deps non epinglees : CVE et builds non reproductibles. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-equipes ou la moindre divergence de configuration coute cher. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "Deps non épinglées : CVE et builds non reproductibles. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-équipes où la moindre divergence de configuration coûte cher. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "p",
-     "text": "Actuator expose sans protection : fuite d'infos. Dans un contexte reglemente (bancaire / PCI DSS), c'est aussi une exigence d'auditabilite : ce qui n'est pas tracable n'est pas conforme. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualite percue par les equipes de developpement. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "Actuator exposé sans protection : fuite d'infos. Dans un contexte réglementé (bancaire / PCI DSS), c'est aussi une exigence d'auditabilité : ce qui n'est pas traçable n'est pas conforme. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualité perçue par les équipes de développement. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "p",
-     "text": "Pas de readiness : trafic vers une app non prete. Ce point fait souvent la difference entre une plateforme que l'on subit et une plateforme que l'on pilote. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "Pas de readiness : trafic vers une app non prête. Ce point fait souvent la différence entre une plateforme que l'on subit et une plateforme que l'on pilote. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "p",
-     "text": "Tests d'integration absents (mock-only) : regressions en prod. Le negliger revient a accumuler une dette technique invisible jusqu'au jour ou elle bloque une livraison critique. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "Tests d'intégration absents (mock-only) : régressions en prod. Le négliger revient à accumuler une dette technique invisible jusqu'au jour où elle bloque une livraison critique. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "h2",
@@ -141,15 +141,15 @@
     },
     {
      "type": "p",
-     "text": "L'automatisation du provisioning et de l'orchestration SSH multi-serveurs (12+ noeuds) ainsi que des outils internes haute performance se sont appuyes sur ce socle, fiabilisant l'exploitation a grande echelle. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable."
+     "text": "L'automatisation du provisioning et de l'orchestration SSH multi-serveurs (12+ nœuds) ainsi que des outils internes haute performance se sont appuyés sur ce socle, fiabilisant l'exploitation à grande échelle. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable."
     },
     {
      "type": "h2",
-     "text": "Synthese : bonnes pratiques"
+     "text": "Synthèse : bonnes pratiques"
     },
     {
      "type": "li",
-     "text": "JDK LTS, wrapper Maven/Gradle, deps epinglees (BOM)."
+     "text": "JDK LTS, wrapper Maven/Gradle, deps épinglées (BOM)."
     },
     {
      "type": "li",
@@ -157,7 +157,7 @@
     },
     {
      "type": "li",
-     "text": "JVM alignee cgroups, GC adapte, graceful shutdown."
+     "text": "JVM alignée cgroups, GC adapté, graceful shutdown."
     },
     {
      "type": "li",
@@ -173,30 +173,30 @@
     },
     {
      "type": "p",
-     "text": "Maitriser Java ne se limite pas a connaitre des commandes : il s'agit de l'integrer dans une demarche d'ingenierie reproductible, observable et securisee. Applique avec rigueur, Java devient un levier mesurable de fiabilite et de velocite des cycles de livraison."
+     "text": "Maîtriser Java ne se limite pas à connaître des commandes : il s'agit de l'intégrer dans une démarche d'ingénierie reproductible, observable et sécurisée. Appliqué avec rigueur, Java devient un levier mesurable de fiabilité et de vélocité des cycles de livraison."
     }
    ]
   },
   {
    "slug": "installation",
-   "title": "Installer et configurer Java (approche industrialisee)",
-   "subtitle": "Une mise en place reproductible, versionnee et prete pour la production",
+   "title": "Installer et configurer Java (approche industrialisée)",
+   "subtitle": "Une mise en place reproductible, versionnée et prête pour la production",
    "blocks": [
     {
      "type": "lead",
-     "text": "Cet article detaille l'installation et la configuration de Java selon une approche industrialisee : reproductible, versionnee et prete pour la production des le depart."
+     "text": "Cet article détaille l'installation et la configuration de Java selon une approche industrialisée : reproductible, versionnée et prête pour la production dès le départ."
     },
     {
      "type": "h2",
-     "text": "Role : que fait Java ?"
+     "text": "Rôle : que fait Java ?"
     },
     {
      "type": "p",
-     "text": "Java est un langage objet, statiquement type, compile en bytecode portable execute par la JVM. Robustesse, ecosysteme mature (Spring Boot, Maven/Gradle) et outillage industriel en font le socle de nombreuses applications d'entreprise et bancaires. La maitrise du build (Maven/Gradle), du packaging conteneur et du tuning JVM est centrale pour industrialiser des pipelines CI/CD de microservices Spring Boot deployes sur Kubernetes."
+     "text": "Java est un langage objet, statiquement typé, compilé en bytecode portable exécuté par la JVM. Robustesse, écosystème mature (Spring Boot, Maven/Gradle) et outillage industriel en font le socle de nombreuses applications d'entreprise et bancaires. La maîtrise du build (Maven/Gradle), du packaging conteneur et du tuning JVM est centrale pour industrialiser des pipelines CI/CD de microservices Spring Boot déployés sur Kubernetes."
     },
     {
      "type": "p",
-     "text": "Cet article fait partie d'une serie de cinq consacree a Java, abordant successivement les fondamentaux, l'installation, l'integration CI/CD, la production et le depannage. Chaque volet est autonome et orienté pratique d'ingenierie."
+     "text": "Cet article fait partie d'une série de cinq consacrée à Java, abordant successivement les fondamentaux, l'installation, l'intégration CI/CD, la production et le dépannage. Chaque volet est autonome et orienté pratique d'ingénierie."
     },
     {
      "type": "h2",
@@ -204,27 +204,27 @@
     },
     {
      "type": "p",
-     "text": "Une installation 'qui marche' ne suffit pas : viser des le depart une mise en place reproductible, versionnee et conforme aux contraintes de production."
+     "text": "Une installation 'qui marche' ne suffit pas : viser dès le départ une mise en place reproductible, versionnée et conforme aux contraintes de production."
     },
     {
      "type": "p",
-     "text": "JDK LTS (17/21) gere par sdkman ; build via Maven/Gradle wrapper committe. Ce point fait souvent la difference entre une plateforme que l'on subit et une plateforme que l'on pilote. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. L'effet est tangible sur le temps de mise en production et sur la qualite percue par les equipes de developpement. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "JDK LTS (17/21) géré par sdkman ; build via Maven/Gradle wrapper committé. Ce point fait souvent la différence entre une plateforme que l'on subit et une plateforme que l'on pilote. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. L'effet est tangible sur le temps de mise en production et sur la qualité perçue par les équipes de développement. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "p",
-     "text": "Profils Maven par environnement ; dependances epinglees (BOM Spring). Le negliger revient a accumuler une dette technique invisible jusqu'au jour ou elle bloque une livraison critique. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "Profils Maven par environnement ; dépendances épinglées (BOM Spring). Le négliger revient à accumuler une dette technique invisible jusqu'au jour où elle bloque une livraison critique. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "p",
-     "text": "Dockerfile multi-stage ou Jib pour des images reproductibles minimales. Concretement, ce point conditionne la fiabilite et la reproductibilite de toute la chaine de livraison : un ecart ici se propage a l'ensemble des environnements. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "Dockerfile multi-stage ou Jib pour des images reproductibles minimales. Concrètement, ce point conditionne la fiabilité et la reproductibilité de toute la chaîne de livraison : un écart ici se propage à l'ensemble des environnements. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "p",
-     "text": "Spring Boot Actuator active (health/readiness) pour Kubernetes. En pratique, c'est un facteur direct de stabilite en production et de reduction du temps de diagnostic lorsqu'un incident survient. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "Spring Boot Actuator activé (health/readiness) pour Kubernetes. En pratique, c'est un facteur direct de stabilité en production et de réduction du temps de diagnostic lorsqu'un incident survient. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "JaCoCo + SpotBugs/SonarQube integres des le depart. Bien maitrise, cet aspect reduit les interventions manuelles et securise les cycles de deploiement, ce qui est precisement l'objectif d'une demarche DevOps mature. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "JaCoCo + SpotBugs/SonarQube intégrés dès le départ. Bien maîtrisé, cet aspect réduit les interventions manuelles et sécurise les cycles de déploiement, ce qui est précisément l'objectif d'une démarche DevOps mature. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "h2",
@@ -232,31 +232,31 @@
     },
     {
      "type": "p",
-     "text": "Avant toute mise en oeuvre, il faut un modele mental correct de Java. Les points suivants constituent la base sans laquelle l'outil reste une boite noire fragile."
+     "text": "Avant toute mise en œuvre, il faut un modèle mental correct de Java. Les points suivants constituent la base sans laquelle l'outil reste une boîte noire fragile."
     },
     {
      "type": "p",
-     "text": "Compilation en bytecode portable ; la JVM JIT-compile a chaud pour de hautes performances. Ignore, il devient une source recurrente d'incidents difficiles a tracer, car la cause racine est souvent loin du symptome observe. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "Compilation en bytecode portable ; la JVM JIT-compile à chaud pour de hautes performances. Ignoré, il devient une source récurrente d'incidents difficiles à tracer, car la cause racine est souvent loin du symptôme observé. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "p",
-     "text": "Maven/Gradle gerent dependances, build reproductible, profils et lifecycle de tests. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-equipes ou la moindre divergence de configuration coute cher. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "Maven/Gradle gèrent dépendances, build reproductible, profils et lifecycle de tests. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-équipes où la moindre divergence de configuration coûte cher. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "p",
-     "text": "Spring Boot : autoconfiguration, actuator (health/metrics), packaging fat-jar. Dans un contexte reglemente (bancaire / PCI DSS), c'est aussi une exigence d'auditabilite : ce qui n'est pas tracable n'est pas conforme. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualite percue par les equipes de developpement. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "Spring Boot : autoconfiguration, actuator (health/metrics), packaging fat-jar. Dans un contexte réglementé (bancaire / PCI DSS), c'est aussi une exigence d'auditabilité : ce qui n'est pas traçable n'est pas conforme. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualité perçue par les équipes de développement. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "p",
-     "text": "GC (G1/ZGC) et heap a dimensionner ; -XX:+UseContainerSupport respecte les cgroups. Ce point fait souvent la difference entre une plateforme que l'on subit et une plateforme que l'on pilote. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "GC (G1/ZGC) et heap à dimensionner ; -XX:+UseContainerSupport respecte les cgroups. Ce point fait souvent la différence entre une plateforme que l'on subit et une plateforme que l'on pilote. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "h2",
-     "text": "Resume des commandes essentielles"
+     "text": "Résumé des commandes essentielles"
     },
     {
      "type": "p",
-     "text": "Aide-memoire operationnel des commandes et configurations les plus utilisees au quotidien. Chaque entree indique la commande puis son role."
+     "text": "Aide-mémoire opérationnel des commandes et configurations les plus utilisées au quotidien. Chaque entrée indique la commande puis son rôle."
     },
     {
      "type": "cmds",
@@ -267,15 +267,15 @@
       },
       {
        "cmd": "mvn -B verify -Pintegration",
-       "desc": "Tests d'integration (profil)"
+       "desc": "Tests d'intégration (profil)"
       },
       {
        "cmd": "mvn dependency:tree",
-       "desc": "Arbre des dependances"
+       "desc": "Arbre des dépendances"
       },
       {
        "cmd": "mvn versions:display-dependency-updates",
-       "desc": "Mises a jour disponibles"
+       "desc": "Mises à jour disponibles"
       },
       {
        "cmd": "./gradlew build --scan",
@@ -303,7 +303,7 @@
       },
       {
        "cmd": "mvn org.owasp:dependency-check:check",
-       "desc": "Scan vulnerabilites deps"
+       "desc": "Scan vulnérabilités deps"
       },
       {
        "cmd": "jib build (plugin)",
@@ -317,15 +317,15 @@
     },
     {
      "type": "p",
-     "text": "L'automatisation du provisioning et de l'orchestration SSH multi-serveurs (12+ noeuds) ainsi que des outils internes haute performance se sont appuyes sur ce socle, fiabilisant l'exploitation a grande echelle. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree."
+     "text": "L'automatisation du provisioning et de l'orchestration SSH multi-serveurs (12+ nœuds) ainsi que des outils internes haute performance se sont appuyés sur ce socle, fiabilisant l'exploitation à grande échelle. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée."
     },
     {
      "type": "h2",
-     "text": "Synthese : bonnes pratiques"
+     "text": "Synthèse : bonnes pratiques"
     },
     {
      "type": "li",
-     "text": "JDK LTS, wrapper Maven/Gradle, deps epinglees (BOM)."
+     "text": "JDK LTS, wrapper Maven/Gradle, deps épinglées (BOM)."
     },
     {
      "type": "li",
@@ -333,7 +333,7 @@
     },
     {
      "type": "li",
-     "text": "JVM alignee cgroups, GC adapte, graceful shutdown."
+     "text": "JVM alignée cgroups, GC adapté, graceful shutdown."
     },
     {
      "type": "li",
@@ -349,86 +349,86 @@
     },
     {
      "type": "p",
-     "text": "Maitriser Java ne se limite pas a connaitre des commandes : il s'agit de l'integrer dans une demarche d'ingenierie reproductible, observable et securisee. Applique avec rigueur, Java devient un levier mesurable de fiabilite et de velocite des cycles de livraison."
+     "text": "Maîtriser Java ne se limite pas à connaître des commandes : il s'agit de l'intégrer dans une démarche d'ingénierie reproductible, observable et sécurisée. Appliqué avec rigueur, Java devient un levier mesurable de fiabilité et de vélocité des cycles de livraison."
     }
    ]
   },
   {
    "slug": "cicd",
-   "title": "Java dans une chaine CI/CD",
-   "subtitle": "Ou Java intervient dans le pipeline, et comment le rendre fiable",
+   "title": "Java dans une chaîne CI/CD",
+   "subtitle": "Où Java intervient dans le pipeline, et comment le rendre fiable",
    "blocks": [
     {
      "type": "lead",
-     "text": "Cet article montre comment integrer Java dans une chaine CI/CD : ou il intervient, comment le rendre fiable, et comment il accelere et securise la livraison."
+     "text": "Cet article montre comment intégrer Java dans une chaîne CI/CD : où il intervient, comment le rendre fiable, et comment il accélère et sécurise la livraison."
     },
     {
      "type": "h2",
-     "text": "Role : que fait Java ?"
+     "text": "Rôle : que fait Java ?"
     },
     {
      "type": "p",
-     "text": "Java est un langage objet, statiquement type, compile en bytecode portable execute par la JVM. Robustesse, ecosysteme mature (Spring Boot, Maven/Gradle) et outillage industriel en font le socle de nombreuses applications d'entreprise et bancaires. La maitrise du build (Maven/Gradle), du packaging conteneur et du tuning JVM est centrale pour industrialiser des pipelines CI/CD de microservices Spring Boot deployes sur Kubernetes."
+     "text": "Java est un langage objet, statiquement typé, compilé en bytecode portable exécuté par la JVM. Robustesse, écosystème mature (Spring Boot, Maven/Gradle) et outillage industriel en font le socle de nombreuses applications d'entreprise et bancaires. La maîtrise du build (Maven/Gradle), du packaging conteneur et du tuning JVM est centrale pour industrialiser des pipelines CI/CD de microservices Spring Boot déployés sur Kubernetes."
     },
     {
      "type": "p",
-     "text": "Cet article fait partie d'une serie de cinq consacree a Java, abordant successivement les fondamentaux, l'installation, l'integration CI/CD, la production et le depannage. Chaque volet est autonome et orienté pratique d'ingenierie."
+     "text": "Cet article fait partie d'une série de cinq consacrée à Java, abordant successivement les fondamentaux, l'installation, l'intégration CI/CD, la production et le dépannage. Chaque volet est autonome et orienté pratique d'ingénierie."
     },
     {
      "type": "h2",
-     "text": "Integration CI/CD et automatisation"
+     "text": "Intégration CI/CD et automatisation"
     },
     {
      "type": "p",
-     "text": "L'interet de Java se revele pleinement une fois integre a un pipeline automatise. Voici comment l'y inserer de maniere fiable."
+     "text": "L'intérêt de Java se révèle pleinement une fois intégré à un pipeline automatisé. Voici comment l'y insérer de manière fiable."
     },
     {
      "type": "p",
-     "text": "Pipeline : mvn verify -> JaCoCo -> SonarQube quality gate -> build image (Jib) -> scan -> deploy Helm. Le negliger revient a accumuler une dette technique invisible jusqu'au jour ou elle bloque une livraison critique. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "Pipeline : mvn verify -> JaCoCo -> SonarQube quality gate -> build image (Jib) -> scan -> deploy Helm. Le négliger revient à accumuler une dette technique invisible jusqu'au jour où elle bloque une livraison critique. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "p",
-     "text": "Cache du repository Maven/Gradle pour accelerer les jobs. Concretement, ce point conditionne la fiabilite et la reproductibilite de toute la chaine de livraison : un ecart ici se propage a l'ensemble des environnements. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "Cache du repository Maven/Gradle pour accélérer les jobs. Concrètement, ce point conditionne la fiabilité et la reproductibilité de toute la chaîne de livraison : un écart ici se propage à l'ensemble des environnements. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "p",
-     "text": "Profils -P pour separer unit/integration ; Testcontainers en CI. En pratique, c'est un facteur direct de stabilite en production et de reduction du temps de diagnostic lorsqu'un incident survient. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "Profils -P pour séparer unit/intégration ; Testcontainers en CI. En pratique, c'est un facteur direct de stabilité en production et de réduction du temps de diagnostic lorsqu'un incident survient. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "Promotion immuable par digest d'image ; rollback Helm. Bien maitrise, cet aspect reduit les interventions manuelles et securise les cycles de deploiement, ce qui est precisement l'objectif d'une demarche DevOps mature. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "Promotion immuable par digest d'image ; rollback Helm. Bien maîtrisé, cet aspect réduit les interventions manuelles et sécurise les cycles de déploiement, ce qui est précisément l'objectif d'une démarche DevOps mature. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "OWASP dependency-check bloquant sur CVE critique. Ignore, il devient une source recurrente d'incidents difficiles a tracer, car la cause racine est souvent loin du symptome observe. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "OWASP dependency-check bloquant sur CVE critique. Ignoré, il devient une source récurrente d'incidents difficiles à tracer, car la cause racine est souvent loin du symptôme observé. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "h2",
-     "text": "Bonnes pratiques eprouvees"
+     "text": "Bonnes pratiques éprouvées"
     },
     {
      "type": "p",
-     "text": "Ces principes condensent l'experience operationnelle : ils ne sont pas theoriques mais issus de ce qui evite reellement les incidents."
+     "text": "Ces principes condensent l'expérience opérationnelle : ils ne sont pas théoriques mais issus de ce qui évite réellement les incidents."
     },
     {
      "type": "p",
-     "text": "JDK LTS, wrapper Maven/Gradle, deps epinglees (BOM). C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-equipes ou la moindre divergence de configuration coute cher. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "JDK LTS, wrapper Maven/Gradle, deps épinglées (BOM). C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-équipes où la moindre divergence de configuration coûte cher. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "p",
-     "text": "Actuator probes + Micrometer/Prometheus. Dans un contexte reglemente (bancaire / PCI DSS), c'est aussi une exigence d'auditabilite : ce qui n'est pas tracable n'est pas conforme. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualite percue par les equipes de developpement. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "Actuator probes + Micrometer/Prometheus. Dans un contexte réglementé (bancaire / PCI DSS), c'est aussi une exigence d'auditabilité : ce qui n'est pas traçable n'est pas conforme. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualité perçue par les équipes de développement. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "p",
-     "text": "JVM alignee cgroups, GC adapte, graceful shutdown. Ce point fait souvent la difference entre une plateforme que l'on subit et une plateforme que l'on pilote. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "JVM alignée cgroups, GC adapté, graceful shutdown. Ce point fait souvent la différence entre une plateforme que l'on subit et une plateforme que l'on pilote. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "p",
-     "text": "SonarQube quality gate + dependency-check en CI. Le negliger revient a accumuler une dette technique invisible jusqu'au jour ou elle bloque une livraison critique. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "SonarQube quality gate + dependency-check en CI. Le négliger revient à accumuler une dette technique invisible jusqu'au jour où elle bloque une livraison critique. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "Image non-root minimale (Jib/multi-stage), promotion par digest. Concretement, ce point conditionne la fiabilite et la reproductibilite de toute la chaine de livraison : un ecart ici se propage a l'ensemble des environnements. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "Image non-root minimale (Jib/multi-stage), promotion par digest. Concrètement, ce point conditionne la fiabilité et la reproductibilité de toute la chaîne de livraison : un écart ici se propage à l'ensemble des environnements. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "h2",
@@ -436,15 +436,15 @@
     },
     {
      "type": "p",
-     "text": "L'automatisation du provisioning et de l'orchestration SSH multi-serveurs (12+ noeuds) ainsi que des outils internes haute performance se sont appuyes sur ce socle, fiabilisant l'exploitation a grande echelle. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien."
+     "text": "L'automatisation du provisioning et de l'orchestration SSH multi-serveurs (12+ nœuds) ainsi que des outils internes haute performance se sont appuyés sur ce socle, fiabilisant l'exploitation à grande échelle. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien."
     },
     {
      "type": "h2",
-     "text": "Synthese : bonnes pratiques"
+     "text": "Synthèse : bonnes pratiques"
     },
     {
      "type": "li",
-     "text": "JDK LTS, wrapper Maven/Gradle, deps epinglees (BOM)."
+     "text": "JDK LTS, wrapper Maven/Gradle, deps épinglées (BOM)."
     },
     {
      "type": "li",
@@ -452,7 +452,7 @@
     },
     {
      "type": "li",
-     "text": "JVM alignee cgroups, GC adapte, graceful shutdown."
+     "text": "JVM alignée cgroups, GC adapté, graceful shutdown."
     },
     {
      "type": "li",
@@ -468,86 +468,86 @@
     },
     {
      "type": "p",
-     "text": "Maitriser Java ne se limite pas a connaitre des commandes : il s'agit de l'integrer dans une demarche d'ingenierie reproductible, observable et securisee. Applique avec rigueur, Java devient un levier mesurable de fiabilite et de velocite des cycles de livraison."
+     "text": "Maîtriser Java ne se limite pas à connaître des commandes : il s'agit de l'intégrer dans une démarche d'ingénierie reproductible, observable et sécurisée. Appliqué avec rigueur, Java devient un levier mesurable de fiabilité et de vélocité des cycles de livraison."
     }
    ]
   },
   {
    "slug": "production",
-   "title": "Java en production : scalabilite et securite",
-   "subtitle": "Haute disponibilite, mise a l'echelle et durcissement",
+   "title": "Java en production : scalabilité et sécurité",
+   "subtitle": "Haute disponibilité, mise à l'échelle et durcissement",
    "blocks": [
     {
      "type": "lead",
-     "text": "Cet article traite de Java en production : scalabilite, haute disponibilite et securite, avec les exigences propres aux environnements reglementes."
+     "text": "Cet article traite de Java en production : scalabilité, haute disponibilité et sécurité, avec les exigences propres aux environnements réglementés."
     },
     {
      "type": "h2",
-     "text": "Role : que fait Java ?"
+     "text": "Rôle : que fait Java ?"
     },
     {
      "type": "p",
-     "text": "Java est un langage objet, statiquement type, compile en bytecode portable execute par la JVM. Robustesse, ecosysteme mature (Spring Boot, Maven/Gradle) et outillage industriel en font le socle de nombreuses applications d'entreprise et bancaires. La maitrise du build (Maven/Gradle), du packaging conteneur et du tuning JVM est centrale pour industrialiser des pipelines CI/CD de microservices Spring Boot deployes sur Kubernetes."
+     "text": "Java est un langage objet, statiquement typé, compilé en bytecode portable exécuté par la JVM. Robustesse, écosystème mature (Spring Boot, Maven/Gradle) et outillage industriel en font le socle de nombreuses applications d'entreprise et bancaires. La maîtrise du build (Maven/Gradle), du packaging conteneur et du tuning JVM est centrale pour industrialiser des pipelines CI/CD de microservices Spring Boot déployés sur Kubernetes."
     },
     {
      "type": "p",
-     "text": "Cet article fait partie d'une serie de cinq consacree a Java, abordant successivement les fondamentaux, l'installation, l'integration CI/CD, la production et le depannage. Chaque volet est autonome et orienté pratique d'ingenierie."
+     "text": "Cet article fait partie d'une série de cinq consacrée à Java, abordant successivement les fondamentaux, l'installation, l'intégration CI/CD, la production et le dépannage. Chaque volet est autonome et orienté pratique d'ingénierie."
     },
     {
      "type": "h2",
-     "text": "Production, scalabilite et fiabilite"
+     "text": "Production, scalabilité et fiabilité"
     },
     {
      "type": "p",
-     "text": "En production, les exigences changent d'echelle : disponibilite, charge, reprise. Les principes ci-dessous evitent les mauvaises surprises."
+     "text": "En production, les exigences changent d'échelle : disponibilité, charge, reprise. Les principes ci-dessous évitent les mauvaises surprises."
     },
     {
      "type": "p",
-     "text": "JVM dimensionnee aux limits conteneur (UseContainerSupport, Xmx coherent). Concretement, ce point conditionne la fiabilite et la reproductibilite de toute la chaine de livraison : un ecart ici se propage a l'ensemble des environnements. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "JVM dimensionnée aux limits conteneur (UseContainerSupport, Xmx cohérent). Concrètement, ce point conditionne la fiabilité et la reproductibilité de toute la chaîne de livraison : un écart ici se propage à l'ensemble des environnements. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "p",
-     "text": "Probes via actuator (liveness/readiness) et metriques Micrometer/Prometheus. En pratique, c'est un facteur direct de stabilite en production et de reduction du temps de diagnostic lorsqu'un incident survient. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "Probes via actuator (liveness/readiness) et métriques Micrometer/Prometheus. En pratique, c'est un facteur direct de stabilité en production et de réduction du temps de diagnostic lorsqu'un incident survient. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "GC adapte (G1/ZGC) selon latence/debit ; heap dumps automatiques sur OOM. Bien maitrise, cet aspect reduit les interventions manuelles et securise les cycles de deploiement, ce qui est precisement l'objectif d'une demarche DevOps mature. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "GC adapté (G1/ZGC) selon latence/débit ; heap dumps automatiques sur OOM. Bien maîtrisé, cet aspect réduit les interventions manuelles et sécurise les cycles de déploiement, ce qui est précisément l'objectif d'une démarche DevOps mature. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "Rolling updates Helm/K8s, deconnexion gracieuse (graceful shutdown). Ignore, il devient une source recurrente d'incidents difficiles a tracer, car la cause racine est souvent loin du symptome observe. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "Rolling updates Helm/K8s, déconnexion gracieuse (graceful shutdown). Ignoré, il devient une source récurrente d'incidents difficiles à tracer, car la cause racine est souvent loin du symptôme observé. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "p",
-     "text": "Diagnostic chaud (jcmd/jstack/jmap) sans redeployer. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-equipes ou la moindre divergence de configuration coute cher. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "Diagnostic chaud (jcmd/jstack/jmap) sans redéployer. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-équipes où la moindre divergence de configuration coûte cher. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "h2",
-     "text": "Securite et durcissement"
+     "text": "Sécurité et durcissement"
     },
     {
      "type": "p",
-     "text": "La securite n'est pas une option ajoutee a la fin : elle se conçoit des l'architecture, surtout en environnement reglemente."
+     "text": "La sécurité n'est pas une option ajoutée à la fin : elle se conçoit dès l'architecture, surtout en environnement réglementé."
     },
     {
      "type": "p",
-     "text": "OWASP dependency-check/Snyk pour les CVE (Log4Shell-type) ; deps epinglees (BOM). Dans un contexte reglemente (bancaire / PCI DSS), c'est aussi une exigence d'auditabilite : ce qui n'est pas tracable n'est pas conforme. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualite percue par les equipes de developpement. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "OWASP dependency-check/Snyk pour les CVE (Log4Shell-type) ; deps épinglées (BOM). Dans un contexte réglementé (bancaire / PCI DSS), c'est aussi une exigence d'auditabilité : ce qui n'est pas traçable n'est pas conforme. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualité perçue par les équipes de développement. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "p",
-     "text": "Image non-root minimale ; pas de secret dans le jar/Dockerfile. Ce point fait souvent la difference entre une plateforme que l'on subit et une plateforme que l'on pilote. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "Image non-root minimale ; pas de secret dans le jar/Dockerfile. Ce point fait souvent la différence entre une plateforme que l'on subit et une plateforme que l'on pilote. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "p",
-     "text": "Spring Security configure ; endpoints actuator proteges. Le negliger revient a accumuler une dette technique invisible jusqu'au jour ou elle bloque une livraison critique. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "Spring Security configuré ; endpoints actuator protégés. Le négliger revient à accumuler une dette technique invisible jusqu'au jour où elle bloque une livraison critique. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "SAST (SonarQube/SpotBugs) en CI ; validation stricte des entrees. Concretement, ce point conditionne la fiabilite et la reproductibilite de toute la chaine de livraison : un ecart ici se propage a l'ensemble des environnements. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "SAST (SonarQube/SpotBugs) en CI ; validation stricte des entrées. Concrètement, ce point conditionne la fiabilité et la reproductibilité de toute la chaîne de livraison : un écart ici se propage à l'ensemble des environnements. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "TLS, RBAC et conformite PCI DSS pour les services bancaires. En pratique, c'est un facteur direct de stabilite en production et de reduction du temps de diagnostic lorsqu'un incident survient. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "TLS, RBAC et conformité PCI DSS pour les services bancaires. En pratique, c'est un facteur direct de stabilité en production et de réduction du temps de diagnostic lorsqu'un incident survient. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "h2",
@@ -555,15 +555,15 @@
     },
     {
      "type": "p",
-     "text": "L'automatisation du provisioning et de l'orchestration SSH multi-serveurs (12+ noeuds) ainsi que des outils internes haute performance se sont appuyes sur ce socle, fiabilisant l'exploitation a grande echelle. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien."
+     "text": "L'automatisation du provisioning et de l'orchestration SSH multi-serveurs (12+ nœuds) ainsi que des outils internes haute performance se sont appuyés sur ce socle, fiabilisant l'exploitation à grande échelle. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien."
     },
     {
      "type": "h2",
-     "text": "Synthese : bonnes pratiques"
+     "text": "Synthèse : bonnes pratiques"
     },
     {
      "type": "li",
-     "text": "JDK LTS, wrapper Maven/Gradle, deps epinglees (BOM)."
+     "text": "JDK LTS, wrapper Maven/Gradle, deps épinglées (BOM)."
     },
     {
      "type": "li",
@@ -571,7 +571,7 @@
     },
     {
      "type": "li",
-     "text": "JVM alignee cgroups, GC adapte, graceful shutdown."
+     "text": "JVM alignée cgroups, GC adapté, graceful shutdown."
     },
     {
      "type": "li",
@@ -587,86 +587,86 @@
     },
     {
      "type": "p",
-     "text": "Maitriser Java ne se limite pas a connaitre des commandes : il s'agit de l'integrer dans une demarche d'ingenierie reproductible, observable et securisee. Applique avec rigueur, Java devient un levier mesurable de fiabilite et de velocite des cycles de livraison."
+     "text": "Maîtriser Java ne se limite pas à connaître des commandes : il s'agit de l'intégrer dans une démarche d'ingénierie reproductible, observable et sécurisée. Appliqué avec rigueur, Java devient un levier mesurable de fiabilité et de vélocité des cycles de livraison."
     }
    ]
   },
   {
    "slug": "depannage",
-   "title": "Java : depannage et bonnes pratiques",
-   "subtitle": "Pieges recurrents, symptomes et principes qui evitent la dette",
+   "title": "Java : dépannage et bonnes pratiques",
+   "subtitle": "Pièges récurrents, symptômes et principes qui évitent la dette",
    "blocks": [
     {
      "type": "lead",
-     "text": "Cet article rassemble le depannage et les bonnes pratiques de Java : les pieges recurrents, leurs symptomes, et les principes qui evitent la dette operationnelle."
+     "text": "Cet article rassemble le dépannage et les bonnes pratiques de Java : les pièges récurrents, leurs symptômes, et les principes qui évitent la dette opérationnelle."
     },
     {
      "type": "h2",
-     "text": "Role : que fait Java ?"
+     "text": "Rôle : que fait Java ?"
     },
     {
      "type": "p",
-     "text": "Java est un langage objet, statiquement type, compile en bytecode portable execute par la JVM. Robustesse, ecosysteme mature (Spring Boot, Maven/Gradle) et outillage industriel en font le socle de nombreuses applications d'entreprise et bancaires. La maitrise du build (Maven/Gradle), du packaging conteneur et du tuning JVM est centrale pour industrialiser des pipelines CI/CD de microservices Spring Boot deployes sur Kubernetes."
+     "text": "Java est un langage objet, statiquement typé, compilé en bytecode portable exécuté par la JVM. Robustesse, écosystème mature (Spring Boot, Maven/Gradle) et outillage industriel en font le socle de nombreuses applications d'entreprise et bancaires. La maîtrise du build (Maven/Gradle), du packaging conteneur et du tuning JVM est centrale pour industrialiser des pipelines CI/CD de microservices Spring Boot déployés sur Kubernetes."
     },
     {
      "type": "p",
-     "text": "Cet article fait partie d'une serie de cinq consacree a Java, abordant successivement les fondamentaux, l'installation, l'integration CI/CD, la production et le depannage. Chaque volet est autonome et orienté pratique d'ingenierie."
+     "text": "Cet article fait partie d'une série de cinq consacrée à Java, abordant successivement les fondamentaux, l'installation, l'intégration CI/CD, la production et le dépannage. Chaque volet est autonome et orienté pratique d'ingénierie."
     },
     {
      "type": "h2",
-     "text": "Pieges courants et depannage"
+     "text": "Pièges courants et dépannage"
     },
     {
      "type": "p",
-     "text": "La plupart des incidents proviennent d'un petit nombre d'erreurs recurrentes. Les reconnaitre tot fait gagner un temps considerable."
+     "text": "La plupart des incidents proviennent d'un petit nombre d'erreurs récurrentes. Les reconnaître tôt fait gagner un temps considérable."
     },
     {
      "type": "p",
-     "text": "Heap non aligne aux cgroups : OOMKilled en conteneur. En pratique, c'est un facteur direct de stabilite en production et de reduction du temps de diagnostic lorsqu'un incident survient. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "Heap non aligné aux cgroups : OOMKilled en conteneur. En pratique, c'est un facteur direct de stabilité en production et de réduction du temps de diagnostic lorsqu'un incident survient. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "Deps non epinglees : CVE et builds non reproductibles. Bien maitrise, cet aspect reduit les interventions manuelles et securise les cycles de deploiement, ce qui est precisement l'objectif d'une demarche DevOps mature. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "Deps non épinglées : CVE et builds non reproductibles. Bien maîtrisé, cet aspect réduit les interventions manuelles et sécurise les cycles de déploiement, ce qui est précisément l'objectif d'une démarche DevOps mature. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "Actuator expose sans protection : fuite d'infos. Ignore, il devient une source recurrente d'incidents difficiles a tracer, car la cause racine est souvent loin du symptome observe. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "Actuator exposé sans protection : fuite d'infos. Ignoré, il devient une source récurrente d'incidents difficiles à tracer, car la cause racine est souvent loin du symptôme observé. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "p",
-     "text": "Pas de readiness : trafic vers une app non prete. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-equipes ou la moindre divergence de configuration coute cher. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, frequence de deploiement, taux d'echec des changements et MTTR. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "Pas de readiness : trafic vers une app non prête. C'est l'un des leviers les plus rentables pour fiabiliser des environnements multi-équipes où la moindre divergence de configuration coûte cher. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. L'impact se mesure directement sur les indicateurs DORA : lead time, fréquence de déploiement, taux d'échec des changements et MTTR. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "p",
-     "text": "Tests d'integration absents (mock-only) : regressions en prod. Dans un contexte reglemente (bancaire / PCI DSS), c'est aussi une exigence d'auditabilite : ce qui n'est pas tracable n'est pas conforme. Le principe directeur reste l'immuabilite : on remplace plutot qu'on modifie en place, ce qui rend chaque etat reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste a ce qu'aucune action manuelle non tracee ne soit necessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualite percue par les equipes de developpement. Il s'inscrit dans une demarche GitOps/DevSecOps de bout en bout, ou Git reste l'unique source de verite."
+     "text": "Tests d'intégration absents (mock-only) : régressions en prod. Dans un contexte réglementé (bancaire / PCI DSS), c'est aussi une exigence d'auditabilité : ce qui n'est pas traçable n'est pas conforme. Le principe directeur reste l'immuabilité : on remplace plutôt qu'on modifie en place, ce qui rend chaque état reproductible. Sans cette discipline, le rollback devient incertain, ce qui allonge dangereusement le temps de reprise en cas de panne. Le bon niveau d'automatisation consiste à ce qu'aucune action manuelle non tracée ne soit nécessaire pour le garantir. L'effet est tangible sur le temps de mise en production et sur la qualité perçue par les équipes de développement. Il s'inscrit dans une démarche GitOps/DevSecOps de bout en bout, où Git reste l'unique source de vérité."
     },
     {
      "type": "h2",
-     "text": "Bonnes pratiques eprouvees"
+     "text": "Bonnes pratiques éprouvées"
     },
     {
      "type": "p",
-     "text": "Ces principes condensent l'experience operationnelle : ils ne sont pas theoriques mais issus de ce qui evite reellement les incidents."
+     "text": "Ces principes condensent l'expérience opérationnelle : ils ne sont pas théoriques mais issus de ce qui évite réellement les incidents."
     },
     {
      "type": "p",
-     "text": "JDK LTS, wrapper Maven/Gradle, deps epinglees (BOM). Ce point fait souvent la difference entre une plateforme que l'on subit et une plateforme que l'on pilote. La regle pratique est de rendre l'operation deterministe : memes entrees, meme resultat, quel que soit l'environnement. Neglige, ce point cree un point de defaillance unique et une dependance a la connaissance tacite d'un individu. On documente la decision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. Le retour sur investissement apparait des les premiers cycles de livraison automatises, puis se compose dans la duree. Il doit rester observable : expose en metriques et en alerting pour ne jamais sortir du champ de controle."
+     "text": "JDK LTS, wrapper Maven/Gradle, deps épinglées (BOM). Ce point fait souvent la différence entre une plateforme que l'on subit et une plateforme que l'on pilote. La règle pratique est de rendre l'opération déterministe : mêmes entrées, même résultat, quel que soit l'environnement. Négligé, ce point crée un point de défaillance unique et une dépendance à la connaissance tacite d'un individu. On documente la décision et son contexte afin qu'un nouvel arrivant puisse la comprendre sans solliciter l'auteur. Le retour sur investissement apparaît dès les premiers cycles de livraison automatisés, puis se compose dans la durée. Il doit rester observable : exposé en métriques et en alerting pour ne jamais sortir du champ de contrôle."
     },
     {
      "type": "p",
-     "text": "Actuator probes + Micrometer/Prometheus. Le negliger revient a accumuler une dette technique invisible jusqu'au jour ou elle bloque une livraison critique. Le bon reflexe est de separer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maitrise ici se paie en incidents de production et en perte de confiance dans la chaine de livraison. En mise en oeuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien. Il gagne a etre standardise via un template, un role ou une bibliotheque partagee pour passer a l'echelle sans duplication."
+     "text": "Actuator probes + Micrometer/Prometheus. Le négliger revient à accumuler une dette technique invisible jusqu'au jour où elle bloque une livraison critique. Le bon réflexe est de séparer clairement configuration et code, et d'externaliser tout ce qui varie par environnement. L'absence de maîtrise ici se paie en incidents de production et en perte de confiance dans la chaîne de livraison. En mise en œuvre, on commence par le formaliser dans un environnement de recette avant toute promotion vers la production. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien. Il gagne à être standardisé via un template, un rôle ou une bibliothèque partagée pour passer à l'échelle sans duplication."
     },
     {
      "type": "p",
-     "text": "JVM alignee cgroups, GC adapte, graceful shutdown. Concretement, ce point conditionne la fiabilite et la reproductibilite de toute la chaine de livraison : un ecart ici se propage a l'ensemble des environnements. Il convient d'appliquer le moindre privilege : n'accorder que les droits strictement necessaires a l'execution. Le danger est d'introduire une faille de securite ou une non-conformite qui ne sera detectee qu'a l'audit. La regle d'or est de valider ce comportement par un test automatise qui echoue explicitement en cas de regression. C'est precisement ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il se documente et s'accompagne d'un runbook : la connaissance operationnelle ne doit pas dependre d'une seule personne."
+     "text": "JVM alignée cgroups, GC adapté, graceful shutdown. Concrètement, ce point conditionne la fiabilité et la reproductibilité de toute la chaîne de livraison : un écart ici se propage à l'ensemble des environnements. Il convient d'appliquer le moindre privilège : n'accorder que les droits strictement nécessaires à l'exécution. Le danger est d'introduire une faille de sécurité ou une non-conformité qui ne sera détectée qu'à l'audit. La règle d'or est de valider ce comportement par un test automatisé qui échoue explicitement en cas de régression. C'est précisément ce qui distingue une automatisation robuste d'un assemblage fragile de scripts difficilement maintenable. Il se documente et s'accompagne d'un runbook : la connaissance opérationnelle ne doit pas dépendre d'une seule personne."
     },
     {
      "type": "p",
-     "text": "SonarQube quality gate + dependency-check en CI. En pratique, c'est un facteur direct de stabilite en production et de reduction du temps de diagnostic lorsqu'un incident survient. L'approche saine consiste a echouer vite et explicitement plutot qu'a masquer une erreur qui resurgira plus tard. Le risque, sinon, est une derive silencieuse de configuration entre environnements (le fameux 'ca marche chez moi'). Concretement, on l'inscrit dans la revue de code et dans la definition of done de l'equipe, pas dans une procedure orale. A l'echelle de dizaines d'applications, cet ecart de rigueur se traduit en jours d'exploitation economises chaque mois. Cet element s'integre naturellement dans un pipeline industrialise, revu en code et versionne avec l'application."
+     "text": "SonarQube quality gate + dependency-check en CI. En pratique, c'est un facteur direct de stabilité en production et de réduction du temps de diagnostic lorsqu'un incident survient. L'approche saine consiste à échouer vite et explicitement plutôt qu'à masquer une erreur qui resurgira plus tard. Le risque, sinon, est une dérive silencieuse de configuration entre environnements (le fameux 'ça marche chez moi'). Concrètement, on l'inscrit dans la revue de code et dans la definition of done de l'équipe, pas dans une procédure orale. À l'échelle de dizaines d'applications, cet écart de rigueur se traduit en jours d'exploitation économisés chaque mois. Cet élément s'intègre naturellement dans un pipeline industrialisé, revu en code et versionné avec l'application."
     },
     {
      "type": "p",
-     "text": "Image non-root minimale (Jib/multi-stage), promotion par digest. Bien maitrise, cet aspect reduit les interventions manuelles et securise les cycles de deploiement, ce qui est precisement l'objectif d'une demarche DevOps mature. Sur le plan operationnel, la mise en oeuvre doit etre idempotente : pouvoir etre rejouee sans effet de bord ni divergence d'etat. A defaut, on s'expose a des deploiements non reproductibles, impossibles a rejouer a l'identique en cas d'incident. On le rend mesurable : un indicateur dedie dans le tableau de bord permet d'en suivre l'evolution dans le temps. C'est aussi un facteur de serenite pour les equipes d'astreinte, qui passent moins de nuits sur des incidents evitables. Il se traite comme du code : versionne, teste, et promu a l'identique d'un environnement a l'autre, sans reconstruction."
+     "text": "Image non-root minimale (Jib/multi-stage), promotion par digest. Bien maîtrisé, cet aspect réduit les interventions manuelles et sécurise les cycles de déploiement, ce qui est précisément l'objectif d'une démarche DevOps mature. Sur le plan opérationnel, la mise en œuvre doit être idempotente : pouvoir être rejouée sans effet de bord ni divergence d'état. À défaut, on s'expose à des déploiements non reproductibles, impossibles à rejouer à l'identique en cas d'incident. On le rend mesurable : un indicateur dédié dans le tableau de bord permet d'en suivre l'évolution dans le temps. C'est aussi un facteur de sérénité pour les équipes d'astreinte, qui passent moins de nuits sur des incidents évitables. Il se traite comme du code : versionné, testé, et promu à l'identique d'un environnement à l'autre, sans reconstruction."
     },
     {
      "type": "h2",
@@ -674,15 +674,15 @@
     },
     {
      "type": "p",
-     "text": "L'automatisation du provisioning et de l'orchestration SSH multi-serveurs (12+ noeuds) ainsi que des outils internes haute performance se sont appuyes sur ce socle, fiabilisant l'exploitation a grande echelle. La consequence est une plateforme plus previsible, plus sure et nettement moins couteuse a operer au quotidien."
+     "text": "L'automatisation du provisioning et de l'orchestration SSH multi-serveurs (12+ nœuds) ainsi que des outils internes haute performance se sont appuyés sur ce socle, fiabilisant l'exploitation à grande échelle. La conséquence est une plateforme plus prévisible, plus sûre et nettement moins coûteuse à opérer au quotidien."
     },
     {
      "type": "h2",
-     "text": "Synthese : bonnes pratiques"
+     "text": "Synthèse : bonnes pratiques"
     },
     {
      "type": "li",
-     "text": "JDK LTS, wrapper Maven/Gradle, deps epinglees (BOM)."
+     "text": "JDK LTS, wrapper Maven/Gradle, deps épinglées (BOM)."
     },
     {
      "type": "li",
@@ -690,7 +690,7 @@
     },
     {
      "type": "li",
-     "text": "JVM alignee cgroups, GC adapte, graceful shutdown."
+     "text": "JVM alignée cgroups, GC adapté, graceful shutdown."
     },
     {
      "type": "li",
@@ -706,7 +706,7 @@
     },
     {
      "type": "p",
-     "text": "Maitriser Java ne se limite pas a connaitre des commandes : il s'agit de l'integrer dans une demarche d'ingenierie reproductible, observable et securisee. Applique avec rigueur, Java devient un levier mesurable de fiabilite et de velocite des cycles de livraison."
+     "text": "Maîtriser Java ne se limite pas à connaître des commandes : il s'agit de l'intégrer dans une démarche d'ingénierie reproductible, observable et sécurisée. Appliqué avec rigueur, Java devient un levier mesurable de fiabilité et de vélocité des cycles de livraison."
     }
    ]
   }

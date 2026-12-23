@@ -10,6 +10,8 @@ services:
       NODE_ENV: production
       # Messages recus : formulaire de contact + emails de contact@salistar.com.
       MESSAGES_FILE: /data/messages.json
+      # Vidéos, sous-titres, PDF et TP des cours : dossier du serveur, hors image.
+      MEDIA_DIR: /media
       # Empreinte scrypt du mot de passe du tableau de bord (JAMAIS le mot de
       # passe lui-meme). Voir scripts/hash-password.mjs.
       DASHBOARD_PASSWORD_HASH: ${DASHBOARD_PASSWORD_HASH:-}
@@ -28,6 +30,7 @@ services:
       # simple repertoire dans l'image, ils disparaitraient au premier
       # `docker compose up --build`.
       - salistar-data:/data
+      - ${HOME}/media/salistar:/media:ro
     logging:
       driver: json-file
       options:

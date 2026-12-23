@@ -23,7 +23,7 @@ export async function POST(req: Request) {
   if (etat && etat.compte >= MAX_TENTATIVES && Date.now() < etat.jusqua) {
     const minutes = Math.ceil((etat.jusqua - Date.now()) / 60000);
     return NextResponse.json(
-      { ok: false, error: `Trop de tentatives. Reessaie dans ${minutes} min.` },
+      { ok: false, error: `Trop de tentatives. Réessayez dans ${minutes} min.` },
       { status: 429 },
     );
   }
@@ -33,14 +33,14 @@ export async function POST(req: Request) {
     const corps = await req.json();
     motDePasse = String(corps?.password || '');
   } catch {
-    return NextResponse.json({ ok: false, error: 'Requete invalide.' }, { status: 400 });
+    return NextResponse.json({ ok: false, error: 'Requête invalide.' }, { status: 400 });
   }
 
   if (!(await motDePasseValide(motDePasse))) {
     const compte = (etat?.compte || 0) + 1;
     tentatives.set(cle, { compte, jusqua: Date.now() + BLOCAGE_MS });
     // Message volontairement identique quelle que soit la cause (mauvais mot
-    // de passe, ou empreinte non configuree cote serveur) : distinguer les deux
+    // de passe, ou empreinte non configurée cote serveur) : distinguer les deux
     // renseignerait un attaquant sur l'etat de l'installation.
     return NextResponse.json({ ok: false, error: 'Mot de passe incorrect.' }, { status: 401 });
   }
@@ -50,7 +50,7 @@ export async function POST(req: Request) {
     // AUTH_SECRET absent : on ne peut pas signer de session. Echouer bruyamment
     // plutot que de delivrer un cookie infalsifiable... qu'on ne saurait verifier.
     return NextResponse.json(
-      { ok: false, error: 'Session non configuree sur le serveur.' },
+      { ok: false, error: 'Session non configurée sur le serveur.' },
       { status: 500 },
     );
   }

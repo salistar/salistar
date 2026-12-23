@@ -1,61 +1,35 @@
 'use client';
-/**
- * @file app/lib/i18n.tsx
- * @description Contexte de langue FR/EN/AR (avec RTL pour l'arabe).
- * Persistance localStorage, mise a jour de <html lang/dir>.
- */
-import { createContext, useContext, useEffect, useState, useCallback } from 'react';
+/** Langue du site (FR, EN, AR), mémorisée dans le navigateur. L'arabe passe en RTL. */
+import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import type { Lang } from './library';
-import { tr } from './library';
+import type { T } from './site';
 
-interface Ctx {
-  lang: Lang;
-  dir: 'ltr' | 'rtl';
-  setLang: (l: Lang) => void;
-  t: (key: string) => string;
-}
-
-const LangContext = createContext<Ctx>({
-  lang: 'fr',
-  dir: 'ltr',
-  setLang: () => {},
-  t: (k) => k,
-});
-
-export const LANGS: { code: Lang; label: string }[] = [
-  { code: 'fr', label: 'FR' },
-  { code: 'en', label: 'EN' },
-  { code: 'ar', label: 'AR' },
+interface Ctx { lang: Lang; dir: 'ltr' | 'rtl'; setLang: (l: Lang) => void; t: (x: T) => string }
+const LangContext = createContext<Ctx>({ lang: 'fr', dir: 'ltr', setLang: () => {}, t: (x) => x.fr });
+export const LANGS: { code: Lang; label: string; nom: string }[] = [
+  { code: 'fr', label: 'FR', nom: 'Français' },
+  { code: 'en', label: 'EN', nom: 'English' },
+  { code: 'ar', label: 'ع', nom: 'العربية' },
 ];
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Lang>('fr');
-
   useEffect(() => {
     try {
-      const saved = localStorage.getItem('salistar-lang') as Lang | null;
-      if (saved && ['fr', 'en', 'ar'].includes(saved)) setLangState(saved);
+      const q = new URLSearchParams(location.search).get('lang') ?? localStorage.getItem('salistar-lang');
+      if (q === 'fr' || q === 'en' || q === 'ar') setLangState(q);
     } catch {}
   }, []);
-
+  const dir = lang === 'ar' ? 'rtl' : 'ltr';
   useEffect(() => {
-    const dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.documentElement.lang = lang;
     document.documentElement.dir = dir;
-    try {
-      localStorage.setItem('salistar-lang', lang);
-    } catch {}
-  }, [lang]);
-
-  const setLang = useCallback((l: Lang) => setLangState(l), []);
-  const t = useCallback((k: string) => tr(k, lang), [lang]);
-  const dir: 'ltr' | 'rtl' = lang === 'ar' ? 'rtl' : 'ltr';
-
-  return (
-    <LangContext.Provider value={{ lang, dir, setLang, t }}>
-      {children}
-    </LangContext.Provider>
-  );
+  }, [lang, dir]);
+  const setLang = useCallback((l: Lang) => {
+    setLangState(l);
+    try { localStorage.setItem('salistar-lang', l); } catch {}
+  }, []);
+  const t = useCallback((x: T) => x[lang] || x.fr, [lang]);
+  return <LangContext.Provider value={{ lang, dir, setLang, t }}>{children}</LangContext.Provider>;
 }
-
 export const useLang = () => useContext(LangContext);

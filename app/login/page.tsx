@@ -62,7 +62,7 @@ function Formulaire() {
 
         <h1
           className="text-2xl font-bold mb-1"
-          style={{ color: '#F8FAFC', fontFamily: "'Playfair Display', Georgia, serif" }}
+          style={{ color: '#F8FAFC' }}
         >
           Espace privé
         </h1>
@@ -109,8 +109,7 @@ function Formulaire() {
 
 export default function PageConnexion() {
   return (
-    <main className="min-h-screen flex items-center justify-center px-6">
-      <div className="grid-pattern fixed inset-0 -z-10 opacity-50" aria-hidden />
+    <main className="prive min-h-screen flex items-center justify-center px-6">
       <Suspense fallback={null}>
         <Formulaire />
       </Suspense>
