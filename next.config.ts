@@ -5,9 +5,8 @@ const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   compress: true,
-  images: {
-    formats: ['image/avif', 'image/webp'],
-  },
+  // Images deja optimisees dans public/ ; evite aussi `sharp`, seul module natif.
+  images: { unoptimized: true },
 };
 
 export default config;

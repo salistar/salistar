@@ -1,5 +1,7 @@
 # ---- Builder ----
-FROM node:20-alpine AS builder
+# Le resultat est du JavaScript, identique pour amd64 et arm64 : on compile une
+# seule fois, sur la machine de CI, au lieu d'emuler l'ARM (plus de 10 minutes).
+FROM --platform=$BUILDPLATFORM node:20-alpine AS builder
 WORKDIR /app
 
 COPY package.json package-lock.json* ./
