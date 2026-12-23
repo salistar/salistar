@@ -1017,7 +1017,7 @@
    "Je sais préparer un tir de charge et contrôler la sécurité et l'accessibilité de base.",
    "Je sais donner un avis de livraison et me préparer au rôle de QA Lead."
   ],
-  "duree": 0,
+  "duree": 7038,
   "tp": 4,
   "pages": 22,
   "modules": [
@@ -1026,96 +1026,812 @@
     "slug": "01-role-et-mission",
     "titre": "Le rôle et la mission du QA",
     "objectif": "Savoir expliquer ce que fait un QA, à quel moment il agit et ce qu'il apporte à l'équipe.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 585,
+    "chapitres": [
+     [
+      0.0,
+      "Le rôle et la mission du QA"
+     ],
+     [
+      17.7,
+      "Ton formateur"
+     ],
+     [
+      45.7,
+      "Ce que tu sauras faire après ce module"
+     ],
+     [
+      94.4,
+      "Prévenir ou contrôler"
+     ],
+     [
+      143.0,
+      "Prévention ou contrôle ?"
+     ],
+     [
+      182.3,
+      "Vérifier et valider"
+     ],
+     [
+      211.1,
+      "Le QA agit à chaque étape"
+     ],
+     [
+      263.0,
+      "Une journée type d'un QA"
+     ],
+     [
+      309.3,
+      "Qui fait quoi dans l'équipe"
+     ],
+     [
+      356.4,
+      "Les qualités qui font la différence"
+     ],
+     [
+      407.2,
+      "Notre fil rouge : l'API Virement"
+     ],
+     [
+      447.0,
+      "Un premier défaut, pour de vrai"
+     ],
+     [
+      491.9,
+      "À toi : ta phrase de présentation"
+     ],
+     [
+      515.7,
+      "Une réponse possible"
+     ],
+     [
+      547.4,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 2,
     "slug": "02-strategie-et-plan",
     "titre": "Stratégie et plan de test",
     "objectif": "Construire une stratégie courte et un plan d'une page qui aident vraiment à décider.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 576,
+    "chapitres": [
+     [
+      0.0,
+      "Stratégie et plan de test"
+     ],
+     [
+      16.8,
+      "Deux documents, deux durées de vie"
+     ],
+     [
+      62.6,
+      "De l'objectif à la décision"
+     ],
+     [
+      111.9,
+      "Les questions avant d'écrire"
+     ],
+     [
+      158.3,
+      "Le plan de test en une page"
+     ],
+     [
+      206.6,
+      "Savoir commencer, savoir s'arrêter"
+     ],
+     [
+      254.1,
+      "Quel critère de sortie est utile ?"
+     ],
+     [
+      294.2,
+      "Choisir où tester"
+     ],
+     [
+      337.7,
+      "Estimer sans mentir"
+     ],
+     [
+      392.6,
+      "Le plan de notre fil rouge"
+     ],
+     [
+      439.5,
+      "Trois erreurs qui tuent un plan"
+     ],
+     [
+      471.6,
+      "À toi : écrire le périmètre"
+     ],
+     [
+      500.2,
+      "Correction : inclus et exclu"
+     ],
+     [
+      542.0,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 3,
     "slug": "03-cas-de-test-et-gherkin",
     "titre": "Bons cas de test et scénarios Gherkin",
     "objectif": "Écrire des cas de test que tout le monde peut rejouer, puis des scénarios que le métier peut relire.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 588,
+    "chapitres": [
+     [
+      0.0,
+      "Bons cas de test et scénarios Gherkin"
+     ],
+     [
+      18.0,
+      "Le cas de test"
+     ],
+     [
+      40.9,
+      "Un cas faible, un cas solide"
+     ],
+     [
+      73.9,
+      "Les cinq qualités d'un bon cas"
+     ],
+     [
+      127.9,
+      "Choisir les valeurs aux frontières"
+     ],
+     [
+      176.4,
+      "Suivre les changements d'état"
+     ],
+     [
+      223.5,
+      "Quelle valeur manque ?"
+     ],
+     [
+      267.1,
+      "Des cas dans un simple tableur"
+     ],
+     [
+      313.1,
+      "Le tableur devient un test"
+     ],
+     [
+      341.4,
+      "Pourquoi écrire en Gherkin"
+     ],
+     [
+      389.5,
+      "Un scénario complet en français"
+     ],
+     [
+      431.7,
+      "Décrire le quoi, pas le comment"
+     ],
+     [
+      460.4,
+      "L'atelier des trois amis"
+     ],
+     [
+      500.6,
+      "À toi : un scénario à écrire"
+     ],
+     [
+      523.7,
+      "Correction de l'exercice"
+     ],
+     [
+      556.6,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 4,
     "slug": "04-bugs-et-risques",
     "titre": "Rapport de bug et priorisation par les risques",
     "objectif": "Décrire un défaut que l'on peut corriger sans te rappeler, et choisir quoi tester quand le temps manque.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 588,
+    "chapitres": [
+     [
+      0.0,
+      "Rapport de bug et priorisation"
+     ],
+     [
+      17.3,
+      "Deux tickets pour le même défaut"
+     ],
+     [
+      48.5,
+      "L'anatomie d'un bon ticket"
+     ],
+     [
+      102.0,
+      "Réduire un défaut avant de l'écrire"
+     ],
+     [
+      151.5,
+      "Avant de cliquer sur Envoyer"
+     ],
+     [
+      201.6,
+      "La vie d'un défaut"
+     ],
+     [
+      245.3,
+      "Sévérité et priorité"
+     ],
+     [
+      289.4,
+      "Où classer ce défaut ?"
+     ],
+     [
+      333.6,
+      "Le risque : deux questions"
+     ],
+     [
+      385.5,
+      "Trente heures, sept sujets"
+     ],
+     [
+      428.1,
+      "Le script propose, toi tu décides"
+     ],
+     [
+      479.6,
+      "À toi : réécrire un ticket"
+     ],
+     [
+      506.3,
+      "Correction du ticket"
+     ],
+     [
+      553.7,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 5,
     "slug": "05-tester-une-api",
     "titre": "Tester une API : HTTP, statuts et contrats",
     "objectif": "Comprendre un échange HTTP et tester une API au-delà du simple « 200 OK ».",
-    "duree": 0,
-    "chapitres": []
+    "duree": 594,
+    "chapitres": [
+     [
+      0.0,
+      "Tester une API"
+     ],
+     [
+      19.4,
+      "L'API"
+     ],
+     [
+      48.3,
+      "Un échange HTTP"
+     ],
+     [
+      83.8,
+      "Les quatre méthodes à connaître"
+     ],
+     [
+      124.6,
+      "Lire un statut en une seconde"
+     ],
+     [
+      184.5,
+      "Quel statut attends-tu ?"
+     ],
+     [
+      227.7,
+      "Le défaut du compte inconnu"
+     ],
+     [
+      270.9,
+      "La liste de contrôle d'une API"
+     ],
+     [
+      332.8,
+      "Rejouer sans débiter deux fois"
+     ],
+     [
+      374.2,
+      "Le contrat : une promesse écrite"
+     ],
+     [
+      422.3,
+      "Avec quel outil envoyer tes requêtes ?"
+     ],
+     [
+      461.6,
+      "Un test d'API qui vérifie l'essentiel"
+     ],
+     [
+      501.1,
+      "À toi : cinq tests pour une annulation"
+     ],
+     [
+      524.5,
+      "Correction : les cinq tests"
+     ],
+     [
+      566.5,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 6,
     "slug": "06-donnees-et-environnements",
     "titre": "Données de test et environnements",
     "objectif": "Préparer des données sûres et un environnement stable, pour des résultats auxquels on peut croire.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 585,
+    "chapitres": [
+     [
+      0.0,
+      "Données et environnements"
+     ],
+     [
+      17.4,
+      "Quand la scène est mal préparée"
+     ],
+     [
+      58.7,
+      "Les environnements d'un projet"
+     ],
+     [
+      110.9,
+      "Les cinq contrôles avant de tester"
+     ],
+     [
+      161.1,
+      "Quatre façons d'obtenir des données"
+     ],
+     [
+      216.5,
+      "Données partagées ou isolées"
+     ],
+     [
+      250.7,
+      "Préparer, agir, vérifier"
+     ],
+     [
+      291.1,
+      "Les données auxquelles on oublie de penser"
+     ],
+     [
+      345.4,
+      "Les données personnelles ne sont pas un jouet"
+     ],
+     [
+      397.6,
+      "Anonymiser ou presque"
+     ],
+     [
+      441.8,
+      "Simuler un service extérieur"
+     ],
+     [
+      485.7,
+      "À toi : la recette en désordre"
+     ],
+     [
+      512.9,
+      "Correction : trois actions, dans l'ordre"
+     ],
+     [
+      553.2,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 7,
     "slug": "07-automatisation",
     "titre": "Stratégie d'automatisation et pyramide des tests",
     "objectif": "Décider quoi automatiser, à quel niveau, et garder une suite de tests fiable dans le temps.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 578,
+    "chapitres": [
+     [
+      0.0,
+      "Stratégie d'automatisation"
+     ],
+     [
+      21.4,
+      "La machine et l'humain"
+     ],
+     [
+      62.7,
+      "Automatiser ou non ?"
+     ],
+     [
+      111.2,
+      "La pyramide des tests"
+     ],
+     [
+      170.1,
+      "Descendre un test d'un étage"
+     ],
+     [
+      208.6,
+      "Un test unitaire des frais"
+     ],
+     [
+      240.6,
+      "Il trouve le défaut tout de suite"
+     ],
+     [
+      269.5,
+      "Cela vaut-il le coût ?"
+     ],
+     [
+      315.1,
+      "Une suite rangée en couches"
+     ],
+     [
+      354.4,
+      "Le test instable"
+     ],
+     [
+      384.7,
+      "Attendre une durée ou un événement"
+     ],
+     [
+      423.2,
+      "Le test rouge une fois sur dix"
+     ],
+     [
+      468.3,
+      "À toi : le premier mois"
+     ],
+     [
+      493.2,
+      "Correction : un mois, quatre étapes"
+     ],
+     [
+      546.5,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 8,
     "slug": "08-ci-cd-et-portes-qualite",
     "titre": "La qualité dans la CI/CD",
     "objectif": "Placer les bons contrôles au bon moment et construire une porte qualité que l'équipe respecte.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 576,
+    "chapitres": [
+     [
+      0.0,
+      "La qualité dans la CI/CD"
+     ],
+     [
+      19.7,
+      "CI et CD"
+     ],
+     [
+      48.7,
+      "Une chaîne et ses contrôles"
+     ],
+     [
+      95.9,
+      "Quel contrôle, à quel moment ?"
+     ],
+     [
+      145.5,
+      "La porte qualité"
+     ],
+     [
+      172.9,
+      "Les règles de notre porte"
+     ],
+     [
+      213.8,
+      "La porte dit non"
+     ],
+     [
+      249.1,
+      "La même porte dans GitHub Actions"
+     ],
+     [
+      295.4,
+      "Un outil change, l'idée reste"
+     ],
+     [
+      343.4,
+      "La porte trop facile"
+     ],
+     [
+      386.4,
+      "Livrer sans tout risquer"
+     ],
+     [
+      428.7,
+      "Quand la chaîne devient trop lente"
+     ],
+     [
+      481.4,
+      "À toi : poser une porte dans une équipe"
+     ],
+     [
+      506.0,
+      "Correction : bloquer par étapes"
+     ],
+     [
+      546.1,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 9,
     "slug": "09-performance-jmeter",
     "titre": "Tester la performance avec JMeter",
     "objectif": "Préparer un tir de charge réaliste, le lancer et lire les résultats sans se tromper.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 599,
+    "chapitres": [
+     [
+      0.0,
+      "Tester la performance"
+     ],
+     [
+      20.8,
+      "Une question, avant l'outil"
+     ],
+     [
+      75.6,
+      "Quatre tests, quatre questions"
+     ],
+     [
+      130.8,
+      "L'intérieur d'un plan JMeter"
+     ],
+     [
+      189.2,
+      "Lancer le tir sans l'interface"
+     ],
+     [
+      231.2,
+      "Moins d'utilisateurs, plus de vérité"
+     ],
+     [
+      284.5,
+      "La moyenne te ment"
+     ],
+     [
+      327.5,
+      "Un vrai petit tir"
+     ],
+     [
+      369.2,
+      "Où est la limite ?"
+     ],
+     [
+      414.4,
+      "Chercher le goulot"
+     ],
+     [
+      462.0,
+      "Les erreurs qui faussent un tir"
+     ],
+     [
+      510.1,
+      "À toi : combien d'utilisateurs ?"
+     ],
+     [
+      537.0,
+      "Correction : trente utilisateurs"
+     ],
+     [
+      568.5,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 10,
     "slug": "10-securite-et-accessibilite",
     "titre": "Sécurité et accessibilité de base",
     "objectif": "Intégrer les contrôles de sécurité et d'accessibilité essentiels dans ton travail de tous les jours.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 595,
+    "chapitres": [
+     [
+      0.0,
+      "Sécurité et accessibilité"
+     ],
+     [
+      20.0,
+      "Deux sujets, une même question"
+     ],
+     [
+      57.6,
+      "Première règle : ne jamais dépasser le cadre"
+     ],
+     [
+      106.5,
+      "Tester un droit avec deux comptes"
+     ],
+     [
+      156.7,
+      "Six contrôles de sécurité à ta portée"
+     ],
+     [
+      211.4,
+      "Des contrôles tout au long de la chaîne"
+     ],
+     [
+      258.7,
+      "Les secrets dans tes propres tests"
+     ],
+     [
+      304.8,
+      "Un message trop bavard"
+     ],
+     [
+      347.5,
+      "L'accessibilité"
+     ],
+     [
+      380.9,
+      "Un test de deux minutes"
+     ],
+     [
+      408.4,
+      "Ce que tu as sans doute remarqué"
+     ],
+     [
+      446.0,
+      "Le ticket d'accessibilité"
+     ],
+     [
+      474.9,
+      "Un champ muet, un champ qui parle"
+     ],
+     [
+      519.3,
+      "Outil automatique ou contrôle humain"
+     ],
+     [
+      562.8,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 11,
     "slug": "11-indicateurs-et-livraison",
     "titre": "Indicateurs et décision de livraison",
     "objectif": "Choisir quelques indicateurs utiles, éviter les chiffres trompeurs et donner un avis de livraison clair.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 572,
+    "chapitres": [
+     [
+      0.0,
+      "Indicateurs et décision de livraison"
+     ],
+     [
+      19.4,
+      "L'indicateur utile"
+     ],
+     [
+      48.9,
+      "Cinq indicateurs qui servent à décider"
+     ],
+     [
+      103.3,
+      "Calculer les défauts échappés"
+     ],
+     [
+      138.5,
+      "Trois chiffres qui trompent"
+     ],
+     [
+      184.5,
+      "La qualité a-t-elle progressé ?"
+     ],
+     [
+      229.1,
+      "Quatre questions avant de livrer"
+     ],
+     [
+      277.8,
+      "Trois réponses possibles"
+     ],
+     [
+      336.1,
+      "Un avis de livraison en une page"
+     ],
+     [
+      376.4,
+      "Dire non sans bloquer tout le monde"
+     ],
+     [
+      410.0,
+      "À toi : donner un avis"
+     ],
+     [
+      442.6,
+      "Correction : un GO sous conditions"
+     ],
+     [
+      494.7,
+      "Après la livraison, on apprend"
+     ],
+     [
+      538.8,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 12,
     "slug": "12-devenir-qa-lead",
     "titre": "Devenir QA Lead : équipe, communication, entretien",
     "objectif": "Organiser une équipe, faire grandir les personnes, communiquer avec clarté et réussir un entretien.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 602,
+    "chapitres": [
+     [
+      0.0,
+      "Devenir QA Lead"
+     ],
+     [
+      18.3,
+      "Ce qui change quand tu deviens Lead"
+     ],
+     [
+      52.5,
+      "Les quatre terrains du QA Lead"
+     ],
+     [
+      82.9,
+      "Voir les compétences d'un coup d'œil"
+     ],
+     [
+      129.4,
+      "Faire grandir une personne"
+     ],
+     [
+      181.7,
+      "Quand deux personnes ne s'entendent plus"
+     ],
+     [
+      226.1,
+      "Le même problème, trois messages"
+     ],
+     [
+      266.3,
+      "Tes 90 premiers jours"
+     ],
+     [
+      313.2,
+      "Raconter une expérience avec STAR"
+     ],
+     [
+      356.3,
+      "Toi aussi, pose des questions"
+     ],
+     [
+      393.6,
+      "La question que tu ne connais pas"
+     ],
+     [
+      438.4,
+      "L'IA, une assistante à surveiller"
+     ],
+     [
+      480.8,
+      "À toi : ta réponse en deux minutes"
+     ],
+     [
+      508.6,
+      "Une réponse modèle"
+     ],
+     [
+      549.9,
+      "Le chemin parcouru"
+     ]
+    ]
    }
   ]
  },
