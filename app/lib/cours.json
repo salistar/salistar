@@ -1855,7 +1855,7 @@
    "Expliquer un échec avec la trace et réparer un test instable",
    "Lancer la suite dans une CI et publier un rapport utile"
   ],
-  "duree": 0,
+  "duree": 7330,
   "tp": 4,
   "pages": 20,
   "modules": [
@@ -1864,96 +1864,1044 @@
     "slug": "01-comprendre-playwright",
     "titre": "Comprendre Playwright",
     "objectif": "Savoir ce que fait Playwright, comment il pilote un navigateur, et quand il faut l'utiliser ou non.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 617,
+    "chapitres": [
+     [
+      0.0,
+      "Comprendre Playwright"
+     ],
+     [
+      25.1,
+      "Ton formateur"
+     ],
+     [
+      53.6,
+      "Ce que tu sauras faire à la fin du cours"
+     ],
+     [
+      106.5,
+      "Playwright en une phrase"
+     ],
+     [
+      138.9,
+      "Trois moteurs de navigateur, un seul test"
+     ],
+     [
+      176.3,
+      "Ton test tourne hors du navigateur"
+     ],
+     [
+      217.4,
+      "Trois mots à ne pas confondre"
+     ],
+     [
+      256.3,
+      "Deux utilisateurs, un seul navigateur"
+     ],
+     [
+      291.2,
+      "Notre terrain de jeu : la Boutique TP"
+     ],
+     [
+      331.1,
+      "À quoi ressemble un test"
+     ],
+     [
+      375.0,
+      "Ce que l'outil apporte, et ses limites"
+     ],
+     [
+      425.2,
+      "Où placer les tests de bout en bout"
+     ],
+     [
+      464.9,
+      "Cas d'école : la livraison gratuite"
+     ],
+     [
+      489.8,
+      "Une réponse possible"
+     ],
+     [
+      514.8,
+      "Choisir Playwright, ou pas"
+     ],
+     [
+      542.3,
+      "Navigateur, contexte ou page ?"
+     ],
+     [
+      579.9,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 2,
     "slug": "02-installer-et-premier-test",
     "titre": "Installer Playwright et lancer le premier test",
     "objectif": "Installer Playwright pas à pas, lancer un premier test dans trois navigateurs et réparer les pannes d'installation courantes.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 627,
+    "chapitres": [
+     [
+      0.0,
+      "Installer et lancer un premier test"
+     ],
+     [
+      24.9,
+      "Les pièces à installer"
+     ],
+     [
+      59.6,
+      "Étape 1 : vérifier les prérequis"
+     ],
+     [
+      94.7,
+      "Panne : PowerShell bloque npm"
+     ],
+     [
+      130.3,
+      "Étape 2 : créer le projet et installer"
+     ],
+     [
+      174.4,
+      "Étape 3 : télécharger les navigateurs"
+     ],
+     [
+      210.0,
+      "Les fichiers du projet"
+     ],
+     [
+      245.9,
+      "Étape 4 : une petite configuration"
+     ],
+     [
+      280.7,
+      "Étape 5 : le premier test"
+     ],
+     [
+      333.6,
+      "Le premier test est vert"
+     ],
+     [
+      369.2,
+      "Le même test dans trois navigateurs"
+     ],
+     [
+      392.3,
+      "Panne : le navigateur est absent"
+     ],
+     [
+      423.9,
+      "Panne : le port est déjà pris"
+     ],
+     [
+      456.1,
+      "Que faire quand rien ne marche ?"
+     ],
+     [
+      490.0,
+      "Trois compléments utiles"
+     ],
+     [
+      527.3,
+      "À toi : casser, puis réparer"
+     ],
+     [
+      556.6,
+      "Mise à jour de Playwright"
+     ],
+     [
+      596.2,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 3,
     "slug": "03-locators",
     "titre": "Trouver les éléments avec les locators",
     "objectif": "Désigner n'importe quel élément d'une page de façon lisible et solide, même quand la mise en page change.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 598,
+    "chapitres": [
+     [
+      0.0,
+      "Trouver les éléments : les locators"
+     ],
+     [
+      24.9,
+      "Un locator décrit, il ne contient pas"
+     ],
+     [
+      51.6,
+      "Deux façons de désigner un bouton"
+     ],
+     [
+      75.0,
+      "Le rôle et le nom accessibles"
+     ],
+     [
+      101.3,
+      "Les quatre locators du quotidien"
+     ],
+     [
+      144.8,
+      "Dans quel ordre choisir ?"
+     ],
+     [
+      184.7,
+      "Lire la page comme Playwright"
+     ],
+     [
+      211.0,
+      "Une partie du nom, ou le nom exact"
+     ],
+     [
+      247.0,
+      "Panne réelle : le locator est ambigu"
+     ],
+     [
+      280.7,
+      "La mauvaise et la bonne réparation"
+     ],
+     [
+      319.7,
+      "Filtrer : trouver la bonne carte"
+     ],
+     [
+      352.8,
+      "Un cas plus dur : un tableau"
+     ],
+     [
+      377.7,
+      "Trouver une ligne par son contenu"
+     ],
+     [
+      422.9,
+      "Trois pièges à connaître"
+     ],
+     [
+      462.9,
+      "Les outils pour découvrir un locator"
+     ],
+     [
+      492.4,
+      "À toi : choisis le locator"
+     ],
+     [
+      512.3,
+      "Correction"
+     ],
+     [
+      534.2,
+      "Trois cartes, trois boutons identiques"
+     ],
+     [
+      569.7,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 4,
     "slug": "04-actions-et-assertions",
     "titre": "Agir et vérifier sans pause fixe",
     "objectif": "Écrire des actions et des vérifications qui attendent juste ce qu'il faut, et reconnaître un faux vert.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 594,
+    "chapitres": [
+     [
+      0.0,
+      "Agir et vérifier"
+     ],
+     [
+      22.3,
+      "Ce que Playwright vérifie avant un clic"
+     ],
+     [
+      61.1,
+      "Les actions courantes"
+     ],
+     [
+      91.9,
+      "Panne réelle : cliquer sur un bouton grisé"
+     ],
+     [
+      123.5,
+      "Vérifier l'impossible, sans cliquer"
+     ],
+     [
+      149.3,
+      "L'assertion qui réessaie"
+     ],
+     [
+      175.8,
+      "Le détail qui change tout"
+     ],
+     [
+      205.5,
+      "Les assertions les plus utiles"
+     ],
+     [
+      235.9,
+      "Un test complet : la connexion refusée"
+     ],
+     [
+      263.5,
+      "Le résultat attendu, à l'écran"
+     ],
+     [
+      283.7,
+      "Un test par ligne de données"
+     ],
+     [
+      314.9,
+      "Deux faux tests à reconnaître"
+     ],
+     [
+      355.9,
+      "Vérifier plusieurs points d'un coup"
+     ],
+     [
+      402.0,
+      "Les délais par défaut"
+     ],
+     [
+      426.2,
+      "Attendre un événement précis"
+     ],
+     [
+      460.1,
+      "Quelle attente choisir ?"
+     ],
+     [
+      489.3,
+      "À toi : supprimer la pause fixe"
+     ],
+     [
+      512.9,
+      "Correction"
+     ],
+     [
+      534.1,
+      "Le bon await"
+     ],
+     [
+      565.7,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 5,
     "slug": "05-fixtures-et-page-object",
     "titre": "Organiser avec les fixtures et le Page Object",
     "objectif": "Ranger une suite de tests pour qu'un changement de l'application se corrige à un seul endroit.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 606,
+    "chapitres": [
+     [
+      0.0,
+      "Fixtures et Page Object"
+     ],
+     [
+      24.2,
+      "Le problème : tout se répète"
+     ],
+     [
+      59.4,
+      "Le Page Object"
+     ],
+     [
+      84.0,
+      "Une page de connexion : les éléments"
+     ],
+     [
+      113.5,
+      "Une page de connexion : les actions"
+     ],
+     [
+      147.8,
+      "La fixture"
+     ],
+     [
+      171.2,
+      "Créer ses propres fixtures"
+     ],
+     [
+      207.9,
+      "Le test devient une histoire"
+     ],
+     [
+      247.9,
+      "Nommer les étapes d'un long parcours"
+     ],
+     [
+      280.4,
+      "Qui utilise quoi"
+     ],
+     [
+      297.9,
+      "Une fixture qui prépare une donnée"
+     ],
+     [
+      340.3,
+      "La vie d'une fixture"
+     ],
+     [
+      371.8,
+      "Quelle préparation choisir ?"
+     ],
+     [
+      406.8,
+      "La preuve que le nettoyage fonctionne"
+     ],
+     [
+      429.8,
+      "Garder des objets de page sains"
+     ],
+     [
+      459.2,
+      "Un piège récent avec les classes"
+     ],
+     [
+      495.8,
+      "À toi : relire cette classe"
+     ],
+     [
+      519.1,
+      "Correction"
+     ],
+     [
+      549.6,
+      "Où mettre la vérification ?"
+     ],
+     [
+      580.5,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 6,
     "slug": "06-configuration-et-projets",
     "titre": "Configuration et projets",
     "objectif": "Lire et écrire un fichier de configuration clair, et choisir quels tests tournent, où et dans quel navigateur.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 614,
+    "chapitres": [
+     [
+      0.0,
+      "Configuration et projets"
+     ],
+     [
+      25.1,
+      "Ce que décide la configuration"
+     ],
+     [
+      46.1,
+      "Première partie : le comportement général"
+     ],
+     [
+      85.6,
+      "La variable CI"
+     ],
+     [
+      114.5,
+      "Deuxième partie : les réglages du navigateur"
+     ],
+     [
+      147.9,
+      "Troisième partie : les projets"
+     ],
+     [
+      183.0,
+      "Un test, plusieurs exécutions"
+     ],
+     [
+      205.5,
+      "Le rapport des 108 exécutions"
+     ],
+     [
+      235.2,
+      "Poser une étiquette"
+     ],
+     [
+      260.9,
+      "Lancer seulement ce qu'il faut"
+     ],
+     [
+      282.8,
+      "Les commandes à connaître"
+     ],
+     [
+      319.2,
+      "Des projets qui dépendent d'un autre"
+     ],
+     [
+      350.1,
+      "Déclarer cette dépendance"
+     ],
+     [
+      379.2,
+      "La suite complète du cours"
+     ],
+     [
+      405.9,
+      "Changer d'environnement sans changer les tests"
+     ],
+     [
+      438.0,
+      "Changer un réglage pour un seul groupe"
+     ],
+     [
+      473.5,
+      "Quand la configuration est en cause"
+     ],
+     [
+      503.2,
+      "À toi : prévoir avant de lancer"
+     ],
+     [
+      525.4,
+      "Correction"
+     ],
+     [
+      547.4,
+      "Le vert suspect"
+     ],
+     [
+      585.2,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 7,
     "slug": "07-connexion-et-roles",
     "titre": "Connexion et rôles",
     "objectif": "Se connecter une seule fois, réutiliser la session, et prouver que chaque rôle voit seulement ce qu'il doit voir.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 616,
+    "chapitres": [
+     [
+      0.0,
+      "Connexion et rôles"
+     ],
+     [
+      26.5,
+      "Deux façons de commencer un test"
+     ],
+     [
+      54.9,
+      "storageState : la session dans un fichier"
+     ],
+     [
+      80.7,
+      "Une connexion, puis tous les tests"
+     ],
+     [
+      110.2,
+      "L'espace client de la boutique"
+     ],
+     [
+      127.3,
+      "Écrire le fichier de connexion"
+     ],
+     [
+      164.9,
+      "Ce fichier est un secret"
+     ],
+     [
+      201.5,
+      "Quinze tests, deux connexions"
+     ],
+     [
+      227.6,
+      "Tester un droit : autorisé et interdit"
+     ],
+     [
+      259.5,
+      "Ce que voit le client refusé"
+     ],
+     [
+      283.6,
+      "Le visiteur, sans aucune session"
+     ],
+     [
+      315.4,
+      "La matrice des droits"
+     ],
+     [
+      345.0,
+      "Deux rôles dans le même test"
+     ],
+     [
+      375.6,
+      "Lire la commande d'un autre"
+     ],
+     [
+      412.2,
+      "Trois cas particuliers"
+     ],
+     [
+      447.9,
+      "Panne réelle : la connexion échoue"
+     ],
+     [
+      476.2,
+      "Un compte partagé, ou un compte par worker ?"
+     ],
+     [
+      502.7,
+      "À toi : un nouveau rôle"
+     ],
+     [
+      525.3,
+      "Correction"
+     ],
+     [
+      558.3,
+      "Le fichier de session"
+     ],
+     [
+      591.2,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 8,
     "slug": "08-api-et-reseau",
     "titre": "API et réseau",
     "objectif": "Tester une API sans navigateur, puis simuler les pannes et les lenteurs du serveur que l'on ne peut pas provoquer autrement.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 616,
+    "chapitres": [
+     [
+      0.0,
+      "API et réseau"
+     ],
+     [
+      26.7,
+      "Deux gestes à ne pas confondre"
+     ],
+     [
+      53.7,
+      "Les codes de réponse à connaître"
+     ],
+     [
+      89.5,
+      "Un premier test d'API"
+     ],
+     [
+      135.8,
+      "Qui est connecté dans un test d'API ?"
+     ],
+     [
+      164.4,
+      "Le cycle complet : créer, relire, supprimer"
+     ],
+     [
+      200.9,
+      "Les valeurs limites, une ligne par cas"
+     ],
+     [
+      239.2,
+      "Intercepter : le test répond à la place"
+     ],
+     [
+      272.2,
+      "Simuler une panne du serveur"
+     ],
+     [
+      301.0,
+      "Panne réelle : la règle posée trop tard"
+     ],
+     [
+      326.3,
+      "Ce que peut faire une route"
+     ],
+     [
+      358.0,
+      "Modifier une vraie réponse"
+     ],
+     [
+      388.4,
+      "Tester « Chargement… » sans pause"
+     ],
+     [
+      427.4,
+      "Le danger de tout simuler"
+     ],
+     [
+      459.6,
+      "Réel ou simulé ?"
+     ],
+     [
+      488.7,
+      "À toi : trois états d'un écran"
+     ],
+     [
+      510.2,
+      "Correction"
+     ],
+     [
+      547.1,
+      "Un vert trompeur"
+     ],
+     [
+      587.7,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 9,
     "slug": "09-visuel-et-accessibilite",
     "titre": "Tests visuels et accessibilité",
     "objectif": "Détecter un changement d'apparence non voulu et repérer les défauts qui empêchent certaines personnes d'utiliser le site.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 615,
+    "chapitres": [
+     [
+      0.0,
+      "Visuel et accessibilité"
+     ],
+     [
+      27.2,
+      "Chaque contrôle voit autre chose"
+     ],
+     [
+      58.8,
+      "Le principe du test visuel"
+     ],
+     [
+      87.9,
+      "Un premier test visuel"
+     ],
+     [
+      123.5,
+      "La première fois, c'est rouge"
+     ],
+     [
+      157.7,
+      "Quand l'apparence change"
+     ],
+     [
+      185.2,
+      "Le message dans le terminal"
+     ],
+     [
+      215.3,
+      "Accepter un changement voulu"
+     ],
+     [
+      249.2,
+      "Rendre une capture stable"
+     ],
+     [
+      291.0,
+      "L'accessibilité"
+     ],
+     [
+      317.8,
+      "L'instantané ARIA : la structure"
+     ],
+     [
+      349.7,
+      "Quand la structure ne correspond pas"
+     ],
+     [
+      374.4,
+      "Un parcours sans souris"
+     ],
+     [
+      411.0,
+      "axe : chercher les défauts connus"
+     ],
+     [
+      448.1,
+      "Automatique et humain"
+     ],
+     [
+      469.8,
+      "Quel contrôle pour quel risque ?"
+     ],
+     [
+      495.7,
+      "Cas d'école : 140 défauts d'un coup"
+     ],
+     [
+      518.6,
+      "Correction"
+     ],
+     [
+      551.3,
+      "La capture échoue seulement dans la CI"
+     ],
+     [
+      589.8,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 10,
     "slug": "10-parallelisme-et-relances",
     "titre": "Parallélisme, répartition et relances",
     "objectif": "Accélérer une suite sans la rendre instable, et traiter un test instable au lieu de le relancer.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 622,
+    "chapitres": [
+     [
+      0.0,
+      "Parallélisme et relances"
+     ],
+     [
+      24.6,
+      "Le worker"
+     ],
+     [
+      48.7,
+      "Trois workers se partagent les tests"
+     ],
+     [
+      74.1,
+      "Le gain, en vrai"
+     ],
+     [
+      97.4,
+      "Trois réglages du parallélisme"
+     ],
+     [
+      131.6,
+      "Trois tests qui se gênent"
+     ],
+     [
+      155.8,
+      "Vert tout seul, rouge ensemble"
+     ],
+     [
+      185.5,
+      "Deux façons de réparer"
+     ],
+     [
+      217.0,
+      "Donner un compte à chaque worker"
+     ],
+     [
+      248.4,
+      "Vérifier l'indépendance des tests"
+     ],
+     [
+      278.9,
+      "Le test instable"
+     ],
+     [
+      300.7,
+      "Mesurer l'instabilité"
+     ],
+     [
+      333.7,
+      "Les relances cachent le problème"
+     ],
+     [
+      363.3,
+      "La vie d'un test avec relance"
+     ],
+     [
+      395.4,
+      "La vraie correction"
+     ],
+     [
+      418.7,
+      "Si tu ne peux pas réparer tout de suite"
+     ],
+     [
+      448.8,
+      "Causes fréquentes et corrections"
+     ],
+     [
+      484.0,
+      "Répartir sur plusieurs machines"
+     ],
+     [
+      514.2,
+      "À toi : combien de machines ?"
+     ],
+     [
+      537.1,
+      "Correction"
+     ],
+     [
+      563.2,
+      "Un vert à surveiller"
+     ],
+     [
+      596.6,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 11,
     "slug": "11-debogage-avec-la-trace",
     "titre": "Déboguer avec la trace",
     "objectif": "Comprendre n'importe quel échec avec méthode, en lisant le message puis la trace, au lieu de deviner.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 590,
+    "chapitres": [
+     [
+      0.0,
+      "Déboguer avec la trace"
+     ],
+     [
+      26.0,
+      "La méthode en cinq étapes"
+     ],
+     [
+      54.0,
+      "Un vrai échec, ligne par ligne"
+     ],
+     [
+      92.9,
+      "Qui a tort ? Revenir à la règle"
+     ],
+     [
+      128.4,
+      "Traduire les messages courants"
+     ],
+     [
+      160.7,
+      "Deuxième cas : l'élément introuvable"
+     ],
+     [
+      190.8,
+      "La trace"
+     ],
+     [
+      218.9,
+      "Quand enregistrer une trace ?"
+     ],
+     [
+      248.3,
+      "La visionneuse de traces"
+     ],
+     [
+      291.5,
+      "Lire une trace dans le bon ordre"
+     ],
+     [
+      328.1,
+      "Ce que chaque onglet t'apprend"
+     ],
+     [
+      348.8,
+      "Le rapport HTML d'un échec"
+     ],
+     [
+      374.8,
+      "Le mode interactif, pendant l'écriture"
+     ],
+     [
+      410.8,
+      "Le bon outil au bon moment"
+     ],
+     [
+      441.0,
+      "Attention aux données dans une trace"
+     ],
+     [
+      471.9,
+      "À toi : mène l'enquête"
+     ],
+     [
+      497.1,
+      "Correction"
+     ],
+     [
+      527.8,
+      "Received: \"0 produit\""
+     ],
+     [
+      563.2,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 12,
     "slug": "12-integration-continue",
     "titre": "Intégration continue",
     "objectif": "Lancer la suite automatiquement à chaque changement, publier un rapport utile et décider quoi bloquer.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 615,
+    "chapitres": [
+     [
+      0.0,
+      "Intégration continue"
+     ],
+     [
+      31.2,
+      "L'intégration continue"
+     ],
+     [
+      57.9,
+      "Le chemin d'un changement"
+     ],
+     [
+      94.0,
+      "S'entraîner comme le serveur"
+     ],
+     [
+      132.1,
+      "GitHub Actions : le déclencheur"
+     ],
+     [
+      171.2,
+      "GitHub Actions : les étapes"
+     ],
+     [
+      207.2,
+      "Trois machines, un seul rapport"
+     ],
+     [
+      227.9,
+      "Partager puis réunir, en local"
+     ],
+     [
+      260.8,
+      "La même idée avec GitLab"
+     ],
+     [
+      299.6,
+      "Et avec Jenkins ?"
+     ],
+     [
+      341.0,
+      "Les secrets"
+     ],
+     [
+      375.3,
+      "Que lancer, et quand ?"
+     ],
+     [
+      409.7,
+      "Un rapport pour chaque lecteur"
+     ],
+     [
+      439.2,
+      "Rouge dans la CI, vert chez toi"
+     ],
+     [
+      473.4,
+      "Étude de cas : une suite que l'on n'écoute plus"
+     ],
+     [
+      501.3,
+      "Une réponse possible"
+     ],
+     [
+      537.9,
+      "Le rapport introuvable"
+     ],
+     [
+      579.3,
+      "Ce que tu sais faire maintenant"
+     ]
+    ]
    }
   ]
  },
