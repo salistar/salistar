@@ -103,8 +103,81 @@
       "À retenir"
      ]
     ],
-    "duree2": 0,
-    "chapitres2": []
+    "duree2": 795,
+    "chapitres2": [
+     [
+      0.0,
+      "Pourquoi tester"
+     ],
+     [
+      18.2,
+      "Ton formateur"
+     ],
+     [
+      50.0,
+      "Ce que ce cours est, et ce qu'il n'est pas"
+     ],
+     [
+      108.5,
+      "L'examen en chiffres"
+     ],
+     [
+      153.1,
+      "Où sont les points"
+     ],
+     [
+      190.6,
+      "Les trois niveaux de connaissance"
+     ],
+     [
+      226.2,
+      "Tester, c'est plus que cliquer"
+     ],
+     [
+      269.3,
+      "Pourquoi teste-t-on ?"
+     ],
+     [
+      317.0,
+      "Vérification et validation"
+     ],
+     [
+      355.8,
+      "Test et débogage"
+     ],
+     [
+      397.8,
+      "De la cause racine à la défaillance"
+     ],
+     [
+      461.0,
+      "La chaîne sur un exemple"
+     ],
+     [
+      511.1,
+      "Erreur, défaut ou défaillance ?"
+     ],
+     [
+      554.6,
+      "Les sept principes, de un à quatre"
+     ],
+     [
+      614.5,
+      "Les sept principes, de cinq à sept"
+     ],
+     [
+      660.7,
+      "Quel principe se cache derrière ?"
+     ],
+     [
+      702.4,
+      "Correction de l'exercice"
+     ],
+     [
+      741.3,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 2,
@@ -186,8 +259,81 @@
       "À retenir"
      ]
     ],
-    "duree2": 0,
-    "chapitres2": []
+    "duree2": 782,
+    "chapitres2": [
+     [
+      0.0,
+      "Le processus de test"
+     ],
+     [
+      21.4,
+      "Test et assurance qualité"
+     ],
+     [
+      71.0,
+      "Les activités du processus de test"
+     ],
+     [
+      136.3,
+      "Trois mots à ne pas confondre"
+     ],
+     [
+      183.0,
+      "Ce que produit chaque activité"
+     ],
+     [
+      235.9,
+      "Le piège : analyse, conception, implémentation"
+     ],
+     [
+      281.9,
+      "Quelle activité ?"
+     ],
+     [
+      331.4,
+      "La chaîne de traçabilité"
+     ],
+     [
+      368.1,
+      "Étude de cas : la TVA change"
+     ],
+     [
+      420.5,
+      "Le contexte change tout"
+     ],
+     [
+      462.2,
+      "Deux rôles, pas deux postes"
+     ],
+     [
+      505.1,
+      "Les compétences qui comptent"
+     ],
+     [
+      554.5,
+      "L'approche équipe entière"
+     ],
+     [
+      602.1,
+      "Les niveaux d'indépendance"
+     ],
+     [
+      642.0,
+      "Gains et prix de l'indépendance"
+     ],
+     [
+      669.6,
+      "Range ces quatre tâches"
+     ],
+     [
+      706.2,
+      "Correction de l'exercice"
+     ],
+     [
+      737.6,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 3,
@@ -269,8 +415,81 @@
       "Correction et résumé"
      ]
     ],
-    "duree2": 0,
-    "chapitres2": []
+    "duree2": 779,
+    "chapitres2": [
+     [
+      0.0,
+      "Tester dans le cycle de vie"
+     ],
+     [
+      21.5,
+      "Le cycle de vie du logiciel"
+     ],
+     [
+      60.4,
+      "Le cycle en V"
+     ],
+     [
+      104.4,
+      "Séquentiel ou agile : ce qui change"
+     ],
+     [
+      149.5,
+      "Étude de cas : le premier mois"
+     ],
+     [
+      195.8,
+      "Quatre bonnes pratiques valables partout"
+     ],
+     [
+      242.0,
+      "TDD, ATDD et BDD"
+     ],
+     [
+      286.8,
+      "DevOps et l'intégration continue"
+     ],
+     [
+      335.7,
+      "Shift left : tester plus tôt"
+     ],
+     [
+      372.2,
+      "Les cinq niveaux de test"
+     ],
+     [
+      427.0,
+      "Fonctionnel et non fonctionnel"
+     ],
+     [
+      476.3,
+      "Croiser niveau et type"
+     ],
+     [
+      528.3,
+      "Quel niveau ?"
+     ],
+     [
+      575.9,
+      "Après une correction"
+     ],
+     [
+      622.1,
+      "La maintenance déclenche des tests"
+     ],
+     [
+      672.7,
+      "La rétrospective"
+     ],
+     [
+      708.5,
+      "Confirmation ou régression ?"
+     ],
+     [
+      741.0,
+      "Correction et résumé"
+     ]
+    ]
    },
    {
     "n": 4,
@@ -344,8 +563,73 @@
       "À retenir"
      ]
     ],
-    "duree2": 0,
-    "chapitres2": []
+    "duree2": 747,
+    "chapitres2": [
+     [
+      0.0,
+      "Le test statique et les revues"
+     ],
+     [
+      20.9,
+      "Le test statique"
+     ],
+     [
+      72.4,
+      "Pourquoi relire tôt est rentable"
+     ],
+     [
+      122.3,
+      "Statique et dynamique"
+     ],
+     [
+      166.6,
+      "Les défauts faciles à voir en statique"
+     ],
+     [
+      221.0,
+      "Des retours tôt et souvent"
+     ],
+     [
+      268.9,
+      "Un exemple d'analyse à l'œil"
+     ],
+     [
+      321.1,
+      "Trouve les défauts de cette exigence"
+     ],
+     [
+      351.5,
+      "Correction : quatre défauts et une réécriture"
+     ],
+     [
+      401.5,
+      "Les cinq activités d'une revue"
+     ],
+     [
+      455.1,
+      "Les rôles d'une revue"
+     ],
+     [
+      507.9,
+      "Quatre types de revue"
+     ],
+     [
+      559.4,
+      "Quelle revue choisir ?"
+     ],
+     [
+      605.7,
+      "Étude de cas : la revue qui tourne mal"
+     ],
+     [
+      655.9,
+      "Les facteurs de succès"
+     ],
+     [
+      698.9,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 5,
@@ -427,8 +711,81 @@
       "À retenir"
      ]
     ],
-    "duree2": 0,
-    "chapitres2": []
+    "duree2": 778,
+    "chapitres2": [
+     [
+      0.0,
+      "Partitions et valeurs limites"
+     ],
+     [
+      22.1,
+      "Trois familles de techniques"
+     ],
+     [
+      65.1,
+      "L'idée de la partition"
+     ],
+     [
+      106.1,
+      "Exemple : le tarif du musée"
+     ],
+     [
+      151.4,
+      "Calculer la couverture des partitions"
+     ],
+     [
+      195.1,
+      "Plusieurs paramètres : Each Choice"
+     ],
+     [
+      249.0,
+      "Une seule valeur invalide par test"
+     ],
+     [
+      285.4,
+      "Les valeurs limites"
+     ],
+     [
+      330.8,
+      "Deux valeurs ou trois valeurs"
+     ],
+     [
+      388.4,
+      "Pourquoi une troisième valeur ?"
+     ],
+     [
+      438.1,
+      "Calculer la couverture des limites"
+     ],
+     [
+      487.1,
+      "Attention à l'unité et au pas"
+     ],
+     [
+      531.0,
+      "Un cas complet : les frais d'envoi"
+     ],
+     [
+      581.1,
+      "Les tests du milieu ne voient rien"
+     ],
+     [
+      617.7,
+      "Les limites révèlent le défaut"
+     ],
+     [
+      656.0,
+      "La chambre froide"
+     ],
+     [
+      695.8,
+      "Correction de l'exercice"
+     ],
+     [
+      732.8,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 6,
@@ -514,8 +871,85 @@
       "À retenir"
      ]
     ],
-    "duree2": 0,
-    "chapitres2": []
+    "duree2": 776,
+    "chapitres2": [
+     [
+      0.0,
+      "Tables de décision et transitions"
+     ],
+     [
+      21.6,
+      "La table de décision"
+     ],
+     [
+      57.4,
+      "Notre exemple : louer une voiture"
+     ],
+     [
+      98.8,
+      "La table complète : huit règles"
+     ],
+     [
+      147.8,
+      "La table réduite : quatre règles"
+     ],
+     [
+      196.3,
+      "La couverture d'une table"
+     ],
+     [
+      250.4,
+      "La bibliothèque"
+     ],
+     [
+      280.4,
+      "Correction de la bibliothèque"
+     ],
+     [
+      317.4,
+      "Un piège de la table réduite"
+     ],
+     [
+      363.1,
+      "Le test de transitions d'état"
+     ],
+     [
+      405.0,
+      "La note de frais"
+     ],
+     [
+      451.3,
+      "La table d'états"
+     ],
+     [
+      502.4,
+      "Trois critères de couverture"
+     ],
+     [
+      548.9,
+      "Combien de tests faut-il ?"
+     ],
+     [
+      594.7,
+      "Générer les tests interdits"
+     ],
+     [
+      627.8,
+      "La transition interdite acceptée"
+     ],
+     [
+      663.1,
+      "Calcule trois couvertures"
+     ],
+     [
+      694.7,
+      "Correction de l'exercice"
+     ],
+     [
+      730.2,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 7,
@@ -601,8 +1035,85 @@
       "À retenir"
      ]
     ],
-    "duree2": 0,
-    "chapitres2": []
+    "duree2": 763,
+    "chapitres2": [
+     [
+      0.0,
+      "Boîte blanche"
+     ],
+     [
+      21.1,
+      "Pourquoi regarder le code ?"
+     ],
+     [
+      66.7,
+      "La couverture des instructions"
+     ],
+     [
+      101.3,
+      "La couverture des branches"
+     ],
+     [
+      137.0,
+      "La fonction que nous allons mesurer"
+     ],
+     [
+      176.8,
+      "Le graphe de flot de contrôle"
+     ],
+     [
+      219.3,
+      "Un premier test"
+     ],
+     [
+      262.1,
+      "Cent pour cent, vraiment ?"
+     ],
+     [
+      304.4,
+      "Deux tests bien choisis suffisent"
+     ],
+     [
+      341.4,
+      "La relation à connaître par cœur"
+     ],
+     [
+      376.4,
+      "Un défaut sous couverture complète"
+     ],
+     [
+      409.9,
+      "Et avec une boucle ?"
+     ],
+     [
+      463.9,
+      "Ce que la boîte blanche ne voit pas"
+     ],
+     [
+      506.2,
+      "Lire un chiffre de couverture en équipe"
+     ],
+     [
+      552.2,
+      "L'ordre de travail conseillé"
+     ],
+     [
+      598.2,
+      "Que garantit cette couverture ?"
+     ],
+     [
+      641.2,
+      "Le retrait au distributeur"
+     ],
+     [
+      681.9,
+      "Correction de l'exercice"
+     ],
+     [
+      725.5,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 8,
@@ -680,8 +1191,77 @@
       "À retenir"
      ]
     ],
-    "duree2": 0,
-    "chapitres2": []
+    "duree2": 745,
+    "chapitres2": [
+     [
+      0.0,
+      "Expérience et ATDD"
+     ],
+     [
+      24.3,
+      "Trois techniques, trois points de départ"
+     ],
+     [
+      63.2,
+      "L'estimation d'erreurs"
+     ],
+     [
+      108.7,
+      "Une liste d'attaques pour un import de fichier"
+     ],
+     [
+      162.4,
+      "Le test exploratoire"
+     ],
+     [
+      202.4,
+      "Une session avec une charte"
+     ],
+     [
+      249.6,
+      "Une bonne liste de contrôle"
+     ],
+     [
+      296.3,
+      "Quelle technique ?"
+     ],
+     [
+      343.8,
+      "Une story : carte, conversation, confirmation"
+     ],
+     [
+      391.6,
+      "INVEST : une story de qualité"
+     ],
+     [
+      438.5,
+      "Deux formes de critères d'acceptation"
+     ],
+     [
+      484.7,
+      "Le déroulé de l'ATDD"
+     ],
+     [
+      531.5,
+      "Exemple : réserver un court de tennis"
+     ],
+     [
+      583.0,
+      "Quatre règles pour les tests d’acceptation"
+     ],
+     [
+      629.9,
+      "Le bon d'achat"
+     ],
+     [
+      663.7,
+      "Correction de l'exercice"
+     ],
+     [
+      700.7,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 9,
@@ -763,8 +1343,81 @@
       "Correction et résumé"
      ]
     ],
-    "duree2": 0,
-    "chapitres2": []
+    "duree2": 804,
+    "chapitres2": [
+     [
+      0.0,
+      "Planifier, estimer, ordonner"
+     ],
+     [
+      23.8,
+      "Le plan de test"
+     ],
+     [
+      55.1,
+      "Ce que contient un plan"
+     ],
+     [
+      102.2,
+      "Le testeur dans la planification agile"
+     ],
+     [
+      132.8,
+      "Critères d'entrée et de sortie"
+     ],
+     [
+      175.7,
+      "Quatre façons d'estimer"
+     ],
+     [
+      218.2,
+      "Ratios et extrapolation"
+     ],
+     [
+      273.8,
+      "Wideband Delphi et Planning Poker"
+     ],
+     [
+      324.5,
+      "L'estimation à trois points"
+     ],
+     [
+      378.6,
+      "Trois points"
+     ],
+     [
+      430.8,
+      "Dans quel ordre exécuter ?"
+     ],
+     [
+      478.0,
+      "La couverture additionnelle"
+     ],
+     [
+      537.5,
+      "Priorités et dépendances"
+     ],
+     [
+      580.7,
+      "Vérifier ses calculs avec le TP"
+     ],
+     [
+      611.5,
+      "La pyramide des tests"
+     ],
+     [
+      659.1,
+      "Les quadrants de test"
+     ],
+     [
+      713.7,
+      "Une estimation complète"
+     ],
+     [
+      749.4,
+      "Correction et résumé"
+     ]
+    ]
    },
    {
     "n": 10,
@@ -846,8 +1499,81 @@
       "Sévérité, priorité et résumé"
      ]
     ],
-    "duree2": 0,
-    "chapitres2": []
+    "duree2": 787,
+    "chapitres2": [
+     [
+      0.0,
+      "Risques, suivi et défauts"
+     ],
+     [
+      23.2,
+      "Le risque"
+     ],
+     [
+      52.1,
+      "Risque projet et risque produit"
+     ],
+     [
+      99.7,
+      "Analyser puis maîtriser"
+     ],
+     [
+      140.5,
+      "Calculer le niveau de risque"
+     ],
+     [
+      195.5,
+      "Une matrice pour décider de l'effort"
+     ],
+     [
+      238.5,
+      "Quatre réponses à un risque"
+     ],
+     [
+      287.1,
+      "Projet ou produit ?"
+     ],
+     [
+      335.9,
+      "Piloter, contrôler, clore"
+     ],
+     [
+      378.4,
+      "Deux rapports différents"
+     ],
+     [
+      423.3,
+      "Que peut-on mesurer ?"
+     ],
+     [
+      460.4,
+      "Deux métriques de défauts à savoir calculer"
+     ],
+     [
+      507.3,
+      "Une courbe plate, bonne nouvelle ?"
+     ],
+     [
+      546.9,
+      "Un rapport pour un directeur"
+     ],
+     [
+      584.0,
+      "Correction : un rapport qui aide à décider"
+     ],
+     [
+      638.6,
+      "Le circuit d'un défaut"
+     ],
+     [
+      685.9,
+      "Un rapport de défaut complet"
+     ],
+     [
+      731.6,
+      "Sévérité, priorité et résumé"
+     ]
+    ]
    },
    {
     "n": 11,
@@ -929,8 +1655,81 @@
       "À retenir"
      ]
     ],
-    "duree2": 0,
-    "chapitres2": []
+    "duree2": 790,
+    "chapitres2": [
+     [
+      0.0,
+      "Configuration, outils, automatisation"
+     ],
+     [
+      21.8,
+      "Un cas d'école : « ça marchait en janvier »"
+     ],
+     [
+      70.5,
+      "La gestion de configuration"
+     ],
+     [
+      112.4,
+      "Reproduire un résultat ancien"
+     ],
+     [
+      158.5,
+      "Les familles d'outils"
+     ],
+     [
+      217.1,
+      "Les outils dans une chaîne de livraison"
+     ],
+     [
+      264.6,
+      "Quelle famille d'outils ?"
+     ],
+     [
+      312.1,
+      "Bénéfices et risques de l'automatisation"
+     ],
+     [
+      355.3,
+      "Le piège de l'automatisation"
+     ],
+     [
+      404.9,
+      "Reconnaître un test instable"
+     ],
+     [
+      437.4,
+      "Calculer le seuil de rentabilité"
+     ],
+     [
+      492.3,
+      "L'effort cumulé, chiffre par chiffre"
+     ],
+     [
+      527.3,
+      "Automatiser ou non ?"
+     ],
+     [
+      573.8,
+      "Introduire un outil sans se tromper"
+     ],
+     [
+      621.5,
+      "Un test rapide et un test durable"
+     ],
+     [
+      668.7,
+      "Trois candidats à l'automatisation"
+     ],
+     [
+      704.7,
+      "Correction de l'exercice"
+     ],
+     [
+      741.2,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 12,
@@ -1016,8 +1815,85 @@
       "Pour finir"
      ]
     ],
-    "duree2": 0,
-    "chapitres2": []
+    "duree2": 839,
+    "chapitres2": [
+     [
+      0.0,
+      "Examen blanc et méthode"
+     ],
+     [
+      22.2,
+      "Gérer soixante minutes"
+     ],
+     [
+      58.7,
+      "Faire deux passages"
+     ],
+     [
+      92.6,
+      "Lire une question sans tomber dans le piège"
+     ],
+     [
+      140.0,
+      "Question 1 : fondamentaux"
+     ],
+     [
+      187.6,
+      "Question 2 : cycle de vie"
+     ],
+     [
+      229.4,
+      "Question 3 : test statique"
+     ],
+     [
+      274.2,
+      "Pause : noter la cause de ses erreurs"
+     ],
+     [
+      321.5,
+      "Question 4 : valeurs limites"
+     ],
+     [
+      375.2,
+      "Question 5 : table de décision"
+     ],
+     [
+      423.2,
+      "Question 6 : transitions d'état"
+     ],
+     [
+      469.4,
+      "Question 7 : boîte blanche"
+     ],
+     [
+      516.5,
+      "Question bonus : ATDD"
+     ],
+     [
+      564.6,
+      "Question 8 : estimation"
+     ],
+     [
+      612.1,
+      "Question 9 : ordre des tests"
+     ],
+     [
+      666.7,
+      "Question 10 : outils"
+     ],
+     [
+      704.8,
+      "Lire ton résultat à un examen blanc"
+     ],
+     [
+      745.6,
+      "Un plan de trois semaines"
+     ],
+     [
+      790.9,
+      "Pour finir"
+     ]
+    ]
    }
   ]
  },
