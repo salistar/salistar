@@ -6591,8 +6591,77 @@
       "À retenir"
      ]
     ],
-    "duree2": 0,
-    "chapitres2": []
+    "duree2": 749,
+    "chapitres2": [
+     [
+      0.0,
+      "Robot Framework : principes et mots-clés"
+     ],
+     [
+      23.5,
+      "Ton formateur"
+     ],
+     [
+      55.1,
+      "Ce que tu sauras faire à la fin du module"
+     ],
+     [
+      100.9,
+      "L'outil en une phrase"
+     ],
+     [
+      131.9,
+      "Un test, lu à voix haute"
+     ],
+     [
+      185.1,
+      "L'idée centrale"
+     ],
+     [
+      219.3,
+      "Un mot-clé en cache d'autres"
+     ],
+     [
+      270.1,
+      "D'où viennent les mots-clés ?"
+     ],
+     [
+      334.4,
+      "Les couches d'un projet"
+     ],
+     [
+      391.0,
+      "Ce qui se passe quand tu lances un test"
+     ],
+     [
+      439.7,
+      "Test brut ou test métier ?"
+     ],
+     [
+      487.4,
+      "Robot Framework ou un autre outil ?"
+     ],
+     [
+      542.1,
+      "L'application que nous allons tester"
+     ],
+     [
+      584.7,
+      "À toi : quel outil, et pourquoi ?"
+     ],
+     [
+      613.1,
+      "La correction"
+     ],
+     [
+      656.7,
+      "Vérifie que tu as compris"
+     ],
+     [
+      709.2,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 2,
@@ -6678,8 +6747,85 @@
       "À retenir"
      ]
     ],
-    "duree2": 0,
-    "chapitres2": []
+    "duree2": 778,
+    "chapitres2": [
+     [
+      0.0,
+      "Installer Robot Framework"
+     ],
+     [
+      22.3,
+      "Le plan du module"
+     ],
+     [
+      67.2,
+      "Qui parle à qui ?"
+     ],
+     [
+      109.3,
+      "Les versions du cours"
+     ],
+     [
+      161.4,
+      "Vérifier les prérequis"
+     ],
+     [
+      213.4,
+      "L'environnement virtuel"
+     ],
+     [
+      247.5,
+      "Créer l'environnement et installer"
+     ],
+     [
+      311.1,
+      "Vérifier l'installation"
+     ],
+     [
+      356.9,
+      "Démarrer le site d'entraînement"
+     ],
+     [
+      392.0,
+      "Voici la page de connexion"
+     ],
+     [
+      416.1,
+      "Le contenu du projet"
+     ],
+     [
+      456.5,
+      "Ton éditeur : VS Code et RobotCode"
+     ],
+     [
+      495.8,
+      "Panne 1 : le mauvais Python"
+     ],
+     [
+      536.4,
+      "Panne 2 : activation refusée"
+     ],
+     [
+      572.4,
+      "Panne 3 : le port est occupé"
+     ],
+     [
+      615.6,
+      "Diagnostiquer dans l'ordre"
+     ],
+     [
+      665.1,
+      "Où est le problème ?"
+     ],
+     [
+      715.3,
+      "À toi de jouer"
+     ],
+     [
+      744.2,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 3,
@@ -6765,8 +6911,85 @@
       "À retenir"
      ]
     ],
-    "duree2": 0,
-    "chapitres2": []
+    "duree2": 743,
+    "chapitres2": [
+     [
+      0.0,
+      "Ton premier test"
+     ],
+     [
+      23.7,
+      "Un test sans navigateur"
+     ],
+     [
+      95.7,
+      "Les sections d'un fichier"
+     ],
+     [
+      131.5,
+      "Lancer le fichier"
+     ],
+     [
+      175.7,
+      "Le cœur d'un test"
+     ],
+     [
+      210.3,
+      "Le faire échouer exprès"
+     ],
+     [
+      261.4,
+      "Le cycle d'un test digne de confiance"
+     ],
+     [
+      292.8,
+      "L'erreur de tous les débutants"
+     ],
+     [
+      328.6,
+      "Deux espaces, ou plus"
+     ],
+     [
+      369.1,
+      "Le même outil, dans un navigateur"
+     ],
+     [
+      429.9,
+      "Vert dans Chrome, rouge sans le site"
+     ],
+     [
+      474.6,
+      "Le rapport, pour toute l'équipe"
+     ],
+     [
+      500.3,
+      "Le journal, pour chercher la cause"
+     ],
+     [
+      526.8,
+      "La forme d'un bon test"
+     ],
+     [
+      553.4,
+      "Trouver le bon mot-clé"
+     ],
+     [
+      598.9,
+      "Trouve les quatre défauts"
+     ],
+     [
+      621.6,
+      "La version corrigée"
+     ],
+     [
+      656.8,
+      "Un test toujours vert"
+     ],
+     [
+      709.6,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 4,
@@ -6852,8 +7075,85 @@
       "À retenir"
      ]
     ],
-    "duree2": 0,
-    "chapitres2": []
+    "duree2": 766,
+    "chapitres2": [
+     [
+      0.0,
+      "Syntaxe, variables et types"
+     ],
+     [
+      24.4,
+      "Pourquoi des variables ?"
+     ],
+     [
+      62.1,
+      "Les quatre écritures"
+     ],
+     [
+      119.2,
+      "Les trois formes, en vrai"
+     ],
+     [
+      158.7,
+      "Passer la liste, ou l'ouvrir ?"
+     ],
+     [
+      193.9,
+      "Les variables déjà fournies par Robot"
+     ],
+     [
+      239.9,
+      "L'énigme : cinq n'est pas cinq"
+     ],
+     [
+      293.2,
+      "Donner le bon type"
+     ],
+     [
+      342.3,
+      "Créer une variable avec VAR"
+     ],
+     [
+      393.5,
+      "Qui voit la variable ?"
+     ],
+     [
+      422.8,
+      "Les portées, de la plus petite à la plus grande"
+     ],
+     [
+      466.6,
+      "Réparer la variable perdue"
+     ],
+     [
+      508.2,
+      "Qui gagne en cas de doublon ?"
+     ],
+     [
+      549.3,
+      "Changer une valeur sans toucher au fichier"
+     ],
+     [
+      581.7,
+      "Quelle valeur sera utilisée ?"
+     ],
+     [
+      602.2,
+      "La correction"
+     ],
+     [
+      630.5,
+      "Cacher un secret"
+     ],
+     [
+      670.0,
+      "Le test qui dépend d'un autre"
+     ],
+     [
+      726.6,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 5,
@@ -6943,8 +7243,89 @@
       "À retenir"
      ]
     ],
-    "duree2": 0,
-    "chapitres2": []
+    "duree2": 744,
+    "chapitres2": [
+     [
+      0.0,
+      "Tes mots-clés et tes ressources"
+     ],
+     [
+      22.6,
+      "Ce que tu vas apprendre"
+     ],
+     [
+      56.3,
+      "Un premier mot-clé"
+     ],
+     [
+      112.3,
+      "L'utiliser dans un test"
+     ],
+     [
+      148.0,
+      "Toutes les formes d'arguments"
+     ],
+     [
+      198.3,
+      "Une phrase avec des valeurs dedans"
+     ],
+     [
+      226.8,
+      "Une phrase stricte"
+     ],
+     [
+      268.3,
+      "Trois erreurs, trois messages"
+     ],
+     [
+      308.4,
+      "Le fichier partagé"
+     ],
+     [
+      333.9,
+      "La ressource de la page de connexion"
+     ],
+     [
+      379.1,
+      "L'organisation du projet"
+     ],
+     [
+      418.4,
+      "Préparer et nettoyer automatiquement"
+     ],
+     [
+      463.9,
+      "La documentation de tes propres fichiers"
+     ],
+     [
+      488.6,
+      "Deux mots-clés du même nom"
+     ],
+     [
+      528.6,
+      "Un bon nom, un mauvais nom"
+     ],
+     [
+      564.4,
+      "Quand créer un mot-clé ?"
+     ],
+     [
+      600.5,
+      "Neuf arguments, c'est trop"
+     ],
+     [
+      626.1,
+      "Une correction possible"
+     ],
+     [
+      661.4,
+      "Choisir la bonne réparation"
+     ],
+     [
+      710.0,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 6,
@@ -7038,8 +7419,93 @@
       "À retenir"
      ]
     ],
-    "duree2": 0,
-    "chapitres2": []
+    "duree2": 750,
+    "chapitres2": [
+     [
+      0.0,
+      "Tester une page web"
+     ],
+     [
+      23.9,
+      "Le trajet d'un clic"
+     ],
+     [
+      62.2,
+      "Désigner un élément, du meilleur au pire"
+     ],
+     [
+      115.6,
+      "Ouvrir la boutique une fois par fichier"
+     ],
+     [
+      160.9,
+      "Trois tests de connexion"
+     ],
+     [
+      193.3,
+      "Le résultat"
+     ],
+     [
+      223.2,
+      "Ce que voit l'utilisateur refusé"
+     ],
+     [
+      254.2,
+      "La bonne façon d'attendre"
+     ],
+     [
+      281.2,
+      "Ce que fait Wait Until"
+     ],
+     [
+      319.5,
+      "Quatre attentes à connaître"
+     ],
+     [
+      360.4,
+      "Avec et sans attente"
+     ],
+     [
+      400.3,
+      "Pause fixe ou attente d'un état ?"
+     ],
+     [
+      439.7,
+      "Rechercher et ajouter un produit"
+     ],
+     [
+      479.6,
+      "Le total du panier"
+     ],
+     [
+      511.5,
+      "Le panier vérifié par le test"
+     ],
+     [
+      531.9,
+      "Lire deux pannes web"
+     ],
+     [
+      568.5,
+      "SeleniumLibrary ou Browser Library ?"
+     ],
+     [
+      612.3,
+      "Le panier survit-il au rechargement ?"
+     ],
+     [
+      636.5,
+      "La correction"
+     ],
+     [
+      655.5,
+      "Le test échoue une fois sur vingt"
+     ],
+     [
+      703.3,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 7,
@@ -7129,8 +7595,89 @@
       "À retenir"
      ]
     ],
-    "duree2": 0,
-    "chapitres2": []
+    "duree2": 720,
+    "chapitres2": [
+     [
+      0.0,
+      "Tester une API"
+     ],
+     [
+      25.7,
+      "De quoi parle-t-on ?"
+     ],
+     [
+      58.2,
+      "Deux chemins vers le même serveur"
+     ],
+     [
+      96.4,
+      "Les codes que nous allons rencontrer"
+     ],
+     [
+      138.9,
+      "Le premier appel"
+     ],
+     [
+      193.4,
+      "Envoyer des données"
+     ],
+     [
+      232.2,
+      "Deux erreurs de forme"
+     ],
+     [
+      262.3,
+      "Cinq tests en un instant"
+     ],
+     [
+      299.4,
+      "Deux erreurs classiques"
+     ],
+     [
+      334.8,
+      "Que vérifier dans une réponse ?"
+     ],
+     [
+      374.9,
+      "Contrôler la forme de chaque produit"
+     ],
+     [
+      410.1,
+      "L'API et la page disent-elles la même chose ?"
+     ],
+     [
+      441.3,
+      "Les réglages d'un vrai projet"
+     ],
+     [
+      496.3,
+      "Simuler une panne sans casser le serveur"
+     ],
+     [
+      528.8,
+      "Le test de la panne"
+     ],
+     [
+      555.6,
+      "La page pendant la fausse panne"
+     ],
+     [
+      578.5,
+      "Quels cas pour créer un client ?"
+     ],
+     [
+      601.5,
+      "Une bonne réponse"
+     ],
+     [
+      642.7,
+      "Le refus qui fait échouer le test"
+     ],
+     [
+      692.5,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 8,
@@ -7220,8 +7767,89 @@
       "À retenir"
      ]
     ],
-    "duree2": 0,
-    "chapitres2": []
+    "duree2": 735,
+    "chapitres2": [
+     [
+      0.0,
+      "Un test, beaucoup de données"
+     ],
+     [
+      27.6,
+      "Avant et après"
+     ],
+     [
+      74.1,
+      "Un scénario, plusieurs jeux de valeurs"
+     ],
+     [
+      102.9,
+      "Test Template, un test par ligne"
+     ],
+     [
+      147.0,
+      "Quatre lignes, quatre résultats"
+     ],
+     [
+      182.5,
+      "Choisir les bonnes valeurs"
+     ],
+     [
+      213.9,
+      "Trois zones, quatre valeurs utiles"
+     ],
+     [
+      251.5,
+      "Les limites dans un tableau"
+     ],
+     [
+      292.5,
+      "Test Template ou [Template] ?"
+     ],
+     [
+      324.7,
+      "Plusieurs recherches dans un seul test"
+     ],
+     [
+      361.0,
+      "Des données dans un fichier CSV"
+     ],
+     [
+      400.3,
+      "Lire le fichier et nourrir le modèle"
+     ],
+     [
+      434.9,
+      "Quand le fichier contient des erreurs"
+     ],
+     [
+      479.3,
+      "Où ranger les données ?"
+     ],
+     [
+      512.4,
+      "Une autre écriture : le style Gherkin"
+     ],
+     [
+      549.7,
+      "Les pièges des données"
+     ],
+     [
+      596.5,
+      "Les frais de livraison"
+     ],
+     [
+      621.2,
+      "La correction"
+     ],
+     [
+      652.9,
+      "Voir tous les échecs"
+     ],
+     [
+      702.9,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 9,
@@ -7307,8 +7935,85 @@
       "À retenir"
      ]
     ],
-    "duree2": 0,
-    "chapitres2": []
+    "duree2": 742,
+    "chapitres2": [
+     [
+      0.0,
+      "Écrire une bibliothèque Python"
+     ],
+     [
+      25.0,
+      "Robot ou Python ?"
+     ],
+     [
+      72.3,
+      "Deux fonctions, deux mots-clés"
+     ],
+     [
+      128.0,
+      "Les appeler depuis un test"
+     ],
+     [
+      158.0,
+      "Les étiquettes de Python"
+     ],
+     [
+      187.8,
+      "Une bibliothèque de paiement"
+     ],
+     [
+      248.6,
+      "Le test se lit toujours comme une histoire"
+     ],
+     [
+      285.1,
+      "La conversion des types"
+     ],
+     [
+      324.3,
+      "Trois échecs, trois messages utiles"
+     ],
+     [
+      362.2,
+      "La bibliothèque introuvable"
+     ],
+     [
+      398.1,
+      "Combien de temps vit l'objet ?"
+     ],
+     [
+      436.8,
+      "Lire un fichier CSV en trois lignes"
+     ],
+     [
+      474.6,
+      "Utiliser le navigateur depuis Python"
+     ],
+     [
+      515.9,
+      "Voir ta bibliothèque avec les yeux de Robot"
+     ],
+     [
+      543.7,
+      "Tester la bibliothèque elle-même"
+     ],
+     [
+      588.2,
+      "Masquer un numéro de carte"
+     ],
+     [
+      609.8,
+      "La correction"
+     ],
+     [
+      646.4,
+      "Quelle est la vraie cause ?"
+     ],
+     [
+      698.0,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 10,
@@ -7398,8 +8103,89 @@
       "À retenir"
      ]
     ],
-    "duree2": 0,
-    "chapitres2": []
+    "duree2": 751,
+    "chapitres2": [
+     [
+      0.0,
+      "Conditions, boucles et erreurs"
+     ],
+     [
+      24.8,
+      "Le contenu du module"
+     ],
+     [
+      58.4,
+      "IF, choisir un chemin"
+     ],
+     [
+      109.3,
+      "FOR, répéter sur une liste"
+     ],
+     [
+      152.2,
+      "Les autres formes de FOR"
+     ],
+     [
+      193.9,
+      "Sauter un tour, ou s'arrêter"
+     ],
+     [
+      232.9,
+      "WHILE, attendre une fin de traitement"
+     ],
+     [
+      274.8,
+      "La même attente, en une ligne"
+     ],
+     [
+      312.7,
+      "Le chemin dans un bloc TRY"
+     ],
+     [
+      345.7,
+      "Une erreur tolérée, une erreur attendue"
+     ],
+     [
+      384.2,
+      "Trois comportements à connaître"
+     ],
+     [
+      428.4,
+      "Le test menteur"
+     ],
+     [
+      467.7,
+      "Répare ce test"
+     ],
+     [
+      486.5,
+      "La correction"
+     ],
+     [
+      520.4,
+      "Un test à embranchements, ou deux tests ?"
+     ],
+     [
+      560.7,
+      "Une limite de temps à chaque niveau"
+     ],
+     [
+      599.1,
+      "Préparer et nettoyer, dans quel ordre ?"
+     ],
+     [
+      636.9,
+      "La preuve"
+     ],
+     [
+      667.1,
+      "TRY ou pas TRY ?"
+     ],
+     [
+      720.3,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 11,
@@ -7493,8 +8279,93 @@
       "À retenir"
      ]
     ],
-    "duree2": 0,
-    "chapitres2": []
+    "duree2": 783,
+    "chapitres2": [
+     [
+      0.0,
+      "Rapports et débogage"
+     ],
+     [
+      25.3,
+      "Les fichiers produits"
+     ],
+     [
+      69.9,
+      "Un échec volontaire"
+     ],
+     [
+      118.6,
+      "Le rapport devient rouge"
+     ],
+     [
+      144.9,
+      "Le journal ouvre l'étape en échec"
+     ],
+     [
+      184.6,
+      "La capture tranche"
+     ],
+     [
+      216.1,
+      "Qui a tort ?"
+     ],
+     [
+      266.4,
+      "Ma méthode en cinq étapes"
+     ],
+     [
+      307.6,
+      "Aller plus loin : le niveau TRACE"
+     ],
+     [
+      348.8,
+      "Des aides pendant la recherche"
+     ],
+     [
+      394.4,
+      "Vérifier sans exécuter"
+     ],
+     [
+      435.8,
+      "L'ennemi de la confiance"
+     ],
+     [
+      462.6,
+      "Reconnaître la cause"
+     ],
+     [
+      506.1,
+      "Relancer les seuls échecs"
+     ],
+     [
+      546.8,
+      "Une relance honnête"
+     ],
+     [
+      570.8,
+      "La fusion garde la mémoire"
+     ],
+     [
+      601.9,
+      "Un listener pour repérer les tests lents"
+     ],
+     [
+      645.6,
+      "Trois diagnostics rapides"
+     ],
+     [
+      667.5,
+      "La correction"
+     ],
+     [
+      703.8,
+      "Le vert après relance"
+     ],
+     [
+      755.5,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 12,
@@ -7584,8 +8455,89 @@
       "Le chemin parcouru, et la suite"
      ]
     ],
-    "duree2": 0,
-    "chapitres2": []
+    "duree2": 770,
+    "chapitres2": [
+     [
+      0.0,
+      "Tags, exécution parallèle et CI"
+     ],
+     [
+      22.6,
+      "Trier les tests"
+     ],
+     [
+      55.3,
+      "Poser des tags"
+     ],
+     [
+      95.0,
+      "Choisir avec la ligne de commande"
+     ],
+     [
+      137.7,
+      "Ranger les options dans un fichier"
+     ],
+     [
+      171.4,
+      "Le piège du tag mal écrit"
+     ],
+     [
+      207.6,
+      "Lire le code de retour"
+     ],
+     [
+      236.9,
+      "En série ou en parallèle ?"
+     ],
+     [
+      265.8,
+      "Mesurer le gain"
+     ],
+     [
+      310.7,
+      "Prêt pour le parallèle ?"
+     ],
+     [
+      348.7,
+      "Avant de lancer en parallèle"
+     ],
+     [
+      394.8,
+      "Confier les tests à une machine"
+     ],
+     [
+      426.1,
+      "Du plus rapide au plus lent"
+     ],
+     [
+      458.9,
+      "Le fichier GitHub Actions"
+     ],
+     [
+      521.6,
+      "La même idée avec GitLab CI"
+     ],
+     [
+      559.7,
+      "Quand lancer quoi ? Un exemple"
+     ],
+     [
+      600.2,
+      "Répare ce pipeline"
+     ],
+     [
+      631.9,
+      "La correction"
+     ],
+     [
+      668.3,
+      "Zéro test, zéro échec"
+     ],
+     [
+      719.8,
+      "Le chemin parcouru, et la suite"
+     ]
+    ]
    }
   ]
  },
@@ -7689,8 +8641,77 @@
       "Ce qu'il faut retenir"
      ]
     ],
-    "duree2": 0,
-    "chapitres2": []
+    "duree2": 791,
+    "chapitres2": [
+     [
+      0.0,
+      "Comprendre Cypress"
+     ],
+     [
+      14.8,
+      "Ton formateur"
+     ],
+     [
+      50.4,
+      "Ce que tu sauras faire à la fin du cours"
+     ],
+     [
+      105.9,
+      "Cypress en une phrase"
+     ],
+     [
+      144.0,
+      "Où s'exécute ton test ?"
+     ],
+     [
+      206.8,
+      "Chaque côté a ses droits"
+     ],
+     [
+      250.5,
+      "Le journal : la grande force de Cypress"
+     ],
+     [
+      317.4,
+      "À quoi ressemble un test ?"
+     ],
+     [
+      375.6,
+      "Que se passe-t-il au lancement ?"
+     ],
+     [
+      421.0,
+      "Forces et limites, sans tricher"
+     ],
+     [
+      483.5,
+      "Dans le navigateur ou de l'extérieur ?"
+     ],
+     [
+      526.4,
+      "Quel niveau de test pour Cypress ?"
+     ],
+     [
+      583.9,
+      "Notre fil rouge : la Boutique TP"
+     ],
+     [
+      629.0,
+      "De quel côté sommes-nous ?"
+     ],
+     [
+      686.5,
+      "À toi : quel côté, quelle commande ?"
+     ],
+     [
+      710.3,
+      "Correction"
+     ],
+     [
+      746.1,
+      "Ce qu'il faut retenir"
+     ]
+    ]
    },
    {
     "n": 2,
@@ -7772,8 +8793,81 @@
       "Correction, et suite du programme"
      ]
     ],
-    "duree2": 0,
-    "chapitres2": []
+    "duree2": 752,
+    "chapitres2": [
+     [
+      0.0,
+      "Installer, puis réussir un premier test"
+     ],
+     [
+      15.8,
+      "Ce que tu installes vraiment"
+     ],
+     [
+      73.7,
+      "Vérifier les prérequis"
+     ],
+     [
+      117.9,
+      "Créer le projet et installer"
+     ],
+     [
+      184.2,
+      "Un dossier, un rôle"
+     ],
+     [
+      228.0,
+      "La configuration, ligne par ligne"
+     ],
+     [
+      289.9,
+      "Ton premier test"
+     ],
+     [
+      341.4,
+      "Lancer, et lire le résultat"
+     ],
+     [
+      396.8,
+      "La page testée"
+     ],
+     [
+      422.0,
+      "Deux façons de lancer"
+     ],
+     [
+      468.5,
+      "Des raccourcis pour toute l'équipe"
+     ],
+     [
+      495.6,
+      "Panne 1 : le programme est absent"
+     ],
+     [
+      533.7,
+      "Panne 2 : le site ne répond pas"
+     ],
+     [
+      571.4,
+      "Panne 3 : aucun fichier trouvé"
+     ],
+     [
+      592.8,
+      "Que vérifier, et dans quel ordre ?"
+     ],
+     [
+      630.6,
+      "Une installation qui échoue"
+     ],
+     [
+      683.1,
+      "À toi : un deuxième navigateur"
+     ],
+     [
+      713.5,
+      "Correction, et suite du programme"
+     ]
+    ]
    },
    {
     "n": 3,
@@ -7851,8 +8945,77 @@
       "Le bon ordre de recherche"
      ]
     ],
-    "duree2": 0,
-    "chapitres2": []
+    "duree2": 711,
+    "chapitres2": [
+     [
+      0.0,
+      "Trouver les bons éléments"
+     ],
+     [
+      17.8,
+      "Un sélecteur, c'est quoi ?"
+     ],
+     [
+      41.5,
+      "Le code HTML d'une carte produit"
+     ],
+     [
+      89.6,
+      "Cinq façons de chercher"
+     ],
+     [
+      144.0,
+      "Fragile ou solide ?"
+     ],
+     [
+      191.3,
+      "Comment choisir ?"
+     ],
+     [
+      240.1,
+      "Chercher à l'intérieur d'un élément"
+     ],
+     [
+      285.1,
+      "Un champ se trouve par son étiquette"
+     ],
+     [
+      342.5,
+      "Créer sa propre requête"
+     ],
+     [
+      384.1,
+      "Le journal compte pour toi"
+     ],
+     [
+      419.9,
+      "Panne : l'élément est introuvable"
+     ],
+     [
+      468.3,
+      "Panne : trop d'éléments"
+     ],
+     [
+      511.2,
+      "Pièges du texte exact"
+     ],
+     [
+      561.9,
+      "Quel sélecteur choisir ?"
+     ],
+     [
+      619.2,
+      "À toi : naviguer avec le menu"
+     ],
+     [
+      645.5,
+      "Correction"
+     ],
+     [
+      677.4,
+      "Le bon ordre de recherche"
+     ]
+    ]
    },
    {
     "n": 4,
@@ -7938,8 +9101,85 @@
       "Correction, et résumé"
      ]
     ],
-    "duree2": 0,
-    "chapitres2": []
+    "duree2": 720,
+    "chapitres2": [
+     [
+      0.0,
+      "La file de commandes et les réessais"
+     ],
+     [
+      18.9,
+      "Une surprise pour commencer"
+     ],
+     [
+      55.9,
+      "La file de commandes"
+     ],
+     [
+      92.9,
+      "Deux temps : remplir, puis exécuter"
+     ],
+     [
+      138.3,
+      "L'erreur la plus courante"
+     ],
+     [
+      164.0,
+      "Le message réel"
+     ],
+     [
+      192.9,
+      "Trois écritures justes"
+     ],
+     [
+      242.6,
+      "Alias vivant ou alias figé ?"
+     ],
+     [
+      283.9,
+      "Et await, alors ?"
+     ],
+     [
+      325.7,
+      "Le réessai"
+     ],
+     [
+      360.1,
+      "Une lecture et sa vérification"
+     ],
+     [
+      398.0,
+      "Réessayé, ou exécuté une seule fois ?"
+     ],
+     [
+      439.7,
+      "should attend, then n'attend pas"
+     ],
+     [
+      483.6,
+      "Une action termine la chaîne"
+     ],
+     [
+      525.4,
+      "Pas de commande dans should"
+     ],
+     [
+      557.9,
+      "Et si la bannière est là ?"
+     ],
+     [
+      603.8,
+      "Réessayé ou non ?"
+     ],
+     [
+      653.9,
+      "À toi : prévoir l'ordre"
+     ],
+     [
+      676.4,
+      "Correction, et résumé"
+     ]
+    ]
    },
    {
     "n": 5,
@@ -8025,8 +9265,85 @@
       "Correction et résumé"
      ]
     ],
-    "duree2": 0,
-    "chapitres2": []
+    "duree2": 721,
+    "chapitres2": [
+     [
+      0.0,
+      "Agir et vérifier"
+     ],
+     [
+      19.0,
+      "Préparer, agir, vérifier"
+     ],
+     [
+      59.2,
+      "Les actions du quotidien"
+     ],
+     [
+      102.0,
+      "Avant chaque clic, des contrôles"
+     ],
+     [
+      138.1,
+      "Un clic refusé, en vrai"
+     ],
+     [
+      170.4,
+      "Lire le message"
+     ],
+     [
+      210.4,
+      "Les assertions à connaître"
+     ],
+     [
+      247.4,
+      "should ou expect ?"
+     ],
+     [
+      282.3,
+      "Le panier, premier test"
+     ],
+     [
+      324.3,
+      "Un calcul, et un produit épuisé"
+     ],
+     [
+      379.6,
+      "La preuve en image"
+     ],
+     [
+      405.7,
+      "Vérifier une liste entière"
+     ],
+     [
+      452.9,
+      "Preuve faible, preuve forte"
+     ],
+     [
+      490.2,
+      "Prouver un refus"
+     ],
+     [
+      521.6,
+      "Quand le navigateur bloque lui-même"
+     ],
+     [
+      568.2,
+      "Bien utiliser le temps"
+     ],
+     [
+      610.8,
+      "Que vaut ce test ?"
+     ],
+     [
+      664.6,
+      "À toi : le panier survit-il ?"
+     ],
+     [
+      685.5,
+      "Correction et résumé"
+     ]
+    ]
    },
    {
     "n": 6,
@@ -8112,8 +9429,85 @@
       "Correction et résumé"
      ]
     ],
-    "duree2": 0,
-    "chapitres2": []
+    "duree2": 738,
+    "chapitres2": [
+     [
+      0.0,
+      "Maîtriser le réseau"
+     ],
+     [
+      19.7,
+      "Ce qui se passe quand la page s'ouvre"
+     ],
+     [
+      67.3,
+      "cy.intercept"
+     ],
+     [
+      94.9,
+      "Usage 1 : observer et attendre"
+     ],
+     [
+      141.6,
+      "Contrôler ce que la page envoie"
+     ],
+     [
+      180.6,
+      "Usage 2 : répondre à la place du serveur"
+     ],
+     [
+      221.0,
+      "La panne, vue dans le journal"
+     ],
+     [
+      256.9,
+      "Qui reçoit quoi ?"
+     ],
+     [
+      287.3,
+      "Usage 3 : une liste inventée"
+     ],
+     [
+      321.8,
+      "Usage 4 : modifier la vraie réponse"
+     ],
+     [
+      360.9,
+      "Panne : la règle posée trop tard"
+     ],
+     [
+      406.2,
+      "Ma règle n'attrape rien : que vérifier ?"
+     ],
+     [
+      452.6,
+      "Couper le réseau, ou le ralentir"
+     ],
+     [
+      497.5,
+      "Voir le « Chargement… » sans pause"
+     ],
+     [
+      544.7,
+      "Le double clic : un défaut trouvé pour de vrai"
+     ],
+     [
+      588.8,
+      "Réel ou simulé ?"
+     ],
+     [
+      635.0,
+      "Où est l'erreur ?"
+     ],
+     [
+      688.2,
+      "À toi : le réseau est coupé"
+     ],
+     [
+      707.7,
+      "Correction et résumé"
+     ]
+    ]
    },
    {
     "n": 7,
@@ -8199,8 +9593,85 @@
       "Correction et résumé"
      ]
     ],
-    "duree2": 0,
-    "chapitres2": []
+    "duree2": 710,
+    "chapitres2": [
+     [
+      0.0,
+      "Données de test"
+     ],
+     [
+      21.7,
+      "De bonnes données de test"
+     ],
+     [
+      65.4,
+      "Une fixture"
+     ],
+     [
+      93.6,
+      "Le fichier et sa lecture"
+     ],
+     [
+      134.9,
+      "Un test par ligne de données"
+     ],
+     [
+      168.8,
+      "Quatre résultats distincts"
+     ],
+     [
+      198.9,
+      "Une fixture vieillit, surveille-la"
+     ],
+     [
+      240.7,
+      "import ou cy.fixture ?"
+     ],
+     [
+      277.0,
+      "Quatre façons de préparer"
+     ],
+     [
+      324.1,
+      "Préparer un panier sans cliquer"
+     ],
+     [
+      367.2,
+      "Faire travailler Node avec cy.task"
+     ],
+     [
+      413.7,
+      "Le trajet d'une tâche"
+     ],
+     [
+      455.3,
+      "Panne : une tâche qui ne répond pas"
+     ],
+     [
+      482.5,
+      "Où ranger une valeur ?"
+     ],
+     [
+      519.7,
+      "Lire un secret sans l'afficher"
+     ],
+     [
+      559.1,
+      "L'ancien Cypress.env est retiré"
+     ],
+     [
+      591.6,
+      "Le bon outil pour la bonne donnée"
+     ],
+     [
+      641.0,
+      "À toi : trois paniers, une boucle"
+     ],
+     [
+      671.0,
+      "Correction et résumé"
+     ]
+    ]
    },
    {
     "n": 8,
@@ -8286,8 +9757,85 @@
       "Correction et résumé"
      ]
     ],
-    "duree2": 0,
-    "chapitres2": []
+    "duree2": 759,
+    "chapitres2": [
+     [
+      0.0,
+      "Se connecter une seule fois"
+     ],
+     [
+      23.2,
+      "L'isolation des tests"
+     ],
+     [
+      57.8,
+      "Comment un site te reconnaît"
+     ],
+     [
+      96.8,
+      "cy.session"
+     ],
+     [
+      129.9,
+      "Une commande de connexion rapide"
+     ],
+     [
+      183.2,
+      "L'utiliser dans les tests"
+     ],
+     [
+      232.5,
+      "Première fois : session créée"
+     ],
+     [
+      268.2,
+      "Deuxième fois : session restaurée"
+     ],
+     [
+      302.7,
+      "Créer, restaurer ou recommencer"
+     ],
+     [
+      344.3,
+      "Le piège de l'identifiant incomplet"
+     ],
+     [
+      396.9,
+      "Régler la session dans une grande suite"
+     ],
+     [
+      438.9,
+      "Formulaire ou API ?"
+     ],
+     [
+      476.3,
+      "Cas d'école : une matrice de droits"
+     ],
+     [
+      520.7,
+      "L'origine"
+     ],
+     [
+      552.7,
+      "Le mur, en vrai"
+     ],
+     [
+      590.9,
+      "Franchir le mur avec cy.origin"
+     ],
+     [
+      633.4,
+      "Une session étrange"
+     ],
+     [
+      689.9,
+      "À toi : protéger une page"
+     ],
+     [
+      713.4,
+      "Correction et résumé"
+     ]
+    ]
    },
    {
     "n": 9,
@@ -8373,8 +9921,85 @@
       "Correction et résumé"
      ]
     ],
-    "duree2": 0,
-    "chapitres2": []
+    "duree2": 727,
+    "chapitres2": [
+     [
+      0.0,
+      "Organiser son projet"
+     ],
+     [
+      21.7,
+      "Avant et après"
+     ],
+     [
+      58.6,
+      "Qui appelle qui ?"
+     ],
+     [
+      103.3,
+      "La commande personnalisée"
+     ],
+     [
+      132.0,
+      "Écrire une commande"
+     ],
+     [
+      175.1,
+      "Aider l'éditeur, donc aider l'équipe"
+     ],
+     [
+      212.3,
+      "add ou addQuery ?"
+     ],
+     [
+      248.6,
+      "L'objet de page"
+     ],
+     [
+      278.5,
+      "Deux objets de page"
+     ],
+     [
+      321.6,
+      "Le parcours complet devient lisible"
+     ],
+     [
+      362.3,
+      "L'exécution réelle"
+     ],
+     [
+      384.0,
+      "Étude de cas : un bouton est renommé"
+     ],
+     [
+      429.5,
+      "Commande, objet de page ou fonction ?"
+     ],
+     [
+      470.8,
+      "Corriger un mauvais objet de page"
+     ],
+     [
+      523.2,
+      "Découper les fichiers de test"
+     ],
+     [
+      557.8,
+      "Les règles d'une équipe qui dure"
+     ],
+     [
+      615.7,
+      "Où mettre cette vérification ?"
+     ],
+     [
+      666.8,
+      "À toi : améliorer l'objet panier"
+     ],
+     [
+      689.7,
+      "Correction et résumé"
+     ]
+    ]
    },
    {
     "n": 10,
@@ -8460,8 +10085,85 @@
       "Correction et résumé"
      ]
     ],
-    "duree2": 0,
-    "chapitres2": []
+    "duree2": 743,
+    "chapitres2": [
+     [
+      0.0,
+      "API et composants"
+     ],
+     [
+      21.9,
+      "Trois angles de vue"
+     ],
+     [
+      66.5,
+      "cy.request"
+     ],
+     [
+      97.3,
+      "Lire une liste de produits"
+     ],
+     [
+      135.4,
+      "L'exécution réelle des tests d'API"
+     ],
+     [
+      164.1,
+      "Tester un refus"
+     ],
+     [
+      208.8,
+      "Sans l'option : un échec très bavard"
+     ],
+     [
+      246.8,
+      "Que vérifier dans une réponse ?"
+     ],
+     [
+      286.0,
+      "Contrôler la forme de tous les éléments"
+     ],
+     [
+      327.8,
+      "Envoyer n'importe quoi, exprès"
+     ],
+     [
+      366.1,
+      "API d'abord, écran ensuite"
+     ],
+     [
+      405.9,
+      "Le test de composant"
+     ],
+     [
+      444.6,
+      "Afficher un composant, puis cliquer"
+     ],
+     [
+      494.0,
+      "Régler le projet pour les composants"
+     ],
+     [
+      533.1,
+      "Les états d'un composant à tester"
+     ],
+     [
+      576.1,
+      "Composant ou parcours complet ?"
+     ],
+     [
+      615.7,
+      "Le bon niveau"
+     ],
+     [
+      672.4,
+      "À toi : l'API et la session"
+     ],
+     [
+      700.5,
+      "Correction et résumé"
+     ]
+    ]
    },
    {
     "n": 11,
@@ -8547,8 +10249,85 @@
       "Correction et résumé"
      ]
     ],
-    "duree2": 0,
-    "chapitres2": []
+    "duree2": 743,
+    "chapitres2": [
+     [
+      0.0,
+      "Déboguer et stabiliser"
+     ],
+     [
+      23.2,
+      "Du rouge à la décision"
+     ],
+     [
+      66.1,
+      "Un échec provoqué"
+     ],
+     [
+      95.9,
+      "Le message, ligne par ligne"
+     ],
+     [
+      138.0,
+      "La capture de l'échec"
+     ],
+     [
+      185.4,
+      "Traduire les messages"
+     ],
+     [
+      227.5,
+      "Les outils pour enquêter"
+     ],
+     [
+      274.8,
+      "Le test instable"
+     ],
+     [
+      307.3,
+      "Fabriquons un test instable"
+     ],
+     [
+      345.9,
+      "Le verdict : 1 sur 10"
+     ],
+     [
+      380.5,
+      "Les relances cachent le problème"
+     ],
+     [
+      421.2,
+      "Combien de fois paraît-il vert ?"
+     ],
+     [
+      461.3,
+      "La vraie guérison"
+     ],
+     [
+      497.1,
+      "Les causes habituelles"
+     ],
+     [
+      540.2,
+      "Figer la date avec cy.clock"
+     ],
+     [
+      582.3,
+      "Mener l'enquête"
+     ],
+     [
+      619.9,
+      "La première réaction"
+     ],
+     [
+      674.9,
+      "À toi : trouve les trois défauts"
+     ],
+     [
+      699.9,
+      "Correction et résumé"
+     ]
+    ]
    },
    {
     "n": 12,
@@ -8630,8 +10409,81 @@
       "Le cours en cinq idées"
      ]
     ],
-    "duree2": 0,
-    "chapitres2": []
+    "duree2": 763,
+    "chapitres2": [
+     [
+      0.0,
+      "Intégration continue et rapports"
+     ],
+     [
+      19.5,
+      "L'intégration continue"
+     ],
+     [
+      56.7,
+      "La chaîne complète"
+     ],
+     [
+      98.2,
+      "npm ci, l'installation stricte"
+     ],
+     [
+      144.8,
+      "GitHub Actions : préparer"
+     ],
+     [
+      194.9,
+      "GitHub Actions : tester et publier"
+     ],
+     [
+      239.1,
+      "Le même travail dans GitLab CI"
+     ],
+     [
+      288.2,
+      "Le code de sortie"
+     ],
+     [
+      328.3,
+      "Un rapport que l'on a envie de lire"
+     ],
+     [
+      376.0,
+      "Le même rapport, quand ça casse"
+     ],
+     [
+      413.4,
+      "JUnit : le rapport des machines"
+     ],
+     [
+      460.1,
+      "Aller plus vite : deux options"
+     ],
+     [
+      506.8,
+      "Répartir sur quatre machines"
+     ],
+     [
+      534.1,
+      "Un quart de la suite, en vrai"
+     ],
+     [
+      569.6,
+      "Que lancer, et quand ?"
+     ],
+     [
+      613.8,
+      "Le rapport a disparu"
+     ],
+     [
+      669.5,
+      "Projet final : ta propre suite"
+     ],
+     [
+      711.5,
+      "Le cours en cinq idées"
+     ]
+    ]
    }
   ]
  }
