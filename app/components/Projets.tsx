@@ -89,7 +89,7 @@ export function PageApp({ slug }: { slug: string }) {
   const a = APPS[k];
   const [vue, setVue] = useState<number | null>(null);
   const [v, setV] = useVersion();
-  const fichier = `/media/apps/${slug}${v === 2 ? '-v2' : ''}`;
+  const fichier = `/media/apps/${slug}${v === 2 ? '-v3' : ''}`;
   const boite = useRef<HTMLDialogElement>(null);
   const toutes = a.shots;
   const larges = toutes.filter((s) => !s.mobile);

@@ -20,7 +20,7 @@ export function Salle({ cle }: { cle: string }) {
   const base = `/media/cours/${cle}`;
   const [v, setV] = useVersion();
   const pose = v === 2 && m.duree2 > 0;
-  const fichier = `${base}/${pose ? 'v2/' : ''}${m.slug}`;
+  const fichier = `${base}/${pose ? 'v3/' : ''}${m.slug}`;
   const total = c.modules.reduce((s, x) => s + (v === 2 && x.duree2 > 0 ? x.duree2 : x.duree), 0);
   const chapitres = pose ? m.chapitres2 : m.chapitres;
 
