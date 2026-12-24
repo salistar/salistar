@@ -2,10 +2,8 @@
  * Sert les vidéos, sous-titres, PDF et ZIP depuis MEDIA_DIR (dossier du serveur monté en
  * lecture seule), avec les requêtes partielles dont les lecteurs vidéo ont besoin.
  */
-import { createReadStream } from 'node:fs';
-import { stat } from 'node:fs/promises';
+import { open, stat } from 'node:fs/promises';
 import path from 'node:path';
-import { Readable } from 'node:stream';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -40,8 +38,24 @@ async function servir(req: Request, { params }: { params: Promise<{ chemin: stri
   }
   h.set('Content-Length', String(fin - debut + 1));
   if (req.method === 'HEAD') return new Response(null, { status: statut, headers: h });
-  const flux = createReadStream(fichier, { start: debut, end: fin });
-  req.signal.addEventListener('abort', () => flux.destroy());
-  return new Response(Readable.toWeb(flux) as ReadableStream, { status: statut, headers: h });
+  // Lecture à la demande : si le visiteur quitte la vidéo, `cancel` ferme le fichier et plus
+  // rien n'est écrit (Readable.toWeb levait « Controller is already closed » dans ce cas).
+  const f = await open(fichier, 'r');
+  let position = debut;
+  const flux = new ReadableStream<Uint8Array>({
+    async pull(c) {
+      try {
+        const { bytesRead, buffer } = await f.read(Buffer.allocUnsafe(Math.min(262144, fin - position + 1)), 0, null, position);
+        position += bytesRead;
+        if (bytesRead) c.enqueue(buffer.subarray(0, bytesRead));
+        if (!bytesRead || position > fin) { await f.close(); c.close(); }
+      } catch (e) {
+        await f.close().catch(() => {});
+        try { c.error(e); } catch { /* flux déjà fermé par le visiteur */ }
+      }
+    },
+    async cancel() { await f.close().catch(() => {}); },
+  }, { highWaterMark: 1 });
+  return new Response(flux, { status: statut, headers: h });
 }
 export { servir as GET, servir as HEAD };
