@@ -2925,7 +2925,7 @@
    "Enquêter sur un échec avec une capture, un rapport Maven ou Allure, et corriger un test instable",
    "Lancer les tests en parallèle et en intégration continue, et comparer Selenium à Playwright avec des arguments"
   ],
-  "duree": 0,
+  "duree": 7110,
   "tp": 4,
   "pages": 21,
   "modules": [
@@ -2934,96 +2934,948 @@
     "slug": "01-architecture-webdriver",
     "titre": "Comprendre Selenium et WebDriver",
     "objectif": "Savoir expliquer le chemin d'une commande, du code Java jusqu'au navigateur, et trouver le maillon en cause quand ça casse.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 638,
+    "chapitres": [
+     [
+      0.0,
+      "Comprendre Selenium et WebDriver"
+     ],
+     [
+      18.2,
+      "Ton formateur"
+     ],
+     [
+      47.8,
+      "Ce que tu vas construire"
+     ],
+     [
+      98.9,
+      "Selenium en une phrase"
+     ],
+     [
+      131.7,
+      "La famille Selenium"
+     ],
+     [
+      173.0,
+      "Ce qu'il fait, ce qu'il ne fait pas"
+     ],
+     [
+      207.9,
+      "Le chemin d'une commande"
+     ],
+     [
+      252.0,
+      "Le pilote"
+     ],
+     [
+      280.7,
+      "Parler au pilote sans Selenium"
+     ],
+     [
+      325.2,
+      "La session"
+     ],
+     [
+      351.5,
+      "Un clic, vu de près"
+     ],
+     [
+      387.4,
+      "Trois conséquences à retenir"
+     ],
+     [
+      426.8,
+      "BiDi : le navigateur peut prévenir"
+     ],
+     [
+      464.3,
+      "Quel maillon est en cause ?"
+     ],
+     [
+      507.0,
+      "À toi de jouer"
+     ],
+     [
+      548.6,
+      "Remets la chaîne dans l'ordre"
+     ],
+     [
+      572.3,
+      "La correction"
+     ],
+     [
+      602.3,
+      "Résumé du module 1"
+     ]
+    ]
    },
    {
     "n": 2,
     "slug": "02-installation-selenium-manager",
     "titre": "Installer Java, Maven et laisser faire Selenium Manager",
     "objectif": "Préparer un poste Windows complet, vérifier chaque étape et comprendre comment le pilote est choisi.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 599,
+    "chapitres": [
+     [
+      0.0,
+      "Installer, vérifier, comprendre"
+     ],
+     [
+      16.9,
+      "Ce qu'on installe"
+     ],
+     [
+      59.0,
+      "Vérifier Java et Chrome"
+     ],
+     [
+      95.1,
+      "Installer Maven sans rien casser"
+     ],
+     [
+      145.5,
+      "Maven répond"
+     ],
+     [
+      181.0,
+      "Ce que contient le projet"
+     ],
+     [
+      220.7,
+      "Déclarer Selenium et JUnit"
+     ],
+     [
+      259.0,
+      "Selenium Manager"
+     ],
+     [
+      288.7,
+      "Comment le pilote est choisi"
+     ],
+     [
+      326.1,
+      "Voir ses décisions"
+     ],
+     [
+      363.4,
+      "Les réglages utiles en entreprise"
+     ],
+     [
+      403.9,
+      "Démarrer la boutique"
+     ],
+     [
+      435.4,
+      "Les pannes d'installation"
+     ],
+     [
+      478.7,
+      "Le vieux pilote"
+     ],
+     [
+      527.8,
+      "Contrôle ton poste"
+     ],
+     [
+      559.1,
+      "Résumé du module 2"
+     ]
+    ]
    },
    {
     "n": 3,
     "slug": "03-premier-test",
     "titre": "Écrire et lire son premier test",
     "objectif": "Écrire un premier test complet, le lancer, lire un résultat vert puis un résultat rouge sans paniquer.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 579,
+    "chapitres": [
+     [
+      0.0,
+      "Ton premier test"
+     ],
+     [
+      17.3,
+      "La page à tester"
+     ],
+     [
+      51.4,
+      "La forme d'un bon test"
+     ],
+     [
+      83.7,
+      "La classe de test"
+     ],
+     [
+      124.8,
+      "Le contenu du test"
+     ],
+     [
+      172.0,
+      "close ou quit ?"
+     ],
+     [
+      194.3,
+      "L'assertion"
+     ],
+     [
+      220.6,
+      "Lancer le test"
+     ],
+     [
+      265.6,
+      "Agir sur la page"
+     ],
+     [
+      305.1,
+      "Les cinq gestes de base"
+     ],
+     [
+      340.5,
+      "Le même test, en rouge"
+     ],
+     [
+      374.7,
+      "Failure ou Error ?"
+     ],
+     [
+      406.9,
+      "Lire un échec de bas en haut"
+     ],
+     [
+      445.4,
+      "Le test toujours vert"
+     ],
+     [
+      488.1,
+      "Vérifie le menu"
+     ],
+     [
+      514.5,
+      "La correction"
+     ],
+     [
+      544.6,
+      "Résumé du module 3"
+     ]
+    ]
    },
    {
     "n": 4,
     "slug": "04-selecteurs",
     "titre": "Trouver les éléments : des sélecteurs qui durent",
     "objectif": "Choisir un localisateur stable, écrire du CSS et du XPath utiles, et réparer un sélecteur fragile.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 586,
+    "chapitres": [
+     [
+      0.0,
+      "Des sélecteurs qui durent"
+     ],
+     [
+      16.5,
+      "Le localisateur"
+     ],
+     [
+      40.3,
+      "Le HTML de la boutique"
+     ],
+     [
+      76.4,
+      "Du plus stable au plus fragile"
+     ],
+     [
+      117.2,
+      "Choisir en trois questions"
+     ],
+     [
+      152.0,
+      "Le CSS utile en une page"
+     ],
+     [
+      191.1,
+      "Ces sélecteurs, vérifiés"
+     ],
+     [
+      220.2,
+      "Deux messages à reconnaître"
+     ],
+     [
+      256.1,
+      "Essayer un sélecteur sans lancer Java"
+     ],
+     [
+      290.9,
+      "XPath : quand le CSS ne suffit plus"
+     ],
+     [
+      332.6,
+      "Se déplacer avec XPath"
+     ],
+     [
+      365.1,
+      "Le point qui change tout"
+     ],
+     [
+      396.4,
+      "CSS ou XPath ?"
+     ],
+     [
+      426.6,
+      "Le relatif, en dernier recours"
+     ],
+     [
+      457.9,
+      "Le meilleur sélecteur"
+     ],
+     [
+      499.2,
+      "Répare ce sélecteur"
+     ],
+     [
+      522.3,
+      "La correction"
+     ],
+     [
+      554.3,
+      "Résumé du module 4"
+     ]
+    ]
    },
    {
     "n": 5,
     "slug": "05-attentes",
     "titre": "Attendre au bon moment, sans pause fixe",
     "objectif": "Remplacer chaque pause fixe par une attente sur un état, choisir la bonne condition et éviter les délais cachés.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 579,
+    "chapitres": [
+     [
+      0.0,
+      "Attendre au bon moment"
+     ],
+     [
+      18.6,
+      "Deux rythmes différents"
+     ],
+     [
+      55.7,
+      "La mauvaise solution"
+     ],
+     [
+      85.6,
+      "La preuve par dix"
+     ],
+     [
+      130.2,
+      "L'attente explicite"
+     ],
+     [
+      159.1,
+      "WebDriverWait en pratique"
+     ],
+     [
+      193.8,
+      "Ce que fait until"
+     ],
+     [
+      229.1,
+      "Choisir la bonne condition"
+     ],
+     [
+      269.1,
+      "Écrire sa propre condition"
+     ],
+     [
+      303.9,
+      "Vérifier une absence"
+     ],
+     [
+      336.2,
+      "Deux attentes à ne pas mélanger"
+     ],
+     [
+      368.6,
+      "Le mélange, mesuré"
+     ],
+     [
+      408.3,
+      "Un message d'échec qui aide"
+     ],
+     [
+      442.9,
+      "Quelle attente ?"
+     ],
+     [
+      488.9,
+      "Supprime les pauses"
+     ],
+     [
+      514.6,
+      "La correction"
+     ],
+     [
+      543.0,
+      "Résumé du module 5"
+     ]
+    ]
    },
    {
     "n": 6,
     "slug": "06-interactions-avancees",
     "titre": "Listes, alertes, cadres, onglets et fichiers",
     "objectif": "Traiter les cas particuliers de l'interface et reconnaître les erreurs qu'ils provoquent.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 591,
+    "chapitres": [
+     [
+      0.0,
+      "Les cas particuliers de l'interface"
+     ],
+     [
+      19.4,
+      "La page d'atelier"
+     ],
+     [
+      52.3,
+      "La liste déroulante"
+     ],
+     [
+      90.2,
+      "La boîte de dialogue"
+     ],
+     [
+      127.4,
+      "Une vraie panne : l'alerte disparue"
+     ],
+     [
+      167.3,
+      "Selenium regarde un seul endroit"
+     ],
+     [
+      199.6,
+      "Le cadre, ou iframe"
+     ],
+     [
+      229.5,
+      "Le nouvel onglet"
+     ],
+     [
+      264.4,
+      "Shadow DOM et survol"
+     ],
+     [
+      303.4,
+      "Envoyer et recevoir un fichier"
+     ],
+     [
+      337.7,
+      "Le voile qui prend le clic"
+     ],
+     [
+      370.9,
+      "Les messages d'erreur, pour de vrai"
+     ],
+     [
+      407.6,
+      "La vie d'une référence"
+     ],
+     [
+      432.2,
+      "Chercher au dernier moment"
+     ],
+     [
+      455.1,
+      "Du message au remède"
+     ],
+     [
+      486.8,
+      "Le champ invisible pour Selenium"
+     ],
+     [
+      529.2,
+      "Un parcours complet dans l'atelier"
+     ],
+     [
+      553.5,
+      "Résumé du module 6"
+     ]
+    ]
    },
    {
     "n": 7,
     "slug": "07-page-object",
     "titre": "Ranger son code avec le Page Object",
     "objectif": "Séparer l'histoire du test et les détails de la page, pour corriger à un seul endroit quand l'écran change.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 576,
+    "chapitres": [
+     [
+      0.0,
+      "Le Page Object"
+     ],
+     [
+      17.8,
+      "Le problème : tout est mélangé"
+     ],
+     [
+      50.8,
+      "Le Page Object"
+     ],
+     [
+      74.0,
+      "Qui parle à qui"
+     ],
+     [
+      106.8,
+      "La base commune"
+     ],
+     [
+      138.1,
+      "La page des produits"
+     ],
+     [
+      175.5,
+      "Le test, après rangement"
+     ],
+     [
+      208.9,
+      "Quatre règles du panier, quatre tests"
+     ],
+     [
+      240.1,
+      "Ce qui va où"
+     ],
+     [
+      269.2,
+      "Quatre règles de conception"
+     ],
+     [
+      309.0,
+      "Un composant pour chaque ligne"
+     ],
+     [
+      340.5,
+      "L'écran change, qu'est-ce qui casse ?"
+     ],
+     [
+      374.3,
+      "Le même cas, en vrai"
+     ],
+     [
+      409.1,
+      "Les pièges du Page Object"
+     ],
+     [
+      448.3,
+      "Où mettre cette ligne ?"
+     ],
+     [
+      490.3,
+      "Écris la page de connexion"
+     ],
+     [
+      516.0,
+      "La correction"
+     ],
+     [
+      543.5,
+      "Résumé du module 7"
+     ]
+    ]
    },
    {
     "n": 8,
     "slug": "08-donnees-de-test",
     "titre": "Maîtriser ses données de test",
     "objectif": "Lancer un même test avec plusieurs données, isoler chaque test et préparer un état sans passer par l'écran.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 579,
+    "chapitres": [
+     [
+      0.0,
+      "Les données de test"
+     ],
+     [
+      16.0,
+      "Un fichier de données"
+     ],
+     [
+      50.8,
+      "Le test paramétré"
+     ],
+     [
+      91.6,
+      "Trois lignes, trois tests"
+     ],
+     [
+      118.6,
+      "D'où viennent les données ?"
+     ],
+     [
+      150.2,
+      "Choisir les valeurs utiles"
+     ],
+     [
+      185.0,
+      "L'isolation : chacun son navigateur"
+     ],
+     [
+      227.1,
+      "L'extension qui fournit le navigateur"
+     ],
+     [
+      263.5,
+      "Préparer : par l'écran ou en direct"
+     ],
+     [
+      301.3,
+      "Remplir le panier sans l'écran"
+     ],
+     [
+      337.0,
+      "Des données uniques et sans danger"
+     ],
+     [
+      380.7,
+      "Simuler une panne du serveur"
+     ],
+     [
+      414.7,
+      "La page pendant la panne"
+     ],
+     [
+      448.5,
+      "Le test qui dépend du voisin"
+     ],
+     [
+      493.6,
+      "Un tableau de données"
+     ],
+     [
+      516.5,
+      "La correction"
+     ],
+     [
+      545.5,
+      "Résumé du module 8"
+     ]
+    ]
    },
    {
     "n": 9,
     "slug": "09-rapports-et-captures",
     "titre": "Des échecs qui s'expliquent : captures et rapports",
     "objectif": "Enregistrer une preuve à chaque échec, mener une enquête sur un cas réel et publier un rapport lisible.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 585,
+    "chapitres": [
+     [
+      0.0,
+      "Des échecs qui s'expliquent"
+     ],
+     [
+      18.6,
+      "Ce qu'il faut garder à chaque échec"
+     ],
+     [
+      57.8,
+      "Prendre les preuves"
+     ],
+     [
+      94.1,
+      "L'ordre est essentiel"
+     ],
+     [
+      127.3,
+      "L'affaire du total faux"
+     ],
+     [
+      165.2,
+      "La pièce à conviction"
+     ],
+     [
+      196.2,
+      "La méthode d'enquête"
+     ],
+     [
+      232.1,
+      "La pile d'appels, sans paniquer"
+     ],
+     [
+      264.1,
+      "Écouter les erreurs JavaScript"
+     ],
+     [
+      300.6,
+      "Fabriquer un rapport simple"
+     ],
+     [
+      330.8,
+      "Le rapport de Maven"
+     ],
+     [
+      360.1,
+      "Le rapport Allure"
+     ],
+     [
+      396.0,
+      "Tout au même endroit"
+     ],
+     [
+      427.3,
+      "Quel rapport pour quel besoin ?"
+     ],
+     [
+      453.7,
+      "Une seule capture pour dix échecs"
+     ],
+     [
+      499.9,
+      "Test ou site ?"
+     ],
+     [
+      523.5,
+      "La correction"
+     ],
+     [
+      553.6,
+      "Résumé du module 9"
+     ]
+    ]
    },
    {
     "n": 10,
     "slug": "10-grid-et-navigateurs",
     "titre": "Plusieurs navigateurs, en parallèle, puis avec la Grid",
     "objectif": "Lancer les mêmes tests sur un autre navigateur, les exécuter en parallèle sans mélange et comprendre Selenium Grid.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 615,
+    "chapitres": [
+     [
+      0.0,
+      "Plus vite, et partout"
+     ],
+     [
+      19.4,
+      "Quels navigateurs tester ?"
+     ],
+     [
+      54.1,
+      "Une seule fabrique de navigateurs"
+     ],
+     [
+      90.6,
+      "Les mêmes tests dans Edge"
+     ],
+     [
+      119.9,
+      "Allumer le parallélisme"
+     ],
+     [
+      152.8,
+      "Cinquante et une secondes, puis dix-neuf"
+     ],
+     [
+      185.2,
+      "L'erreur qui casse tout"
+     ],
+     [
+      216.4,
+      "Un écran à 258 euros"
+     ],
+     [
+      251.6,
+      "ThreadLocal, le casier personnel"
+     ],
+     [
+      284.9,
+      "Avant de paralléliser"
+     ],
+     [
+      315.7,
+      "Selenium Grid"
+     ],
+     [
+      342.6,
+      "Le trajet dans la Grid"
+     ],
+     [
+      376.0,
+      "Démarrer et utiliser une Grid"
+     ],
+     [
+      415.9,
+      "La Grid avec Docker"
+     ],
+     [
+      455.1,
+      "Une machine ou une Grid ?"
+     ],
+     [
+      485.9,
+      "Le test qui oublie de fermer"
+     ],
+     [
+      529.1,
+      "Combien de navigateurs ?"
+     ],
+     [
+      552.0,
+      "La correction"
+     ],
+     [
+      582.5,
+      "Résumé du module 10"
+     ]
+    ]
    },
    {
     "n": 11,
     "slug": "11-instabilite-et-debogage",
     "titre": "Traquer les tests instables et déboguer",
     "objectif": "Prouver qu'un test est instable, trouver sa cause avec méthode et utiliser le débogueur pas à pas.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 580,
+    "chapitres": [
+     [
+      0.0,
+      "Tests instables et débogage"
+     ],
+     [
+      18.0,
+      "Le test instable"
+     ],
+     [
+      48.5,
+      "Relancer pour prouver"
+     ],
+     [
+      86.8,
+      "La relance automatique"
+     ],
+     [
+      119.1,
+      "Les familles de causes"
+     ],
+     [
+      153.7,
+      "L'indice qui trahit la cause"
+     ],
+     [
+      189.0,
+      "La méthode en cinq étapes"
+     ],
+     [
+      225.6,
+      "Symptôme ou cause ?"
+     ],
+     [
+      258.4,
+      "Répéter un test facilement"
+     ],
+     [
+      297.2,
+      "Déboguer pas à pas dans VS Code"
+     ],
+     [
+      341.4,
+      "Brancher un débogueur sur Maven"
+     ],
+     [
+      368.3,
+      "Les pièges du débogage"
+     ],
+     [
+      411.1,
+      "Étude de cas : l'adresse de Rabat"
+     ],
+     [
+      442.0,
+      "Ce qui s'est passé"
+     ],
+     [
+      473.9,
+      "La fausse bonne solution"
+     ],
+     [
+      518.8,
+      "Mène l'enquête"
+     ],
+     [
+      546.1,
+      "Résumé du module 11"
+     ]
+    ]
    },
    {
     "n": 12,
     "slug": "12-ci-et-suite",
     "titre": "Des tests en continu, et la suite de ton parcours",
     "objectif": "Lancer les tests à chaque changement sur un serveur, choisir quoi lancer et quand, puis comparer Selenium et Playwright sans parti pris.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 603,
+    "chapitres": [
+     [
+      0.0,
+      "En continu, et après ?"
+     ],
+     [
+      19.2,
+      "L'intégration continue"
+     ],
+     [
+      49.8,
+      "Le trajet d'un changement"
+     ],
+     [
+      84.2,
+      "Le fichier GitHub Actions, première partie"
+     ],
+     [
+      120.6,
+      "Le fichier GitHub Actions, deuxième partie"
+     ],
+     [
+      155.6,
+      "Quoi lancer, et quand ?"
+     ],
+     [
+      186.1,
+      "Vert chez moi, rouge en CI"
+     ],
+     [
+      224.2,
+      "Le site ne répond pas"
+     ],
+     [
+      265.0,
+      "Des secrets qui restent secrets"
+     ],
+     [
+      302.1,
+      "La pyramide des tests"
+     ],
+     [
+      338.9,
+      "Selenium et Playwright, sans parti pris"
+     ],
+     [
+      377.6,
+      "Les mêmes gestes, deux outils"
+     ],
+     [
+      413.1,
+      "Rester ou migrer ?"
+     ],
+     [
+      443.9,
+      "Une migration sans tout arrêter"
+     ],
+     [
+      477.9,
+      "La direction est pressée"
+     ],
+     [
+      522.1,
+      "Ton projet de fin de cours"
+     ],
+     [
+      557.9,
+      "Ce que tu sais faire maintenant"
+     ]
+    ]
    }
   ]
  },
@@ -3047,7 +3899,7 @@
    "Trouver la cause d'un échec avec le rapport, le journal et les captures",
    "Lancer les tests par tags, en parallèle et dans une chaîne d'intégration continue"
   ],
-  "duree": 0,
+  "duree": 7267,
   "tp": 3,
   "pages": 19,
   "modules": [
@@ -3056,96 +3908,1048 @@
     "slug": "01-principes-et-mots-cles",
     "titre": "Principes et mots-clés",
     "objectif": "Comprendre ce que fait Robot Framework, ce qu'est un mot-clé, et quand choisir cet outil.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 604,
+    "chapitres": [
+     [
+      0.0,
+      "Robot Framework : principes et mots-clés"
+     ],
+     [
+      19.2,
+      "Ton formateur"
+     ],
+     [
+      46.2,
+      "Ce que tu sauras faire à la fin du module"
+     ],
+     [
+      84.5,
+      "L'outil en une phrase"
+     ],
+     [
+      110.5,
+      "Un test, lu à voix haute"
+     ],
+     [
+      153.6,
+      "L'idée centrale"
+     ],
+     [
+      179.5,
+      "Un mot-clé en cache d'autres"
+     ],
+     [
+      219.5,
+      "D'où viennent les mots-clés ?"
+     ],
+     [
+      270.0,
+      "Les couches d'un projet"
+     ],
+     [
+      312.4,
+      "Ce qui se passe quand tu lances un test"
+     ],
+     [
+      351.3,
+      "Test brut ou test métier ?"
+     ],
+     [
+      387.7,
+      "Robot Framework ou un autre outil ?"
+     ],
+     [
+      434.5,
+      "L'application que nous allons tester"
+     ],
+     [
+      469.0,
+      "À toi : quel outil, et pourquoi ?"
+     ],
+     [
+      492.2,
+      "La correction"
+     ],
+     [
+      528.6,
+      "Vérifie que tu as compris"
+     ],
+     [
+      570.5,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 2,
     "slug": "02-installation",
     "titre": "Installer Robot Framework",
     "objectif": "Installer un environnement propre et isolé, démarrer le site d'entraînement et réparer les pannes courantes.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 632,
+    "chapitres": [
+     [
+      0.0,
+      "Installer Robot Framework"
+     ],
+     [
+      17.7,
+      "Le plan du module"
+     ],
+     [
+      56.3,
+      "Qui parle à qui ?"
+     ],
+     [
+      90.9,
+      "Les versions du cours"
+     ],
+     [
+      134.4,
+      "Vérifier les prérequis"
+     ],
+     [
+      175.6,
+      "L'environnement virtuel"
+     ],
+     [
+      200.9,
+      "Créer l'environnement et installer"
+     ],
+     [
+      251.7,
+      "Vérifier l'installation"
+     ],
+     [
+      288.8,
+      "Démarrer le site d'entraînement"
+     ],
+     [
+      316.6,
+      "Voici la page de connexion"
+     ],
+     [
+      336.1,
+      "Le contenu du projet"
+     ],
+     [
+      371.0,
+      "Ton éditeur : VS Code et RobotCode"
+     ],
+     [
+      404.2,
+      "Panne 1 : le mauvais Python"
+     ],
+     [
+      435.8,
+      "Panne 2 : activation refusée"
+     ],
+     [
+      465.2,
+      "Panne 3 : le port est occupé"
+     ],
+     [
+      500.2,
+      "Diagnostiquer dans l'ordre"
+     ],
+     [
+      539.6,
+      "Où est le problème ?"
+     ],
+     [
+      579.4,
+      "À toi de jouer"
+     ],
+     [
+      603.6,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 3,
     "slug": "03-premier-test",
     "titre": "Ton premier test",
     "objectif": "Écrire un premier test, le lancer, le voir échouer pour de bonnes raisons, puis ouvrir un vrai navigateur.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 599,
+    "chapitres": [
+     [
+      0.0,
+      "Ton premier test"
+     ],
+     [
+      18.6,
+      "Un test sans navigateur"
+     ],
+     [
+      77.2,
+      "Les sections d'un fichier"
+     ],
+     [
+      107.4,
+      "Lancer le fichier"
+     ],
+     [
+      141.1,
+      "Le cœur d'un test"
+     ],
+     [
+      168.9,
+      "Le faire échouer exprès"
+     ],
+     [
+      209.7,
+      "Le cycle d'un test digne de confiance"
+     ],
+     [
+      235.6,
+      "L'erreur de tous les débutants"
+     ],
+     [
+      264.8,
+      "Deux espaces, ou plus"
+     ],
+     [
+      296.9,
+      "Le même outil, dans un navigateur"
+     ],
+     [
+      345.4,
+      "Vert dans Chrome, rouge sans le site"
+     ],
+     [
+      380.5,
+      "Le rapport, pour toute l'équipe"
+     ],
+     [
+      400.8,
+      "Le journal, pour chercher la cause"
+     ],
+     [
+      421.7,
+      "La forme d'un bon test"
+     ],
+     [
+      444.0,
+      "Trouver le bon mot-clé"
+     ],
+     [
+      481.6,
+      "Trouve les quatre défauts"
+     ],
+     [
+      500.5,
+      "La version corrigée"
+     ],
+     [
+      529.6,
+      "Un test toujours vert"
+     ],
+     [
+      570.6,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 4,
     "slug": "04-syntaxe-et-variables",
     "titre": "Syntaxe, variables et types",
     "objectif": "Utiliser les variables, comprendre pourquoi cinq n'est pas toujours cinq, et choisir la bonne portée.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 611,
+    "chapitres": [
+     [
+      0.0,
+      "Syntaxe, variables et types"
+     ],
+     [
+      18.6,
+      "Pourquoi des variables ?"
+     ],
+     [
+      48.7,
+      "Les quatre écritures"
+     ],
+     [
+      92.7,
+      "Les trois formes, en vrai"
+     ],
+     [
+      123.8,
+      "Passer la liste, ou l'ouvrir ?"
+     ],
+     [
+      151.6,
+      "Les variables déjà fournies par Robot"
+     ],
+     [
+      188.5,
+      "L'énigme : cinq n'est pas cinq"
+     ],
+     [
+      228.7,
+      "Donner le bon type"
+     ],
+     [
+      268.2,
+      "Créer une variable avec VAR"
+     ],
+     [
+      309.9,
+      "Qui voit la variable ?"
+     ],
+     [
+      333.0,
+      "Les portées, de la plus petite à la plus grande"
+     ],
+     [
+      367.0,
+      "Réparer la variable perdue"
+     ],
+     [
+      400.0,
+      "Qui gagne en cas de doublon ?"
+     ],
+     [
+      434.6,
+      "Changer une valeur sans toucher au fichier"
+     ],
+     [
+      461.1,
+      "Quelle valeur sera utilisée ?"
+     ],
+     [
+      478.2,
+      "La correction"
+     ],
+     [
+      501.2,
+      "Cacher un secret"
+     ],
+     [
+      533.8,
+      "Le test qui dépend d'un autre"
+     ],
+     [
+      578.2,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 5,
     "slug": "05-mots-cles-et-ressources",
     "titre": "Tes mots-clés et tes ressources",
     "objectif": "Écrire des mots-clés clairs, leur passer des valeurs, et les partager entre plusieurs fichiers.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 598,
+    "chapitres": [
+     [
+      0.0,
+      "Tes mots-clés et tes ressources"
+     ],
+     [
+      18.2,
+      "Ce que tu vas apprendre"
+     ],
+     [
+      48.1,
+      "Un premier mot-clé"
+     ],
+     [
+      93.6,
+      "L'utiliser dans un test"
+     ],
+     [
+      121.5,
+      "Toutes les formes d'arguments"
+     ],
+     [
+      162.9,
+      "Une phrase avec des valeurs dedans"
+     ],
+     [
+      185.2,
+      "Une phrase stricte"
+     ],
+     [
+      218.1,
+      "Trois erreurs, trois messages"
+     ],
+     [
+      250.0,
+      "Le fichier partagé"
+     ],
+     [
+      271.2,
+      "La ressource de la page de connexion"
+     ],
+     [
+      308.8,
+      "L'organisation du projet"
+     ],
+     [
+      340.1,
+      "Préparer et nettoyer automatiquement"
+     ],
+     [
+      377.0,
+      "La documentation de tes propres fichiers"
+     ],
+     [
+      397.0,
+      "Deux mots-clés du même nom"
+     ],
+     [
+      429.3,
+      "Un bon nom, un mauvais nom"
+     ],
+     [
+      457.4,
+      "Quand créer un mot-clé ?"
+     ],
+     [
+      483.1,
+      "Neuf arguments, c'est trop"
+     ],
+     [
+      504.3,
+      "Une correction possible"
+     ],
+     [
+      532.1,
+      "Choisir la bonne réparation"
+     ],
+     [
+      570.2,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 6,
     "slug": "06-tests-web",
     "titre": "Tester une page web",
     "objectif": "Trouver les bons éléments, attendre au bon moment, et tester la connexion et le panier dans un vrai navigateur.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 610,
+    "chapitres": [
+     [
+      0.0,
+      "Tester une page web"
+     ],
+     [
+      18.5,
+      "Le trajet d'un clic"
+     ],
+     [
+      49.8,
+      "Désigner un élément, du meilleur au pire"
+     ],
+     [
+      92.5,
+      "Ouvrir la boutique une fois par fichier"
+     ],
+     [
+      130.4,
+      "Trois tests de connexion"
+     ],
+     [
+      157.0,
+      "Le résultat"
+     ],
+     [
+      182.9,
+      "Ce que voit l'utilisateur refusé"
+     ],
+     [
+      208.1,
+      "La bonne façon d'attendre"
+     ],
+     [
+      228.8,
+      "Ce que fait Wait Until"
+     ],
+     [
+      259.6,
+      "Quatre attentes à connaître"
+     ],
+     [
+      293.9,
+      "Avec et sans attente"
+     ],
+     [
+      326.1,
+      "Pause fixe ou attente d'un état ?"
+     ],
+     [
+      358.4,
+      "Rechercher et ajouter un produit"
+     ],
+     [
+      391.8,
+      "Le total du panier"
+     ],
+     [
+      417.4,
+      "Le panier vérifié par le test"
+     ],
+     [
+      433.9,
+      "Lire deux pannes web"
+     ],
+     [
+      462.7,
+      "SeleniumLibrary ou Browser Library ?"
+     ],
+     [
+      498.9,
+      "Le panier survit-il au rechargement ?"
+     ],
+     [
+      519.0,
+      "La correction"
+     ],
+     [
+      534.4,
+      "Le test échoue une fois sur vingt"
+     ],
+     [
+      571.4,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 7,
     "slug": "07-tests-api",
     "titre": "Tester une API",
     "objectif": "Appeler un service sans navigateur, vérifier le code, le contenu et l'effet, puis simuler une panne du serveur.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 583,
+    "chapitres": [
+     [
+      0.0,
+      "Tester une API"
+     ],
+     [
+      20.5,
+      "De quoi parle-t-on ?"
+     ],
+     [
+      47.4,
+      "Deux chemins vers le même serveur"
+     ],
+     [
+      76.0,
+      "Les codes que nous allons rencontrer"
+     ],
+     [
+      112.1,
+      "Le premier appel"
+     ],
+     [
+      155.9,
+      "Envoyer des données"
+     ],
+     [
+      187.4,
+      "Deux erreurs de forme"
+     ],
+     [
+      212.0,
+      "Cinq tests en un instant"
+     ],
+     [
+      243.1,
+      "Deux erreurs classiques"
+     ],
+     [
+      271.9,
+      "Que vérifier dans une réponse ?"
+     ],
+     [
+      303.6,
+      "Contrôler la forme de chaque produit"
+     ],
+     [
+      332.8,
+      "L'API et la page disent-elles la même chose ?"
+     ],
+     [
+      358.8,
+      "Les réglages d'un vrai projet"
+     ],
+     [
+      403.2,
+      "Simuler une panne sans casser le serveur"
+     ],
+     [
+      429.3,
+      "Le test de la panne"
+     ],
+     [
+      451.3,
+      "La page pendant la fausse panne"
+     ],
+     [
+      469.5,
+      "Quels cas pour créer un client ?"
+     ],
+     [
+      487.9,
+      "Une bonne réponse"
+     ],
+     [
+      520.6,
+      "Le refus qui fait échouer le test"
+     ],
+     [
+      560.0,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 8,
     "slug": "08-tests-pilotes-par-les-donnees",
     "titre": "Un test, beaucoup de données",
     "objectif": "Séparer le scénario et les valeurs, choisir les bonnes valeurs, et lire les cas dans un fichier.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 589,
+    "chapitres": [
+     [
+      0.0,
+      "Un test, beaucoup de données"
+     ],
+     [
+      20.3,
+      "Avant et après"
+     ],
+     [
+      55.7,
+      "Un scénario, plusieurs jeux de valeurs"
+     ],
+     [
+      77.5,
+      "Test Template, un test par ligne"
+     ],
+     [
+      112.5,
+      "Quatre lignes, quatre résultats"
+     ],
+     [
+      141.4,
+      "Choisir les bonnes valeurs"
+     ],
+     [
+      166.7,
+      "Trois zones, quatre valeurs utiles"
+     ],
+     [
+      198.0,
+      "Les limites dans un tableau"
+     ],
+     [
+      231.8,
+      "Test Template ou [Template] ?"
+     ],
+     [
+      258.4,
+      "Plusieurs recherches dans un seul test"
+     ],
+     [
+      287.9,
+      "Des données dans un fichier CSV"
+     ],
+     [
+      319.5,
+      "Lire le fichier et nourrir le modèle"
+     ],
+     [
+      347.3,
+      "Quand le fichier contient des erreurs"
+     ],
+     [
+      383.4,
+      "Où ranger les données ?"
+     ],
+     [
+      410.1,
+      "Une autre écriture : le style Gherkin"
+     ],
+     [
+      440.2,
+      "Les pièges des données"
+     ],
+     [
+      476.6,
+      "Les frais de livraison"
+     ],
+     [
+      497.6,
+      "La correction"
+     ],
+     [
+      523.1,
+      "Voir tous les échecs"
+     ],
+     [
+      562.4,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 9,
     "slug": "09-bibliotheque-python",
     "titre": "Écrire une bibliothèque Python",
     "objectif": "Transformer une fonction Python en mot-clé, convertir les types, produire des erreurs claires et tester sa bibliothèque.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 596,
+    "chapitres": [
+     [
+      0.0,
+      "Écrire une bibliothèque Python"
+     ],
+     [
+      19.9,
+      "Robot ou Python ?"
+     ],
+     [
+      56.3,
+      "Deux fonctions, deux mots-clés"
+     ],
+     [
+      99.9,
+      "Les appeler depuis un test"
+     ],
+     [
+      125.0,
+      "Les étiquettes de Python"
+     ],
+     [
+      149.9,
+      "Une bibliothèque de paiement"
+     ],
+     [
+      198.8,
+      "Le test se lit toujours comme une histoire"
+     ],
+     [
+      228.3,
+      "La conversion des types"
+     ],
+     [
+      260.8,
+      "Trois échecs, trois messages utiles"
+     ],
+     [
+      291.4,
+      "La bibliothèque introuvable"
+     ],
+     [
+      319.6,
+      "Combien de temps vit l'objet ?"
+     ],
+     [
+      349.9,
+      "Lire un fichier CSV en trois lignes"
+     ],
+     [
+      382.3,
+      "Utiliser le navigateur depuis Python"
+     ],
+     [
+      416.3,
+      "Voir ta bibliothèque avec les yeux de Robot"
+     ],
+     [
+      439.0,
+      "Tester la bibliothèque elle-même"
+     ],
+     [
+      475.1,
+      "Masquer un numéro de carte"
+     ],
+     [
+      493.2,
+      "La correction"
+     ],
+     [
+      522.5,
+      "Quelle est la vraie cause ?"
+     ],
+     [
+      560.5,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 10,
     "slug": "10-controle-et-erreurs",
     "titre": "Conditions, boucles et erreurs",
     "objectif": "Utiliser IF, FOR, WHILE et TRY à bon escient, et garantir le nettoyage même après un échec.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 604,
+    "chapitres": [
+     [
+      0.0,
+      "Conditions, boucles et erreurs"
+     ],
+     [
+      19.9,
+      "Le contenu du module"
+     ],
+     [
+      48.4,
+      "IF, choisir un chemin"
+     ],
+     [
+      88.4,
+      "FOR, répéter sur une liste"
+     ],
+     [
+      122.6,
+      "Les autres formes de FOR"
+     ],
+     [
+      155.3,
+      "Sauter un tour, ou s'arrêter"
+     ],
+     [
+      187.0,
+      "WHILE, attendre une fin de traitement"
+     ],
+     [
+      219.5,
+      "La même attente, en une ligne"
+     ],
+     [
+      250.7,
+      "Le chemin dans un bloc TRY"
+     ],
+     [
+      277.5,
+      "Une erreur tolérée, une erreur attendue"
+     ],
+     [
+      306.6,
+      "Trois comportements à connaître"
+     ],
+     [
+      342.9,
+      "Le test menteur"
+     ],
+     [
+      374.0,
+      "Répare ce test"
+     ],
+     [
+      390.4,
+      "La correction"
+     ],
+     [
+      418.1,
+      "Un test à embranchements, ou deux tests ?"
+     ],
+     [
+      449.7,
+      "Une limite de temps à chaque niveau"
+     ],
+     [
+      480.6,
+      "Préparer et nettoyer, dans quel ordre ?"
+     ],
+     [
+      510.7,
+      "La preuve"
+     ],
+     [
+      534.6,
+      "TRY ou pas TRY ?"
+     ],
+     [
+      577.8,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 11,
     "slug": "11-rapports-et-debogage",
     "titre": "Rapports et débogage",
     "objectif": "Lire un échec dans le bon ordre, trouver la vraie cause, et traiter les tests instables sans se mentir.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 625,
+    "chapitres": [
+     [
+      0.0,
+      "Rapports et débogage"
+     ],
+     [
+      19.4,
+      "Les fichiers produits"
+     ],
+     [
+      54.0,
+      "Un échec volontaire"
+     ],
+     [
+      90.8,
+      "Le rapport devient rouge"
+     ],
+     [
+      112.0,
+      "Le journal ouvre l'étape en échec"
+     ],
+     [
+      143.4,
+      "La capture tranche"
+     ],
+     [
+      168.2,
+      "Qui a tort ?"
+     ],
+     [
+      206.8,
+      "Ma méthode en cinq étapes"
+     ],
+     [
+      240.9,
+      "Aller plus loin : le niveau TRACE"
+     ],
+     [
+      274.8,
+      "Des aides pendant la recherche"
+     ],
+     [
+      312.3,
+      "Vérifier sans exécuter"
+     ],
+     [
+      345.8,
+      "L'ennemi de la confiance"
+     ],
+     [
+      366.0,
+      "Reconnaître la cause"
+     ],
+     [
+      403.3,
+      "Relancer les seuls échecs"
+     ],
+     [
+      435.4,
+      "Une relance honnête"
+     ],
+     [
+      455.1,
+      "La fusion garde la mémoire"
+     ],
+     [
+      479.9,
+      "Un listener pour repérer les tests lents"
+     ],
+     [
+      515.3,
+      "Trois diagnostics rapides"
+     ],
+     [
+      533.8,
+      "La correction"
+     ],
+     [
+      562.7,
+      "Le vert après relance"
+     ],
+     [
+      601.4,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 12,
     "slug": "12-tags-parallele-et-ci",
     "titre": "Tags, exécution parallèle et CI",
     "objectif": "Choisir les tests avec des tags, diviser le temps d'attente, et lancer le tout à chaque changement de code.",
-    "duree": 0,
-    "chapitres": []
+    "duree": 616,
+    "chapitres": [
+     [
+      0.0,
+      "Tags, exécution parallèle et CI"
+     ],
+     [
+      19.1,
+      "Trier les tests"
+     ],
+     [
+      44.3,
+      "Poser des tags"
+     ],
+     [
+      75.1,
+      "Choisir avec la ligne de commande"
+     ],
+     [
+      108.9,
+      "Ranger les options dans un fichier"
+     ],
+     [
+      135.7,
+      "Le piège du tag mal écrit"
+     ],
+     [
+      164.2,
+      "Lire le code de retour"
+     ],
+     [
+      187.4,
+      "En série ou en parallèle ?"
+     ],
+     [
+      211.0,
+      "Mesurer le gain"
+     ],
+     [
+      246.5,
+      "Prêt pour le parallèle ?"
+     ],
+     [
+      276.2,
+      "Avant de lancer en parallèle"
+     ],
+     [
+      313.1,
+      "Confier les tests à une machine"
+     ],
+     [
+      338.3,
+      "Du plus rapide au plus lent"
+     ],
+     [
+      364.2,
+      "Le fichier GitHub Actions"
+     ],
+     [
+      414.1,
+      "La même idée avec GitLab CI"
+     ],
+     [
+      445.4,
+      "Quand lancer quoi ? Un exemple"
+     ],
+     [
+      478.4,
+      "Répare ce pipeline"
+     ],
+     [
+      504.3,
+      "La correction"
+     ],
+     [
+      533.9,
+      "Zéro test, zéro échec"
+     ],
+     [
+      575.6,
+      "Le chemin parcouru, et la suite"
+     ]
+    ]
    }
   ]
  },
