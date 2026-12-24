@@ -21,6 +21,7 @@ export function Salle({ cle }: { cle: string }) {
   const [v, setV] = useVersion();
   const pose = v === 2 && m.duree2 > 0;
   const fichier = `${base}/${pose ? 'v2/' : ''}${m.slug}`;
+  const total = c.modules.reduce((s, x) => s + (v === 2 && x.duree2 > 0 ? x.duree2 : x.duree), 0);
   const chapitres = pose ? m.chapitres2 : m.chapitres;
 
   useEffect(() => {
@@ -63,7 +64,7 @@ export function Salle({ cle }: { cle: string }) {
           <h1 style={{ fontSize: 'clamp(2rem,4.4vw,3.3rem)' }}>{lang === 'fr' ? c.titre : COURS_I18N[cle][lang]}</h1>
           <p className="ligne" lang="fr" style={{ marginBlockEnd: '.9rem' }}>{c.sousTitre}</p>
           <p className="meta" style={{ marginBlockEnd: '2rem' }}>
-            {c.duree > 0 && <span><bdi dir="ltr">{heures(c.duree)}</bdi></span>}<span>{c.modules.length} {t(UI.modules)}</span><span>{c.tp} {t(UI.tp)}</span><span lang="fr">{c.niveau}</span>
+            {total > 0 && <span><bdi dir="ltr">{heures(total)}</bdi></span>}<span>{c.modules.length} {t(UI.modules)}</span><span>{c.tp} {t(UI.tp)}</span><span lang="fr">{c.niveau}</span>
           </p>
           <div className="salle" id="lecteur">
             <div>
