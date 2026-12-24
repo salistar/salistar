@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { ChoixVersion, useVersion } from './Version';
 import { useLang } from '../lib/i18n';
 import { APPS, AUTRES, UI } from '../lib/site';
 
@@ -87,6 +88,8 @@ export function PageApp({ slug }: { slug: string }) {
   const k = APPS.findIndex((x) => x.slug === slug);
   const a = APPS[k];
   const [vue, setVue] = useState<number | null>(null);
+  const [v, setV] = useVersion();
+  const fichier = `/media/apps/${slug}${v === 2 ? '-v2' : ''}`;
   const boite = useRef<HTMLDialogElement>(null);
   const toutes = a.shots;
   const larges = toutes.filter((s) => !s.mobile);
@@ -113,10 +116,11 @@ export function PageApp({ slug }: { slug: string }) {
             <a className="btn vide" href="#images">{t(UI.captures)}</a>
           </div>
           <h2 className="sr">{t(UI.video)}</h2>
+          <ChoixVersion v={v} choisir={setV} />
           <div className="lecteur">
-            <video controls playsInline preload="metadata" poster={img(slug, toutes[1].f)} aria-label={`${a.nom}. ${t(UI.video)}`}>
-              <source src={`/media/apps/${slug}.mp4`} type="video/mp4" />
-              <track kind="captions" srcLang="fr" label="Français" src={`/media/apps/${slug}.fr.vtt`} default />
+            <video key={fichier} controls playsInline preload="metadata" poster={v === 2 ? `${fichier}.jpg` : img(slug, toutes[1].f)} aria-label={`${a.nom}. ${t(UI.video)}`}>
+              <source src={`${fichier}.mp4`} type="video/mp4" />
+              <track kind="captions" srcLang="fr" label="Français" src={`${fichier}.fr.vtt`} default />
             </video>
           </div>
           <p className="note">{t(UI.videoNote)}</p>

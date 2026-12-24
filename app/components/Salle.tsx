@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, Check, FileText, FolderDown } from 'lucide-react
 import { useLang } from '../lib/i18n';
 import { COURS, COURS_I18N, UI, heures, mmss } from '../lib/site';
 import { Formateur } from './Cours';
+import { ChoixVersion, useVersion } from './Version';
 
 export function Salle({ cle }: { cle: string }) {
   const { t, lang } = useLang();
@@ -17,6 +18,10 @@ export function Salle({ cle }: { cle: string }) {
   const m = c.modules.find((x) => x.n === n) ?? c.modules[0];
   const suivant = c.modules.find((x) => x.n === n + 1);
   const base = `/media/cours/${cle}`;
+  const [v, setV] = useVersion();
+  const pose = v === 2 && m.duree2 > 0;
+  const fichier = `${base}/${pose ? 'v2/' : ''}${m.slug}`;
+  const chapitres = pose ? m.chapitres2 : m.chapitres;
 
   useEffect(() => {
     const q = Number(new URLSearchParams(location.search).get('module'));
@@ -62,11 +67,12 @@ export function Salle({ cle }: { cle: string }) {
           </p>
           <div className="salle" id="lecteur">
             <div>
+              {m.duree2 > 0 && <ChoixVersion v={v} choisir={(x) => { lire.current = false; setV(x); }} />}
               <div className="lecteur">
                 {m.duree > 0 ? (
-                <video key={m.slug} ref={video} controls playsInline preload="metadata" poster={`${base}/${m.slug}.jpg`} onEnded={() => noter(m.n)} aria-label={m.titre}>
-                  <source src={`${base}/${m.slug}.mp4`} type="video/mp4" />
-                  <track kind="captions" srcLang="fr" label="Français" src={`${base}/${m.slug}.fr.vtt`} default />
+                <video key={fichier} ref={video} controls playsInline preload="metadata" poster={`${fichier}.jpg`} onEnded={() => noter(m.n)} aria-label={m.titre}>
+                  <source src={`${fichier}.mp4`} type="video/mp4" />
+                  <track kind="captions" srcLang="fr" label="Français" src={`${fichier}.fr.vtt`} default />
                 </video>
                 ) : (
                   <div className="bientot">
@@ -83,10 +89,10 @@ export function Salle({ cle }: { cle: string }) {
                   {suivant && <button type="button" className="btn plein" onClick={() => { noter(m.n); choisir(suivant.n); }}>{t(UI.moduleSuivant)}<ArrowRight size={18} className="fleche" /></button>}
                 </div>
               </div>
-              {m.chapitres.length > 0 && (
+              {chapitres.length > 0 && (
                 <div className="chapitres">
                   <h3>{t(UI.chapitres)}</h3>
-                  <ol lang="fr">{m.chapitres.map(([s, nom], i) => <li key={i}><button type="button" onClick={() => aller(s)}><time dir="ltr">{mmss(s)}</time><span>{nom}</span></button></li>)}</ol>
+                  <ol lang="fr">{chapitres.map(([s, nom], i) => <li key={i}><button type="button" onClick={() => aller(s)}><time dir="ltr">{mmss(s)}</time><span>{nom}</span></button></li>)}</ol>
                 </div>
               )}
             </div>
@@ -99,7 +105,7 @@ export function Salle({ cle }: { cle: string }) {
                   <li key={x.n}>
                     <button type="button" aria-current={x.n === n ? 'true' : undefined} onClick={() => choisir(x.n)}>
                       <span>{vus.includes(x.n) ? <><Check size={16} aria-hidden /><span className="sr">{t(UI.vu)}</span></> : x.n}</span>
-                      <span>{x.titre}</span>{x.duree > 0 && <time dir="ltr">{mmss(x.duree)}</time>}
+                      <span>{x.titre}</span>{x.duree > 0 && <time dir="ltr">{mmss(v === 2 && x.duree2 > 0 ? x.duree2 : x.duree)}</time>}
                     </button>
                   </li>
                 ))}

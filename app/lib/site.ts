@@ -94,6 +94,11 @@ export const UI = {
     'منصب قائد ضمان جودة، أو مهمة أتمتة، أو سؤال حول دورة: راسلوني، أرد عادة خلال 24 ساعة.'
   ),
   video: t('La démonstration en vidéo', 'Video demo', 'عرض بالفيديو'),
+  version: t('Choisissez la version', 'Choose a version', 'اختر النسخة'),
+  version2: t('Voix posée', 'Calm voice', 'صوت هادئ'),
+  version2Texte: t('Nouvelle version, plus lente, avec de vraies pauses', 'New version, slower, with real pauses', 'نسخة جديدة أبطأ مع وقفات حقيقية'),
+  version1: t('Voix rapide', 'Fast voice', 'صوت سريع'),
+  version1Texte: t('Première version, plus courte', 'First version, shorter', 'النسخة الأولى، أقصر'),
   videoNote: t('Voix de synthèse en français, sous-titres disponibles.', 'Synthetic voice in French, subtitles available.', 'صوت اصطناعي بالفرنسية مع ترجمة نصية.'),
   captures: t('L’application en images', 'The app in pictures', 'التطبيق بالصور'),
   probleme: t('Le problème', 'The problem', 'المشكلة'),
@@ -287,7 +292,7 @@ export const PROFIL = t(
   'مهندس ضمان جودة وأتمتة الاختبارات، حالياً قائد تقني للأتمتة وضمان الجودة في ALTEN. أؤتمت الاختبارات الوظيفية واختبارات API والانحدار (Cypress وRobot Framework)، وأنفذ اختبارات التحميل (JMeter)، وأدمج الجودة في مسارات CI/CD (Jenkins وGitLab CI) لإيقاف الأخطاء قبل الإنتاج. خبرة في بيئات حرجة: المدفوعات (HPS، PCI DSS) والبنوك (Worldline، Saham Bank) وERP الصناعي (Sylob).'
 );
 
-export interface ModuleCours { n: number; slug: string; titre: string; objectif: string; duree: number; chapitres: [number, string][] }
+export interface ModuleCours { n: number; slug: string; titre: string; objectif: string; duree: number; chapitres: [number, string][]; duree2: number; chapitres2: [number, string][] }
 export interface Cours { cle: string; titre: string; sousTitre: string; niveau: string; prerequis: string[]; acquis: string[]; duree: number; tp: number; pages: number; modules: ModuleCours[] }
 export const COURS = coursJson as unknown as Cours[];
 export const COURS_I18N: Record<string, { court: string; accent: string; en: string; ar: string }> = {
