@@ -18,11 +18,14 @@ export function Salle({ cle }: { cle: string }) {
   const m = c.modules.find((x) => x.n === n) ?? c.modules[0];
   const suivant = c.modules.find((x) => x.n === n + 1);
   const base = `/media/cours/${cle}`;
-  const [v, setV] = useVersion();
-  const pose = v === 2 && m.duree2 > 0;
-  const fichier = `${base}/${pose ? 'v3/' : ''}${m.slug}`;
-  const total = c.modules.reduce((s, x) => s + (v === 2 && x.duree2 > 0 ? x.duree2 : x.duree), 0);
-  const chapitres = pose ? m.chapitres2 : m.chapitres;
+  const [choix, setV] = useVersion();
+  /** version réellement disponible pour un module, avec sa durée */
+  const dispo = (x: typeof m) => (choix === 3 && x.duree3 > 0 ? 3 : choix > 1 && x.duree2 > 0 ? 2 : 1);
+  const temps = (x: typeof m) => [x.duree, x.duree2, x.duree3][dispo(x) - 1];
+  const v = dispo(m);
+  const fichier = `${base}/${['', 'v3/', 'v4/'][v - 1]}${m.slug}`;
+  const total = c.modules.reduce((s, x) => s + temps(x), 0);
+  const chapitres = [m.chapitres, m.chapitres2, m.chapitres3][v - 1];
 
   useEffect(() => {
     const q = Number(new URLSearchParams(location.search).get('module'));
@@ -68,7 +71,7 @@ export function Salle({ cle }: { cle: string }) {
           </p>
           <div className="salle" id="lecteur">
             <div>
-              {m.duree2 > 0 && <ChoixVersion v={v} choisir={(x) => { lire.current = false; setV(x); }} />}
+              {m.duree2 > 0 && <ChoixVersion v={v} moi={m.duree3 > 0} choisir={(x) => { lire.current = false; setV(x); }} />}
               <div className="lecteur">
                 {m.duree > 0 ? (
                 <video key={fichier} ref={video} controls playsInline preload="metadata" poster={`${fichier}.jpg`} onEnded={() => noter(m.n)} aria-label={m.titre}>
@@ -106,7 +109,7 @@ export function Salle({ cle }: { cle: string }) {
                   <li key={x.n}>
                     <button type="button" aria-current={x.n === n ? 'true' : undefined} onClick={() => choisir(x.n)}>
                       <span>{vus.includes(x.n) ? <><Check size={16} aria-hidden /><span className="sr">{t(UI.vu)}</span></> : x.n}</span>
-                      <span>{x.titre}</span>{x.duree > 0 && <time dir="ltr">{mmss(v === 2 && x.duree2 > 0 ? x.duree2 : x.duree)}</time>}
+                      <span>{x.titre}</span>{x.duree > 0 && <time dir="ltr">{mmss(temps(x))}</time>}
                     </button>
                   </li>
                 ))}

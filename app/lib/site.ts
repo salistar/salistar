@@ -97,6 +97,8 @@ export const UI = {
   version: t('Choisissez la version', 'Choose a version', 'اختر النسخة'),
   version2: t('Voix naturelle', 'Natural voice', 'صوت طبيعي'),
   version2Texte: t('Rythme naturel, images calées sur la voix', 'Natural pace, visuals timed to the voice', 'إيقاع طبيعي وصور متزامنة مع الصوت'),
+  version3: t('Ma voix', 'My voice', 'صوتي'),
+  version3Texte: t('La voix d’Idriss, recréée par IA', 'Idriss’s voice, recreated with AI', 'صوت إدريس مُعاد إنشاؤه بالذكاء الاصطناعي'),
   version1: t('Voix rapide', 'Fast voice', 'صوت سريع'),
   version1Texte: t('Première version, plus courte', 'First version, shorter', 'النسخة الأولى، أقصر'),
   videoNote: t('Voix de synthèse en français, sous-titres disponibles.', 'Synthetic voice in French, subtitles available.', 'صوت اصطناعي بالفرنسية مع ترجمة نصية.'),
@@ -292,8 +294,10 @@ export const PROFIL = t(
   'مهندس ضمان جودة وأتمتة الاختبارات، حالياً قائد تقني للأتمتة وضمان الجودة في ALTEN. أؤتمت الاختبارات الوظيفية واختبارات API والانحدار (Cypress وRobot Framework)، وأنفذ اختبارات التحميل (JMeter)، وأدمج الجودة في مسارات CI/CD (Jenkins وGitLab CI) لإيقاف الأخطاء قبل الإنتاج. خبرة في بيئات حرجة: المدفوعات (HPS، PCI DSS) والبنوك (Worldline، Saham Bank) وERP الصناعي (Sylob).'
 );
 
-export interface ModuleCours { n: number; slug: string; titre: string; objectif: string; duree: number; chapitres: [number, string][]; duree2: number; chapitres2: [number, string][] }
+export interface ModuleCours { n: number; slug: string; titre: string; objectif: string; duree: number; chapitres: [number, string][]; duree2: number; chapitres2: [number, string][]; duree3: number; chapitres3: [number, string][] }
 export interface Cours { cle: string; titre: string; sousTitre: string; niveau: string; prerequis: string[]; acquis: string[]; duree: number; tp: number; pages: number; modules: ModuleCours[] }
+/** projets dont la vidéo existe aussi avec la voix d'Idriss */
+export const PROJETS_MA_VOIX: string[] = ['picktest', 'qa-mensuel'];
 export const COURS = coursJson as unknown as Cours[];
 export const COURS_I18N: Record<string, { court: string; accent: string; en: string; ar: string }> = {
   istqb: { court: 'ISTQB', accent: '#FFC247', en: 'ISTQB Foundation certification', ar: 'شهادة ISTQB التأسيسية' },

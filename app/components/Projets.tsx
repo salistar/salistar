@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { ChoixVersion, useVersion } from './Version';
 import { useLang } from '../lib/i18n';
-import { APPS, AUTRES, UI } from '../lib/site';
+import { APPS, AUTRES, UI, PROJETS_MA_VOIX } from '../lib/site';
 
 const img = (s: string, f: string) => `/apps/${s}/${f}.webp`;
 
@@ -88,8 +88,10 @@ export function PageApp({ slug }: { slug: string }) {
   const k = APPS.findIndex((x) => x.slug === slug);
   const a = APPS[k];
   const [vue, setVue] = useState<number | null>(null);
-  const [v, setV] = useVersion();
-  const fichier = `/media/apps/${slug}${v === 2 ? '-v3' : ''}`;
+  const [choix, setV] = useVersion();
+  const moi = PROJETS_MA_VOIX.includes(slug);
+  const v = choix === 3 && !moi ? 2 : choix;
+  const fichier = `/media/apps/${slug}${['', '-v3', '-v4'][v - 1]}`;
   const boite = useRef<HTMLDialogElement>(null);
   const toutes = a.shots;
   const larges = toutes.filter((s) => !s.mobile);
@@ -116,9 +118,9 @@ export function PageApp({ slug }: { slug: string }) {
             <a className="btn vide" href="#images">{t(UI.captures)}</a>
           </div>
           <h2 className="sr">{t(UI.video)}</h2>
-          <ChoixVersion v={v} choisir={setV} />
+          <ChoixVersion v={v} choisir={setV} moi={moi} />
           <div className="lecteur">
-            <video key={fichier} controls playsInline preload="metadata" poster={v === 2 ? `${fichier}.jpg` : img(slug, toutes[1].f)} aria-label={`${a.nom}. ${t(UI.video)}`}>
+            <video key={fichier} controls playsInline preload="metadata" poster={v > 1 ? `${fichier}.jpg` : img(slug, toutes[1].f)} aria-label={`${a.nom}. ${t(UI.video)}`}>
               <source src={`${fichier}.mp4`} type="video/mp4" />
               <track kind="captions" srcLang="fr" label="Français" src={`${fichier}.fr.vtt`} default />
             </video>
