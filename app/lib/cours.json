@@ -2952,7 +2952,7 @@
       "À retenir"
      ]
     ],
-    "duree3": 615,
+    "duree3": 596,
     "chapitres3": [
      [
       0,
@@ -2963,55 +2963,55 @@
       "Ton formateur"
      ],
      [
-      47.7,
+      46.8,
       "Ce que tu sauras faire après ce module"
      ],
      [
-      97.7,
+      93.2,
       "Prévenir ou contrôler"
      ],
      [
-      148.8,
+      142.8,
       "Prévention ou contrôle ?"
      ],
      [
-      189.9,
+      183.1,
       "Vérifier et valider"
      ],
      [
-      222.0,
+      214.9,
       "Le QA agit à chaque étape"
      ],
      [
-      277.0,
+      268.3,
       "Une journée type d'un QA"
      ],
      [
-      324.7,
+      315.2,
       "Qui fait quoi dans l'équipe"
      ],
      [
-      373.8,
+      363.1,
       "Les qualités qui font la différence"
      ],
      [
-      426.4,
+      414.3,
       "Notre fil rouge : l'API Virement"
      ],
      [
-      467.7,
+      453.6,
       "Un premier défaut, pour de vrai"
      ],
      [
-      516.8,
+      500.5,
       "À toi : ta phrase de présentation"
      ],
      [
-      541.4,
+      524.8,
       "Une réponse possible"
      ],
      [
-      573.7,
+      555.5,
       "À retenir"
      ]
     ]
@@ -3139,62 +3139,62 @@
       "À retenir"
      ]
     ],
-    "duree3": 614,
+    "duree3": 597,
     "chapitres3": [
      [
       0,
       "Stratégie et plan de test"
      ],
      [
-      18.1,
+      16.7,
       "Deux documents, deux durées de vie"
      ],
      [
-      66.9,
+      64.4,
       "De l'objectif à la décision"
      ],
      [
-      120.3,
+      115.5,
       "Les questions avant d'écrire"
      ],
      [
-      170.7,
+      164.5,
       "Le plan de test en une page"
      ],
      [
-      222.8,
+      214.7,
       "Savoir commencer, savoir s'arrêter"
      ],
      [
-      273.8,
+      263.4,
       "Quel critère de sortie est utile ?"
      ],
      [
-      316.3,
+      305.9,
       "Choisir où tester"
      ],
      [
-      362.7,
+      352.0,
       "Estimer sans mentir"
      ],
      [
-      419.9,
+      407.5,
       "Le plan de notre fil rouge"
      ],
      [
-      471.4,
+      457.0,
       "Trois erreurs qui tuent un plan"
      ],
      [
-      505.1,
+      490.5,
       "À toi : écrire le périmètre"
      ],
      [
-      534.0,
+      517.6,
       "Correction : inclus et exclu"
      ],
      [
-      577.2,
+      560.8,
       "À retenir"
      ]
     ]
@@ -3338,70 +3338,70 @@
       "À retenir"
      ]
     ],
-    "duree3": 637,
+    "duree3": 614,
     "chapitres3": [
      [
       0,
       "Bons cas de test et scénarios Gherkin"
      ],
      [
-      17.8,
+      17.3,
       "Le cas de test"
      ],
      [
-      43.0,
+      42.4,
       "Un cas faible, un cas solide"
      ],
      [
-      79.7,
+      78.2,
       "Les cinq qualités d'un bon cas"
      ],
      [
-      136.7,
+      133.8,
       "Choisir les valeurs aux frontières"
      ],
      [
-      190.4,
+      184.6,
       "Suivre les changements d'état"
      ],
      [
-      240.6,
+      233.6,
       "Quelle valeur manque ?"
      ],
      [
-      286.2,
+      278.7,
       "Des cas dans un simple tableur"
      ],
      [
-      336.5,
+      325.3,
       "Le tableur devient un test"
      ],
      [
-      368.6,
+      356.1,
       "Pourquoi écrire en Gherkin"
      ],
      [
-      417.0,
+      402.2,
       "Un scénario complet en français"
      ],
      [
-      462.1,
+      444.9,
       "Décrire le quoi, pas le comment"
      ],
      [
-      494.4,
+      476.8,
       "L'atelier des trois amis"
      ],
      [
-      539.5,
+      520.5,
       "À toi : un scénario à écrire"
      ],
      [
-      564.7,
+      545.1,
       "Correction de l'exercice"
      ],
      [
-      603.6,
+      581.6,
       "À retenir"
      ]
     ]
@@ -3529,62 +3529,62 @@
       "À retenir"
      ]
     ],
-    "duree3": 630,
+    "duree3": 608,
     "chapitres3": [
      [
       0,
       "Rapport de bug et priorisation"
      ],
      [
-      19.4,
+      18.6,
       "Deux tickets pour le même défaut"
      ],
      [
-      51.9,
+      49.4,
       "L'anatomie d'un bon ticket"
      ],
      [
-      109.4,
+      106.0,
       "Réduire un défaut avant de l'écrire"
      ],
      [
-      164.0,
+      156.7,
       "Avant de cliquer sur Envoyer"
      ],
      [
-      215.9,
+      207.3,
       "La vie d'un défaut"
      ],
      [
-      261.3,
+      251.5,
       "Sévérité et priorité"
      ],
      [
-      307.8,
+      296.9,
       "Où classer ce défaut ?"
      ],
      [
-      356.8,
+      344.3,
       "Le risque : deux questions"
      ],
      [
-      416.3,
+      401.8,
       "Trente heures, sept sujets"
      ],
      [
-      460.5,
+      445.2,
       "Le script propose, toi tu décides"
      ],
      [
-      517.4,
+      498.2,
       "À toi : réécrire un ticket"
      ],
      [
-      544.8,
+      525.2,
       "Correction du ticket"
      ],
      [
-      593.9,
+      573.5,
       "À retenir"
      ]
     ]
@@ -3720,66 +3720,66 @@
       "À retenir"
      ]
     ],
-    "duree3": 642,
+    "duree3": 621,
     "chapitres3": [
      [
       0,
       "Tester une API"
      ],
      [
-      22.2,
+      21.4,
       "L'API"
      ],
      [
-      52.9,
+      51.6,
       "Un échange HTTP"
      ],
      [
-      89.8,
+      86.7,
       "Les quatre méthodes à connaître"
      ],
      [
-      134.9,
+      130.2,
       "Lire un statut en une seconde"
      ],
      [
-      199.5,
+      191.0,
       "Quel statut attends-tu ?"
      ],
      [
-      249.7,
+      240.4,
       "Le défaut du compte inconnu"
      ],
      [
-      294.4,
+      283.4,
       "La liste de contrôle d'une API"
      ],
      [
-      361.0,
+      348.0,
       "Rejouer sans débiter deux fois"
      ],
      [
-      406.8,
+      393.1,
       "Le contrat : une promesse écrite"
      ],
      [
-      462.2,
+      446.7,
       "Avec quel outil envoyer tes requêtes ?"
      ],
      [
-      503.7,
+      487.1,
       "Un test d'API qui vérifie l'essentiel"
      ],
      [
-      546.8,
+      527.7,
       "À toi : cinq tests pour une annulation"
      ],
      [
-      569.8,
+      550.3,
       "Correction : les cinq tests"
      ],
      [
-      612.3,
+      591.8,
       "À retenir"
      ]
     ]
@@ -3907,62 +3907,62 @@
       "À retenir"
      ]
     ],
-    "duree3": 640,
+    "duree3": 618,
     "chapitres3": [
      [
       0,
       "Données et environnements"
      ],
      [
-      19.2,
+      18.7,
       "Quand la scène est mal préparée"
      ],
      [
-      67.3,
+      65.5,
       "Les environnements d'un projet"
      ],
      [
-      124.3,
+      120.8,
       "Les cinq contrôles avant de tester"
      ],
      [
-      179.2,
+      173.8,
       "Quatre façons d'obtenir des données"
      ],
      [
-      239.1,
+      231.9,
       "Données partagées ou isolées"
      ],
      [
-      274.8,
+      267.0,
       "Préparer, agir, vérifier"
      ],
      [
-      318.5,
+      309.3,
       "Les données auxquelles on oublie de penser"
      ],
      [
-      378.2,
+      367.5,
       "Les données personnelles ne sont pas un jouet"
      ],
      [
-      435.2,
+      422.9,
       "Anonymiser ou presque"
      ],
      [
-      482.3,
+      468.6,
       "Simuler un service extérieur"
      ],
      [
-      528.3,
+      513.1,
       "À toi : la recette en désordre"
      ],
      [
-      557.5,
+      540.7,
       "Correction : trois actions, dans l'ordre"
      ],
      [
-      603.1,
+      583.9,
       "À retenir"
      ]
     ]
@@ -4098,66 +4098,66 @@
       "À retenir"
      ]
     ],
-    "duree3": 629,
+    "duree3": 610,
     "chapitres3": [
      [
       0,
       "Stratégie d'automatisation"
      ],
      [
-      23.4,
+      22.2,
       "La machine et l'humain"
      ],
      [
-      67.2,
+      65.4,
       "Automatiser ou non ?"
      ],
      [
-      120.7,
+      117.8,
       "La pyramide des tests"
      ],
      [
-      184.6,
+      179.6,
       "Descendre un test d'un étage"
      ],
      [
-      228.3,
+      220.5,
       "Un test unitaire des frais"
      ],
      [
-      262.9,
+      254.7,
       "Il trouve le défaut tout de suite"
      ],
      [
-      292.5,
+      283.7,
       "Cela vaut-il le coût ?"
      ],
      [
-      342.6,
+      331.0,
       "Une suite rangée en couches"
      ],
      [
-      384.6,
+      371.1,
       "Le test instable"
      ],
      [
-      419.6,
+      405.3,
       "Attendre une durée ou un événement"
      ],
      [
-      461.4,
+      446.2,
       "Le test rouge une fois sur dix"
      ],
      [
-      509.8,
+      493.6,
       "À toi : le premier mois"
      ],
      [
-      536.4,
+      519.9,
       "Correction : un mois, quatre étapes"
      ],
      [
-      594.3,
+      576.0,
       "À retenir"
      ]
     ]
@@ -4293,66 +4293,66 @@
       "À retenir"
      ]
     ],
-    "duree3": 633,
+    "duree3": 616,
     "chapitres3": [
      [
       0,
       "La qualité dans la CI/CD"
      ],
      [
-      23.5,
+      22.5,
       "CI et CD"
      ],
      [
-      54.9,
+      53.9,
       "Une chaîne et ses contrôles"
      ],
      [
-      106.2,
+      103.3,
       "Quel contrôle, à quel moment ?"
      ],
      [
-      161.6,
+      155.7,
       "La porte qualité"
      ],
      [
-      193.9,
+      186.6,
       "Les règles de notre porte"
      ],
      [
-      236.8,
+      228.9,
       "La porte dit non"
      ],
      [
-      275.2,
+      267.0,
       "La même porte dans GitHub Actions"
      ],
      [
-      326.3,
+      317.8,
       "Un outil change, l'idée reste"
      ],
      [
-      378.0,
+      366.0,
       "La porte trop facile"
      ],
      [
-      424.4,
+      412.3,
       "Livrer sans tout risquer"
      ],
      [
-      469.7,
+      457.3,
       "Quand la chaîne devient trop lente"
      ],
      [
-      528.9,
+      514.3,
       "À toi : poser une porte dans une équipe"
      ],
      [
-      554.0,
+      539.5,
       "Correction : bloquer par étapes"
      ],
      [
-      598.9,
+      583.1,
       "À retenir"
      ]
     ]
@@ -4480,7 +4480,7 @@
       "À retenir"
      ]
     ],
-    "duree3": 644,
+    "duree3": 622,
     "chapitres3": [
      [
       0,
@@ -4491,51 +4491,51 @@
       "Une question, avant l'outil"
      ],
      [
-      79.9,
+      79.1,
       "Quatre tests, quatre questions"
      ],
      [
-      140.1,
+      136.7,
       "L'intérieur d'un plan JMeter"
      ],
      [
-      201.8,
+      196.3,
       "Lancer le tir sans l'interface"
      ],
      [
-      247.1,
+      239.8,
       "Moins d'utilisateurs, plus de vérité"
      ],
      [
-      305.6,
+      296.2,
       "La moyenne te ment"
      ],
      [
-      352.6,
+      338.7,
       "Un vrai petit tir"
      ],
      [
-      397.5,
+      383.2,
       "Où est la limite ?"
      ],
      [
-      446.8,
+      431.5,
       "Chercher le goulot"
      ],
      [
-      496.1,
+      478.7,
       "Les erreurs qui faussent un tir"
      ],
      [
-      544.6,
+      526.3,
       "À toi : combien d'utilisateurs ?"
      ],
      [
-      575.4,
+      555.5,
       "Correction : trente utilisateurs"
      ],
      [
-      611.0,
+      589.6,
       "À retenir"
      ]
     ]
@@ -4671,66 +4671,66 @@
       "À retenir"
      ]
     ],
-    "duree3": 639,
+    "duree3": 617,
     "chapitres3": [
      [
       0,
       "Sécurité et accessibilité"
      ],
      [
-      22.7,
+      21.6,
       "Deux sujets, une même question"
      ],
      [
-      61.9,
+      58.7,
       "Première règle : ne jamais dépasser le cadre"
      ],
      [
-      113.6,
+      109.2,
       "Tester un droit avec deux comptes"
      ],
      [
-      169.1,
+      162.7,
       "Six contrôles de sécurité à ta portée"
      ],
      [
-      228.5,
+      219.2,
       "Des contrôles tout au long de la chaîne"
      ],
      [
-      278.9,
+      267.9,
       "Les secrets dans tes propres tests"
      ],
      [
-      328.1,
+      315.4,
       "Un message trop bavard"
      ],
      [
-      374.7,
+      360.4,
       "L'accessibilité"
      ],
      [
-      408.9,
+      393.4,
       "Un test de deux minutes"
      ],
      [
-      436.6,
+      421.2,
       "Ce que tu as sans doute remarqué"
      ],
      [
-      478.3,
+      462.6,
       "Le ticket d'accessibilité"
      ],
      [
-      509.3,
+      492.7,
       "Un champ muet, un champ qui parle"
      ],
      [
-      557.4,
+      539.7,
       "Outil automatique ou contrôle humain"
      ],
      [
-      606.0,
+      585.7,
       "À retenir"
      ]
     ]
@@ -4858,62 +4858,62 @@
       "À retenir"
      ]
     ],
-    "duree3": 619,
+    "duree3": 602,
     "chapitres3": [
      [
       0,
       "Indicateurs et décision de livraison"
      ],
      [
-      21.0,
+      19.4,
       "L'indicateur utile"
      ],
      [
-      52.2,
+      49.8,
       "Cinq indicateurs qui servent à décider"
      ],
      [
-      113.0,
+      106.9,
       "Calculer les défauts échappés"
      ],
      [
-      152.2,
+      145.0,
       "Trois chiffres qui trompent"
      ],
      [
-      200.4,
+      193.2,
       "La qualité a-t-elle progressé ?"
      ],
      [
-      248.5,
+      240.7,
       "Quatre questions avant de livrer"
      ],
      [
-      298.8,
+      290.6,
       "Trois réponses possibles"
      ],
      [
-      362.1,
+      350.9,
       "Un avis de livraison en une page"
      ],
      [
-      407.2,
+      394.8,
       "Dire non sans bloquer tout le monde"
      ],
      [
-      445.0,
+      432.2,
       "À toi : donner un avis"
      ],
      [
-      479.6,
+      465.9,
       "Correction : un GO sous conditions"
      ],
      [
-      536.3,
+      521.0,
       "Après la livraison, on apprend"
      ],
      [
-      583.1,
+      566.4,
       "À retenir"
      ]
     ]
@@ -5049,66 +5049,66 @@
       "Le chemin parcouru"
      ]
     ],
-    "duree3": 645,
+    "duree3": 623,
     "chapitres3": [
      [
       0,
       "Devenir QA Lead"
      ],
      [
-      20.6,
+      20.4,
       "Ce qui change quand tu deviens Lead"
      ],
      [
-      57.9,
+      56.3,
       "Les quatre terrains du QA Lead"
      ],
      [
-      90.2,
+      86.8,
       "Voir les compétences d'un coup d'œil"
      ],
      [
-      140.3,
+      135.2,
       "Faire grandir une personne"
      ],
      [
-      196.9,
+      191.7,
       "Quand deux personnes ne s'entendent plus"
      ],
      [
-      243.7,
+      237.0,
       "Le même problème, trois messages"
      ],
      [
-      286.6,
+      277.8,
       "Tes 90 premiers jours"
      ],
      [
-      338.1,
+      326.1,
       "Raconter une expérience avec STAR"
      ],
      [
-      383.7,
+      371.7,
       "Toi aussi, pose des questions"
      ],
      [
-      424.3,
+      411.2,
       "La question que tu ne connais pas"
      ],
      [
-      472.6,
+      458.1,
       "L'IA, une assistante à surveiller"
      ],
      [
-      517.0,
+      501.1,
       "À toi : ta réponse en deux minutes"
      ],
      [
-      545.7,
+      528.7,
       "Une réponse modèle"
      ],
      [
-      590.5,
+      571.0,
       "Le chemin parcouru"
      ]
     ]
