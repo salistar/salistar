@@ -11261,7 +11261,7 @@
       "À retenir"
      ]
     ],
-    "duree3": 684,
+    "duree3": 664,
     "chapitres3": [
      [
       0,
@@ -11272,71 +11272,71 @@
       "Le plan du module"
      ],
      [
-      59.6,
+      56.8,
       "Qui parle à qui ?"
      ],
      [
-      96.1,
+      92.9,
       "Les versions du cours"
      ],
      [
-      142.4,
+      138.1,
       "Vérifier les prérequis"
      ],
      [
-      187.2,
+      182.8,
       "L'environnement virtuel"
      ],
      [
-      216.4,
+      211.7,
       "Créer l'environnement et installer"
      ],
      [
-      273.1,
+      264.5,
       "Vérifier l'installation"
      ],
      [
-      314.8,
+      304.7,
       "Démarrer le site d'entraînement"
      ],
      [
-      345.5,
+      333.7,
       "Voici la page de connexion"
      ],
      [
-      366.8,
+      355.0,
       "Le contenu du projet"
      ],
      [
-      403.0,
+      389.8,
       "Ton éditeur : VS Code et RobotCode"
      ],
      [
-      437.9,
+      423.3,
       "Panne 1 : le mauvais Python"
      ],
      [
-      471.5,
+      457.0,
       "Panne 2 : activation refusée"
      ],
      [
-      503.6,
+      488.4,
       "Panne 3 : le port est occupé"
      ],
      [
-      541.8,
+      526.4,
       "Diagnostiquer dans l'ordre"
      ],
      [
-      585.2,
+      569.1,
       "Où est le problème ?"
      ],
      [
-      629.1,
+      609.9,
       "À toi de jouer"
      ],
      [
-      654.6,
+      634.9,
       "À retenir"
      ]
     ]
@@ -11504,82 +11504,82 @@
       "À retenir"
      ]
     ],
-    "duree3": 638,
+    "duree3": 621,
     "chapitres3": [
      [
       0,
       "Ton premier test"
      ],
      [
-      21.7,
+      21.2,
       "Un test sans navigateur"
      ],
      [
-      85.9,
+      83.1,
       "Les sections d'un fichier"
      ],
      [
-      117.3,
+      113.4,
       "Lancer le fichier"
      ],
      [
-      152.2,
+      147.7,
       "Le cœur d'un test"
      ],
      [
-      183.4,
+      177.1,
       "Le faire échouer exprès"
      ],
      [
-      224.2,
+      217.4,
       "Le cycle d'un test digne de confiance"
      ],
      [
-      251.0,
+      244.0,
       "L'erreur de tous les débutants"
      ],
      [
-      282.2,
+      275.2,
       "Deux espaces, ou plus"
      ],
      [
-      318.2,
+      311.0,
       "Le même outil, dans un navigateur"
      ],
      [
-      369.4,
+      360.8,
       "Vert dans Chrome, rouge sans le site"
      ],
      [
-      405.7,
+      396.4,
       "Le rapport, pour toute l'équipe"
      ],
      [
-      426.0,
+      415.4,
       "Le journal, pour chercher la cause"
      ],
      [
-      449.0,
+      438.2,
       "La forme d'un bon test"
      ],
      [
-      472.8,
+      461.1,
       "Trouver le bon mot-clé"
      ],
      [
-      512.5,
+      500.1,
       "Trouve les quatre défauts"
      ],
      [
-      530.8,
+      518.5,
       "La version corrigée"
      ],
      [
-      562.0,
+      547.4,
       "Un test toujours vert"
      ],
      [
-      607.6,
+      591.9,
       "À retenir"
      ]
     ]
@@ -11747,7 +11747,7 @@
       "À retenir"
      ]
     ],
-    "duree3": 655,
+    "duree3": 635,
     "chapitres3": [
      [
       0,
@@ -11758,71 +11758,71 @@
       "Pourquoi des variables ?"
      ],
      [
-      55.5,
+      54.6,
       "Les quatre écritures"
      ],
      [
-      100.5,
+      97.6,
       "Les trois formes, en vrai"
      ],
      [
-      135.7,
+      131.1,
       "Passer la liste, ou l'ouvrir ?"
      ],
      [
-      165.8,
+      160.6,
       "Les variables déjà fournies par Robot"
      ],
      [
-      205.1,
+      198.7,
       "L'énigme : cinq n'est pas cinq"
      ],
      [
-      247.8,
+      240.1,
       "Donner le bon type"
      ],
      [
-      290.6,
+      282.2,
       "Créer une variable avec VAR"
      ],
      [
-      333.3,
+      324.8,
       "Qui voit la variable ?"
      ],
      [
-      360.2,
+      350.8,
       "Les portées, de la plus petite à la plus grande"
      ],
      [
-      395.2,
+      383.4,
       "Réparer la variable perdue"
      ],
      [
-      430.7,
+      417.8,
       "Qui gagne en cas de doublon ?"
      ],
      [
-      466.7,
+      450.5,
       "Changer une valeur sans toucher au fichier"
      ],
      [
-      492.9,
+      476.7,
       "Quelle valeur sera utilisée ?"
      ],
      [
-      510.1,
+      493.8,
       "La correction"
      ],
      [
-      533.4,
+      516.4,
       "Cacher un secret"
      ],
      [
-      568.6,
+      549.6,
       "Le test qui dépend d'un autre"
      ],
      [
-      620.0,
+      600.2,
       "À retenir"
      ]
     ]
@@ -11998,7 +11998,7 @@
       "À retenir"
      ]
     ],
-    "duree3": 633,
+    "duree3": 619,
     "chapitres3": [
      [
       0,
@@ -12009,75 +12009,75 @@
       "Ce que tu vas apprendre"
      ],
      [
-      50.9,
+      49.9,
       "Un premier mot-clé"
      ],
      [
-      97.2,
+      95.2,
       "L'utiliser dans un test"
      ],
      [
-      126.8,
+      124.8,
       "Toutes les formes d'arguments"
      ],
      [
-      170.5,
+      168.4,
       "Une phrase avec des valeurs dedans"
      ],
      [
-      193.4,
+      189.7,
       "Une phrase stricte"
      ],
      [
-      225.9,
+      220.1,
       "Trois erreurs, trois messages"
      ],
      [
-      262.4,
+      256.0,
       "Le fichier partagé"
      ],
      [
-      284.0,
+      277.6,
       "La ressource de la page de connexion"
      ],
      [
-      321.5,
+      314.8,
       "L'organisation du projet"
      ],
      [
-      355.5,
+      347.8,
       "Préparer et nettoyer automatiquement"
      ],
      [
-      394.3,
+      385.9,
       "La documentation de tes propres fichiers"
      ],
      [
-      414.8,
+      406.1,
       "Deux mots-clés du même nom"
      ],
      [
-      449.0,
+      439.4,
       "Un bon nom, un mauvais nom"
      ],
      [
-      480.3,
+      469.6,
       "Quand créer un mot-clé ?"
      ],
      [
-      508.6,
+      496.5,
       "Neuf arguments, c'est trop"
      ],
      [
-      529.7,
+      517.6,
       "Une correction possible"
      ],
      [
-      561.1,
+      548.1,
       "Choisir la bonne réparation"
      ],
      [
-      603.5,
+      589.8,
       "À retenir"
      ]
     ]
@@ -12261,90 +12261,90 @@
       "À retenir"
      ]
     ],
-    "duree3": 645,
+    "duree3": 623,
     "chapitres3": [
      [
       0,
       "Tester une page web"
      ],
      [
-      21.9,
+      21.7,
       "Le trajet d'un clic"
      ],
      [
-      55.1,
+      54.8,
       "Désigner un élément, du meilleur au pire"
      ],
      [
-      100.7,
+      100.5,
       "Ouvrir la boutique une fois par fichier"
      ],
      [
-      141.0,
+      138.5,
       "Trois tests de connexion"
      ],
      [
-      169.6,
+      163.3,
       "Le résultat"
      ],
      [
-      196.6,
+      189.6,
       "Ce que voit l'utilisateur refusé"
      ],
      [
-      222.6,
+      214.8,
       "La bonne façon d'attendre"
      ],
      [
-      244.4,
+      236.3,
       "Ce que fait Wait Until"
      ],
      [
-      276.4,
+      265.6,
       "Quatre attentes à connaître"
      ],
      [
-      311.7,
+      298.1,
       "Avec et sans attente"
      ],
      [
-      345.6,
+      330.9,
       "Pause fixe ou attente d'un état ?"
      ],
      [
-      378.0,
+      361.9,
       "Rechercher et ajouter un produit"
      ],
      [
-      413.2,
+      396.5,
       "Le total du panier"
      ],
      [
-      440.5,
+      422.9,
       "Le panier vérifié par le test"
      ],
      [
-      458.0,
+      440.3,
       "Lire deux pannes web"
      ],
      [
-      489.6,
+      471.6,
       "SeleniumLibrary ou Browser Library ?"
      ],
      [
-      527.4,
+      507.8,
       "Le panier survit-il au rechargement ?"
      ],
      [
-      548.6,
+      528.7,
       "La correction"
      ],
      [
-      563.6,
+      543.5,
       "Le test échoue une fois sur vingt"
      ],
      [
-      602.1,
+      581.5,
       "À retenir"
      ]
     ]
@@ -12520,7 +12520,7 @@
       "À retenir"
      ]
     ],
-    "duree3": 632,
+    "duree3": 613,
     "chapitres3": [
      [
       0,
@@ -12535,71 +12535,71 @@
       "Deux chemins vers le même serveur"
      ],
      [
-      83.9,
+      82.7,
       "Les codes que nous allons rencontrer"
      ],
      [
-      121.8,
+      119.1,
       "Le premier appel"
      ],
      [
-      166.8,
+      163.4,
       "Envoyer des données"
      ],
      [
-      200.0,
+      195.6,
       "Deux erreurs de forme"
      ],
      [
-      227.8,
+      222.6,
       "Cinq tests en un instant"
      ],
      [
-      261.6,
+      255.5,
       "Deux erreurs classiques"
      ],
      [
-      291.9,
+      284.8,
       "Que vérifier dans une réponse ?"
      ],
      [
-      326.8,
+      317.5,
       "Contrôler la forme de chaque produit"
      ],
      [
-      357.8,
+      346.3,
       "L'API et la page disent-elles la même chose ?"
      ],
      [
-      386.1,
+      374.1,
       "Les réglages d'un vrai projet"
      ],
      [
-      431.6,
+      419.6,
       "Simuler une panne sans casser le serveur"
      ],
      [
-      460.0,
+      446.1,
       "Le test de la panne"
      ],
      [
-      484.5,
+      469.8,
       "La page pendant la fausse panne"
      ],
      [
-      503.4,
+      487.5,
       "Quels cas pour créer un client ?"
      ],
      [
-      522.5,
+      506.6,
       "Une bonne réponse"
      ],
      [
-      563.7,
+      546.1,
       "Le refus qui fait échouer le test"
      ],
      [
-      607.0,
+      588.3,
       "À retenir"
      ]
     ]
@@ -12775,86 +12775,86 @@
       "À retenir"
      ]
     ],
-    "duree3": 631,
+    "duree3": 615,
     "chapitres3": [
      [
       0,
       "Un test, beaucoup de données"
      ],
      [
-      23.4,
+      21.9,
       "Avant et après"
      ],
      [
-      60.7,
+      59.2,
       "Un scénario, plusieurs jeux de valeurs"
      ],
      [
-      84.3,
+      82.5,
       "Test Template, un test par ligne"
      ],
      [
-      123.2,
+      121.0,
       "Quatre lignes, quatre résultats"
      ],
      [
-      153.8,
+      149.8,
       "Choisir les bonnes valeurs"
      ],
      [
-      182.6,
+      178.6,
       "Trois zones, quatre valeurs utiles"
      ],
      [
-      214.5,
+      209.9,
       "Les limites dans un tableau"
      ],
      [
-      249.4,
+      244.6,
       "Test Template ou [Template] ?"
      ],
      [
-      279.2,
+      273.5,
       "Plusieurs recherches dans un seul test"
      ],
      [
-      309.8,
+      304.1,
       "Des données dans un fichier CSV"
      ],
      [
-      343.2,
+      335.7,
       "Lire le fichier et nourrir le modèle"
      ],
      [
-      372.7,
+      365.1,
       "Quand le fichier contient des erreurs"
      ],
      [
-      409.6,
+      401.3,
       "Où ranger les données ?"
      ],
      [
-      437.5,
+      428.6,
       "Une autre écriture : le style Gherkin"
      ],
      [
-      470.5,
+      459.6,
       "Les pièges des données"
      ],
      [
-      510.3,
+      499.2,
       "Les frais de livraison"
      ],
      [
-      531.2,
+      519.1,
       "La correction"
      ],
      [
-      559.1,
+      546.0,
       "Voir tous les échecs"
      ],
      [
-      601.6,
+      587.1,
       "À retenir"
      ]
     ]
@@ -13022,82 +13022,82 @@
       "À retenir"
      ]
     ],
-    "duree3": 637,
+    "duree3": 620,
     "chapitres3": [
      [
       0,
       "Écrire une bibliothèque Python"
      ],
      [
-      23.7,
+      22.6,
       "Robot ou Python ?"
      ],
      [
-      61.9,
+      59.6,
       "Deux fonctions, deux mots-clés"
      ],
      [
-      109.1,
+      106.6,
       "Les appeler depuis un test"
      ],
      [
-      135.6,
+      132.8,
       "Les étiquettes de Python"
      ],
      [
-      162.7,
+      158.4,
       "Une bibliothèque de paiement"
      ],
      [
-      213.4,
+      206.7,
       "Le test se lit toujours comme une histoire"
      ],
      [
-      244.9,
+      238.1,
       "La conversion des types"
      ],
      [
-      280.0,
+      272.9,
       "Trois échecs, trois messages utiles"
      ],
      [
-      311.5,
+      303.5,
       "La bibliothèque introuvable"
      ],
      [
-      342.8,
+      334.4,
       "Combien de temps vit l'objet ?"
      ],
      [
-      374.9,
+      366.3,
       "Lire un fichier CSV en trois lignes"
      ],
      [
-      408.3,
+      398.4,
       "Utiliser le navigateur depuis Python"
      ],
      [
-      446.2,
+      434.2,
       "Voir ta bibliothèque avec les yeux de Robot"
      ],
      [
-      471.3,
+      458.4,
       "Tester la bibliothèque elle-même"
      ],
      [
-      508.0,
+      494.0,
       "Masquer un numéro de carte"
      ],
      [
-      525.9,
+      510.6,
       "La correction"
      ],
      [
-      557.0,
+      540.5,
       "Quelle est la vraie cause ?"
      ],
      [
-      597.4,
+      580.4,
       "À retenir"
      ]
     ]
@@ -13273,7 +13273,7 @@
       "À retenir"
      ]
     ],
-    "duree3": 639,
+    "duree3": 623,
     "chapitres3": [
      [
       0,
@@ -13284,75 +13284,75 @@
       "Le contenu du module"
      ],
      [
-      53.6,
+      53.4,
       "IF, choisir un chemin"
      ],
      [
-      95.4,
+      93.9,
       "FOR, répéter sur une liste"
      ],
      [
-      132.3,
+      130.5,
       "Les autres formes de FOR"
      ],
      [
-      167.2,
+      164.7,
       "Sauter un tour, ou s'arrêter"
      ],
      [
-      199.7,
+      196.7,
       "WHILE, attendre une fin de traitement"
      ],
      [
-      232.3,
+      229.2,
       "La même attente, en une ligne"
      ],
      [
-      266.3,
+      262.7,
       "Le chemin dans un bloc TRY"
      ],
      [
-      294.6,
+      289.7,
       "Une erreur tolérée, une erreur attendue"
      ],
      [
-      327.0,
+      321.7,
       "Trois comportements à connaître"
      ],
      [
-      365.8,
+      359.7,
       "Le test menteur"
      ],
      [
-      397.3,
+      390.4,
       "Répare ce test"
      ],
      [
-      414.2,
+      406.5,
       "La correction"
      ],
      [
-      443.9,
+      435.3,
       "Un test à embranchements, ou deux tests ?"
      ],
      [
-      477.5,
+      467.5,
       "Une limite de temps à chaque niveau"
      ],
      [
-      511.1,
+      501.0,
       "Préparer et nettoyer, dans quel ordre ?"
      ],
      [
-      540.4,
+      530.0,
       "La preuve"
      ],
      [
-      565.3,
+      554.0,
       "TRY ou pas TRY ?"
      ],
      [
-      611.8,
+      597.9,
       "À retenir"
      ]
     ]
@@ -13536,7 +13536,7 @@
       "À retenir"
      ]
     ],
-    "duree3": 665,
+    "duree3": 641,
     "chapitres3": [
      [
       0,
@@ -13547,79 +13547,79 @@
       "Les fichiers produits"
      ],
      [
-      60.8,
+      59.5,
       "Un échec volontaire"
      ],
      [
-      99.5,
+      96.5,
       "Le rapport devient rouge"
      ],
      [
-      121.3,
+      117.5,
       "Le journal ouvre l'étape en échec"
      ],
      [
-      154.9,
+      151.0,
       "La capture tranche"
      ],
      [
-      181.4,
+      176.0,
       "Qui a tort ?"
      ],
      [
-      224.1,
+      217.0,
       "Ma méthode en cinq étapes"
      ],
      [
-      258.1,
+      248.0,
       "Aller plus loin : le niveau TRACE"
      ],
      [
-      295.0,
+      284.1,
       "Des aides pendant la recherche"
      ],
      [
-      334.3,
+      320.5,
       "Vérifier sans exécuter"
      ],
      [
-      371.9,
+      356.0,
       "L'ennemi de la confiance"
      ],
      [
-      393.3,
+      377.1,
       "Reconnaître la cause"
      ],
      [
-      431.7,
+      413.8,
       "Relancer les seuls échecs"
      ],
      [
-      465.0,
+      445.9,
       "Une relance honnête"
      ],
      [
-      485.7,
+      466.4,
       "La fusion garde la mémoire"
      ],
      [
-      512.5,
+      493.2,
       "Un listener pour repérer les tests lents"
      ],
      [
-      549.0,
+      529.3,
       "Trois diagnostics rapides"
      ],
      [
-      567.7,
+      547.2,
       "La correction"
      ],
      [
-      598.3,
+      577.3,
       "Le vert après relance"
      ],
      [
-      640.1,
+      616.8,
       "À retenir"
      ]
     ]
@@ -13795,86 +13795,86 @@
       "Le chemin parcouru, et la suite"
      ]
     ],
-    "duree3": 655,
+    "duree3": 640,
     "chapitres3": [
      [
       0,
       "Tags, exécution parallèle et CI"
      ],
      [
-      19.8,
+      19.5,
       "Trier les tests"
      ],
      [
-      48.7,
+      46.9,
       "Poser des tags"
      ],
      [
-      81.2,
+      79.2,
       "Choisir avec la ligne de commande"
      ],
      [
-      116.7,
+      114.7,
       "Ranger les options dans un fichier"
      ],
      [
-      145.7,
+      143.0,
       "Le piège du tag mal écrit"
      ],
      [
-      176.5,
+      171.5,
       "Lire le code de retour"
      ],
      [
-      201.9,
+      196.6,
       "En série ou en parallèle ?"
      ],
      [
-      226.2,
+      220.9,
       "Mesurer le gain"
      ],
      [
-      264.0,
+      257.7,
       "Prêt pour le parallèle ?"
      ],
      [
-      294.4,
+      288.2,
       "Avant de lancer en parallèle"
      ],
      [
-      333.3,
+      327.0,
       "Confier les tests à une machine"
      ],
      [
-      360.0,
+      353.8,
       "Du plus rapide au plus lent"
      ],
      [
-      387.1,
+      379.9,
       "Le fichier GitHub Actions"
      ],
      [
-      440.9,
+      432.5,
       "La même idée avec GitLab CI"
      ],
      [
-      471.8,
+      463.3,
       "Quand lancer quoi ? Un exemple"
      ],
      [
-      508.0,
+      498.3,
       "Répare ce pipeline"
      ],
      [
-      534.5,
+      523.6,
       "La correction"
      ],
      [
-      565.6,
+      554.1,
       "Zéro test, zéro échec"
      ],
      [
-      609.7,
+      596.1,
       "Le chemin parcouru, et la suite"
      ]
     ]
