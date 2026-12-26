@@ -121,8 +121,8 @@ export function PageApp({ slug }: { slug: string }) {
           <ChoixVersion v={v} choisir={setV} moi={moi} />
           <div className="lecteur">
             <video key={fichier} controls playsInline preload="metadata" poster={v > 1 ? `${fichier}.jpg` : img(slug, toutes[1].f)} aria-label={`${a.nom}. ${t(UI.video)}`}>
-              <source src={`${fichier}.mp4`} type="video/mp4" />
-              <track kind="captions" srcLang="fr" label="Français" src={`${fichier}.fr.vtt`} default />
+              <source src={`${fichier}.mp4${v === 3 ? '?r=2' : ''}`} type="video/mp4" />
+              <track kind="captions" srcLang="fr" label="Français" src={`${fichier}.fr.vtt${v === 3 ? '?r=2' : ''}`} default />
             </video>
           </div>
           <p className="note">{t(UI.videoNote)}</p>

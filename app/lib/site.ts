@@ -297,7 +297,7 @@ export const PROFIL = t(
 export interface ModuleCours { n: number; slug: string; titre: string; objectif: string; duree: number; chapitres: [number, string][]; duree2: number; chapitres2: [number, string][]; duree3: number; chapitres3: [number, string][] }
 export interface Cours { cle: string; titre: string; sousTitre: string; niveau: string; prerequis: string[]; acquis: string[]; duree: number; tp: number; pages: number; modules: ModuleCours[] }
 /** projets dont la vidéo existe aussi avec la voix d'Idriss */
-export const PROJETS_MA_VOIX: string[] = ['picktest', 'qa-mensuel'];
+export const PROJETS_MA_VOIX: string[] = ['storytest', 'testshift', 'picktest', 'selectorfix', 'qa-mensuel'];
 export const COURS = coursJson as unknown as Cours[];
 export const COURS_I18N: Record<string, { court: string; accent: string; en: string; ar: string }> = {
   istqb: { court: 'ISTQB', accent: '#FFC247', en: 'ISTQB Foundation certification', ar: 'شهادة ISTQB التأسيسية' },
