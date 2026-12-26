@@ -24,6 +24,8 @@ export function Salle({ cle }: { cle: string }) {
   const temps = (x: typeof m) => [x.duree, x.duree2, x.duree3][dispo(x) - 1];
   const v = dispo(m);
   const fichier = `${base}/${['', 'v3/', 'v4/'][v - 1]}${m.slug}`;
+  /** « Ma voix » : la durée dans l'adresse fait charger la vidéo corrigée, pas celle gardée par le navigateur */
+  const neuf = v === 3 ? `?d=${m.duree3}` : '';
   const total = c.modules.reduce((s, x) => s + temps(x), 0);
   const chapitres = [m.chapitres, m.chapitres2, m.chapitres3][v - 1];
 
@@ -75,8 +77,8 @@ export function Salle({ cle }: { cle: string }) {
               <div className="lecteur">
                 {m.duree > 0 ? (
                 <video key={fichier} ref={video} controls playsInline preload="metadata" poster={`${fichier}.jpg`} onEnded={() => noter(m.n)} aria-label={m.titre}>
-                  <source src={`${fichier}.mp4`} type="video/mp4" />
-                  <track kind="captions" srcLang="fr" label="Français" src={`${fichier}.fr.vtt`} default />
+                  <source src={`${fichier}.mp4${neuf}`} type="video/mp4" />
+                  <track kind="captions" srcLang="fr" label="Français" src={`${fichier}.fr.vtt${neuf}`} default />
                 </video>
                 ) : (
                   <div className="bientot">
