@@ -5286,8 +5286,77 @@
       "À retenir"
      ]
     ],
-    "duree3": 0,
-    "chapitres3": []
+    "duree3": 653,
+    "chapitres3": [
+     [
+      0,
+      "Comprendre Playwright"
+     ],
+     [
+      27.1,
+      "Ton formateur"
+     ],
+     [
+      55.8,
+      "Ce que tu sauras faire à la fin du cours"
+     ],
+     [
+      109.7,
+      "Playwright en une phrase"
+     ],
+     [
+      144.0,
+      "Trois moteurs de navigateur, un seul test"
+     ],
+     [
+      182.3,
+      "Ton test tourne hors du navigateur"
+     ],
+     [
+      225.0,
+      "Trois mots à ne pas confondre"
+     ],
+     [
+      266.3,
+      "Deux utilisateurs, un seul navigateur"
+     ],
+     [
+      302.5,
+      "Notre terrain de jeu : la Boutique TP"
+     ],
+     [
+      343.7,
+      "À quoi ressemble un test"
+     ],
+     [
+      391.9,
+      "Ce que l'outil apporte, et ses limites"
+     ],
+     [
+      445.8,
+      "Où placer les tests de bout en bout"
+     ],
+     [
+      488.6,
+      "Cas d'école : la livraison gratuite"
+     ],
+     [
+      513.6,
+      "Une réponse possible"
+     ],
+     [
+      540.4,
+      "Choisir Playwright, ou pas"
+     ],
+     [
+      569.5,
+      "Navigateur, contexte ou page ?"
+     ],
+     [
+      610.4,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 2,
@@ -5444,8 +5513,81 @@
       "À retenir"
      ]
     ],
-    "duree3": 0,
-    "chapitres3": []
+    "duree3": 663,
+    "chapitres3": [
+     [
+      0,
+      "Installer et lancer un premier test"
+     ],
+     [
+      26.2,
+      "Les pièces à installer"
+     ],
+     [
+      65.0,
+      "Étape 1 : vérifier les prérequis"
+     ],
+     [
+      103.1,
+      "Panne : PowerShell bloque npm"
+     ],
+     [
+      143.6,
+      "Étape 2 : créer le projet et installer"
+     ],
+     [
+      191.2,
+      "Étape 3 : télécharger les navigateurs"
+     ],
+     [
+      228.8,
+      "Les fichiers du projet"
+     ],
+     [
+      267.9,
+      "Étape 4 : une petite configuration"
+     ],
+     [
+      302.2,
+      "Étape 5 : le premier test"
+     ],
+     [
+      358.4,
+      "Le premier test est vert"
+     ],
+     [
+      393.9,
+      "Le même test dans trois navigateurs"
+     ],
+     [
+      418.9,
+      "Panne : le navigateur est absent"
+     ],
+     [
+      452.2,
+      "Panne : le port est déjà pris"
+     ],
+     [
+      487.1,
+      "Que faire quand rien ne marche ?"
+     ],
+     [
+      521.9,
+      "Trois compléments utiles"
+     ],
+     [
+      558.9,
+      "À toi : casser, puis réparer"
+     ],
+     [
+      589.1,
+      "Mise à jour de Playwright"
+     ],
+     [
+      631.5,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 3,
@@ -5610,8 +5752,85 @@
       "À retenir"
      ]
     ],
-    "duree3": 0,
-    "chapitres3": []
+    "duree3": 642,
+    "chapitres3": [
+     [
+      0,
+      "Trouver les éléments : les locators"
+     ],
+     [
+      27.1,
+      "Un locator décrit, il ne contient pas"
+     ],
+     [
+      56.0,
+      "Deux façons de désigner un bouton"
+     ],
+     [
+      82.8,
+      "Le rôle et le nom accessibles"
+     ],
+     [
+      110.6,
+      "Les quatre locators du quotidien"
+     ],
+     [
+      155.8,
+      "Dans quel ordre choisir ?"
+     ],
+     [
+      199.9,
+      "Lire la page comme Playwright"
+     ],
+     [
+      228.4,
+      "Une partie du nom, ou le nom exact"
+     ],
+     [
+      264.4,
+      "Panne réelle : le locator est ambigu"
+     ],
+     [
+      301.0,
+      "La mauvaise et la bonne réparation"
+     ],
+     [
+      342.4,
+      "Filtrer : trouver la bonne carte"
+     ],
+     [
+      377.2,
+      "Un cas plus dur : un tableau"
+     ],
+     [
+      405.2,
+      "Trouver une ligne par son contenu"
+     ],
+     [
+      455.4,
+      "Trois pièges à connaître"
+     ],
+     [
+      499.0,
+      "Les outils pour découvrir un locator"
+     ],
+     [
+      530.4,
+      "À toi : choisis le locator"
+     ],
+     [
+      550.9,
+      "Correction"
+     ],
+     [
+      574.7,
+      "Trois cartes, trois boutons identiques"
+     ],
+     [
+      612.6,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 4,
@@ -5784,8 +6003,89 @@
       "À retenir"
      ]
     ],
-    "duree3": 0,
-    "chapitres3": []
+    "duree3": 639,
+    "chapitres3": [
+     [
+      0,
+      "Agir et vérifier"
+     ],
+     [
+      23.6,
+      "Ce que Playwright vérifie avant un clic"
+     ],
+     [
+      67.8,
+      "Les actions courantes"
+     ],
+     [
+      100.4,
+      "Panne réelle : cliquer sur un bouton grisé"
+     ],
+     [
+      133.1,
+      "Vérifier l'impossible, sans cliquer"
+     ],
+     [
+      160.1,
+      "L'assertion qui réessaie"
+     ],
+     [
+      188.9,
+      "Le détail qui change tout"
+     ],
+     [
+      224.1,
+      "Les assertions les plus utiles"
+     ],
+     [
+      255.8,
+      "Un test complet : la connexion refusée"
+     ],
+     [
+      285.0,
+      "Le résultat attendu, à l'écran"
+     ],
+     [
+      307.5,
+      "Un test par ligne de données"
+     ],
+     [
+      339.3,
+      "Deux faux tests à reconnaître"
+     ],
+     [
+      386.1,
+      "Vérifier plusieurs points d'un coup"
+     ],
+     [
+      433.7,
+      "Les délais par défaut"
+     ],
+     [
+      459.1,
+      "Attendre un événement précis"
+     ],
+     [
+      495.1,
+      "Quelle attente choisir ?"
+     ],
+     [
+      526.9,
+      "À toi : supprimer la pause fixe"
+     ],
+     [
+      551.8,
+      "Correction"
+     ],
+     [
+      575.2,
+      "Le bon await"
+     ],
+     [
+      609.1,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 5,
@@ -5958,8 +6258,89 @@
       "À retenir"
      ]
     ],
-    "duree3": 0,
-    "chapitres3": []
+    "duree3": 638,
+    "chapitres3": [
+     [
+      0,
+      "Fixtures et Page Object"
+     ],
+     [
+      24.5,
+      "Le problème : tout se répète"
+     ],
+     [
+      62.0,
+      "Le Page Object"
+     ],
+     [
+      88.8,
+      "Une page de connexion : les éléments"
+     ],
+     [
+      119.5,
+      "Une page de connexion : les actions"
+     ],
+     [
+      154.9,
+      "La fixture"
+     ],
+     [
+      181.8,
+      "Créer ses propres fixtures"
+     ],
+     [
+      220.4,
+      "Le test devient une histoire"
+     ],
+     [
+      262.0,
+      "Nommer les étapes d'un long parcours"
+     ],
+     [
+      295.9,
+      "Qui utilise quoi"
+     ],
+     [
+      314.8,
+      "Une fixture qui prépare une donnée"
+     ],
+     [
+      360.4,
+      "La vie d'une fixture"
+     ],
+     [
+      395.9,
+      "Quelle préparation choisir ?"
+     ],
+     [
+      432.3,
+      "La preuve que le nettoyage fonctionne"
+     ],
+     [
+      456.5,
+      "Garder des objets de page sains"
+     ],
+     [
+      487.1,
+      "Un piège récent avec les classes"
+     ],
+     [
+      524.9,
+      "À toi : relire cette classe"
+     ],
+     [
+      548.7,
+      "Correction"
+     ],
+     [
+      579.2,
+      "Où mettre la vérification ?"
+     ],
+     [
+      611.7,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 6,
@@ -6140,8 +6521,93 @@
       "À retenir"
      ]
     ],
-    "duree3": 0,
-    "chapitres3": []
+    "duree3": 652,
+    "chapitres3": [
+     [
+      0,
+      "Configuration et projets"
+     ],
+     [
+      26.9,
+      "Ce que décide la configuration"
+     ],
+     [
+      49.5,
+      "Première partie : le comportement général"
+     ],
+     [
+      91.5,
+      "La variable CI"
+     ],
+     [
+      123.5,
+      "Deuxième partie : les réglages du navigateur"
+     ],
+     [
+      159.7,
+      "Troisième partie : les projets"
+     ],
+     [
+      196.8,
+      "Un test, plusieurs exécutions"
+     ],
+     [
+      219.6,
+      "Le rapport des 108 exécutions"
+     ],
+     [
+      251.5,
+      "Poser une étiquette"
+     ],
+     [
+      279.1,
+      "Lancer seulement ce qu'il faut"
+     ],
+     [
+      303.2,
+      "Les commandes à connaître"
+     ],
+     [
+      342.2,
+      "Des projets qui dépendent d'un autre"
+     ],
+     [
+      374.0,
+      "Déclarer cette dépendance"
+     ],
+     [
+      405.9,
+      "La suite complète du cours"
+     ],
+     [
+      434.2,
+      "Changer d'environnement sans changer les tests"
+     ],
+     [
+      467.4,
+      "Changer un réglage pour un seul groupe"
+     ],
+     [
+      504.1,
+      "Quand la configuration est en cause"
+     ],
+     [
+      534.4,
+      "À toi : prévoir avant de lancer"
+     ],
+     [
+      558.2,
+      "Correction"
+     ],
+     [
+      581.9,
+      "Le vert suspect"
+     ],
+     [
+      622.9,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 7,
@@ -6322,8 +6788,93 @@
       "À retenir"
      ]
     ],
-    "duree3": 0,
-    "chapitres3": []
+    "duree3": 651,
+    "chapitres3": [
+     [
+      0,
+      "Connexion et rôles"
+     ],
+     [
+      28.1,
+      "Deux façons de commencer un test"
+     ],
+     [
+      58.5,
+      "storageState : la session dans un fichier"
+     ],
+     [
+      85.8,
+      "Une connexion, puis tous les tests"
+     ],
+     [
+      116.6,
+      "L'espace client de la boutique"
+     ],
+     [
+      135.1,
+      "Écrire le fichier de connexion"
+     ],
+     [
+      175.4,
+      "Ce fichier est un secret"
+     ],
+     [
+      215.7,
+      "Quinze tests, deux connexions"
+     ],
+     [
+      243.7,
+      "Tester un droit : autorisé et interdit"
+     ],
+     [
+      275.1,
+      "Ce que voit le client refusé"
+     ],
+     [
+      299.8,
+      "Le visiteur, sans aucune session"
+     ],
+     [
+      334.9,
+      "La matrice des droits"
+     ],
+     [
+      368.2,
+      "Deux rôles dans le même test"
+     ],
+     [
+      398.8,
+      "Lire la commande d'un autre"
+     ],
+     [
+      436.3,
+      "Trois cas particuliers"
+     ],
+     [
+      472.9,
+      "Panne réelle : la connexion échoue"
+     ],
+     [
+      503.8,
+      "Un compte partagé, ou un compte par worker ?"
+     ],
+     [
+      532.6,
+      "À toi : un nouveau rôle"
+     ],
+     [
+      555.4,
+      "Correction"
+     ],
+     [
+      589.3,
+      "Le fichier de session"
+     ],
+     [
+      623.8,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 8,
@@ -6488,8 +7039,85 @@
       "À retenir"
      ]
     ],
-    "duree3": 0,
-    "chapitres3": []
+    "duree3": 648,
+    "chapitres3": [
+     [
+      0,
+      "API et réseau"
+     ],
+     [
+      28.5,
+      "Deux gestes à ne pas confondre"
+     ],
+     [
+      58.0,
+      "Les codes de réponse à connaître"
+     ],
+     [
+      98.4,
+      "Un premier test d'API"
+     ],
+     [
+      145.3,
+      "Qui est connecté dans un test d'API ?"
+     ],
+     [
+      174.9,
+      "Le cycle complet : créer, relire, supprimer"
+     ],
+     [
+      212.6,
+      "Les valeurs limites, une ligne par cas"
+     ],
+     [
+      254.8,
+      "Intercepter : le test répond à la place"
+     ],
+     [
+      289.7,
+      "Simuler une panne du serveur"
+     ],
+     [
+      320.5,
+      "Panne réelle : la règle posée trop tard"
+     ],
+     [
+      348.3,
+      "Ce que peut faire une route"
+     ],
+     [
+      381.7,
+      "Modifier une vraie réponse"
+     ],
+     [
+      412.4,
+      "Tester « Chargement… » sans pause"
+     ],
+     [
+      450.4,
+      "Le danger de tout simuler"
+     ],
+     [
+      483.7,
+      "Réel ou simulé ?"
+     ],
+     [
+      514.7,
+      "À toi : trois états d'un écran"
+     ],
+     [
+      536.0,
+      "Correction"
+     ],
+     [
+      573.9,
+      "Un vert trompeur"
+     ],
+     [
+      618.1,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 9,
@@ -6662,8 +7290,89 @@
       "À retenir"
      ]
     ],
-    "duree3": 0,
-    "chapitres3": []
+    "duree3": 659,
+    "chapitres3": [
+     [
+      0,
+      "Visuel et accessibilité"
+     ],
+     [
+      28.2,
+      "Chaque contrôle voit autre chose"
+     ],
+     [
+      60.4,
+      "Le principe du test visuel"
+     ],
+     [
+      89.7,
+      "Un premier test visuel"
+     ],
+     [
+      127.8,
+      "La première fois, c'est rouge"
+     ],
+     [
+      164.0,
+      "Quand l'apparence change"
+     ],
+     [
+      193.2,
+      "Le message dans le terminal"
+     ],
+     [
+      224.6,
+      "Accepter un changement voulu"
+     ],
+     [
+      261.9,
+      "Rendre une capture stable"
+     ],
+     [
+      310.3,
+      "L'accessibilité"
+     ],
+     [
+      339.8,
+      "L'instantané ARIA : la structure"
+     ],
+     [
+      376.0,
+      "Quand la structure ne correspond pas"
+     ],
+     [
+      403.6,
+      "Un parcours sans souris"
+     ],
+     [
+      443.5,
+      "axe : chercher les défauts connus"
+     ],
+     [
+      482.5,
+      "Automatique et humain"
+     ],
+     [
+      505.5,
+      "Quel contrôle pour quel risque ?"
+     ],
+     [
+      533.4,
+      "Cas d'école : 140 défauts d'un coup"
+     ],
+     [
+      557.0,
+      "Correction"
+     ],
+     [
+      591.3,
+      "La capture échoue seulement dans la CI"
+     ],
+     [
+      633.2,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 10,
@@ -6852,8 +7561,97 @@
       "À retenir"
      ]
     ],
-    "duree3": 0,
-    "chapitres3": []
+    "duree3": 674,
+    "chapitres3": [
+     [
+      0,
+      "Parallélisme et relances"
+     ],
+     [
+      27.7,
+      "Le worker"
+     ],
+     [
+      54.4,
+      "Trois workers se partagent les tests"
+     ],
+     [
+      80.7,
+      "Le gain, en vrai"
+     ],
+     [
+      107.2,
+      "Trois réglages du parallélisme"
+     ],
+     [
+      146.1,
+      "Trois tests qui se gênent"
+     ],
+     [
+      173.2,
+      "Vert tout seul, rouge ensemble"
+     ],
+     [
+      206.5,
+      "Deux façons de réparer"
+     ],
+     [
+      243.4,
+      "Donner un compte à chaque worker"
+     ],
+     [
+      278.5,
+      "Vérifier l'indépendance des tests"
+     ],
+     [
+      310.3,
+      "Le test instable"
+     ],
+     [
+      333.2,
+      "Mesurer l'instabilité"
+     ],
+     [
+      368.7,
+      "Les relances cachent le problème"
+     ],
+     [
+      399.8,
+      "La vie d'un test avec relance"
+     ],
+     [
+      434.7,
+      "La vraie correction"
+     ],
+     [
+      460.5,
+      "Si tu ne peux pas réparer tout de suite"
+     ],
+     [
+      492.5,
+      "Causes fréquentes et corrections"
+     ],
+     [
+      529.3,
+      "Répartir sur plusieurs machines"
+     ],
+     [
+      562.3,
+      "À toi : combien de machines ?"
+     ],
+     [
+      585.0,
+      "Correction"
+     ],
+     [
+      612.0,
+      "Un vert à surveiller"
+     ],
+     [
+      648.2,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 11,
@@ -7018,8 +7816,85 @@
       "À retenir"
      ]
     ],
-    "duree3": 0,
-    "chapitres3": []
+    "duree3": 623,
+    "chapitres3": [
+     [
+      0,
+      "Déboguer avec la trace"
+     ],
+     [
+      27.7,
+      "La méthode en cinq étapes"
+     ],
+     [
+      56.3,
+      "Un vrai échec, ligne par ligne"
+     ],
+     [
+      96.3,
+      "Qui a tort ? Revenir à la règle"
+     ],
+     [
+      133.1,
+      "Traduire les messages courants"
+     ],
+     [
+      167.7,
+      "Deuxième cas : l'élément introuvable"
+     ],
+     [
+      199.8,
+      "La trace"
+     ],
+     [
+      230.2,
+      "Quand enregistrer une trace ?"
+     ],
+     [
+      260.9,
+      "La visionneuse de traces"
+     ],
+     [
+      305.9,
+      "Lire une trace dans le bon ordre"
+     ],
+     [
+      345.2,
+      "Ce que chaque onglet t'apprend"
+     ],
+     [
+      366.9,
+      "Le rapport HTML d'un échec"
+     ],
+     [
+      395.4,
+      "Le mode interactif, pendant l'écriture"
+     ],
+     [
+      433.0,
+      "Le bon outil au bon moment"
+     ],
+     [
+      464.7,
+      "Attention aux données dans une trace"
+     ],
+     [
+      497.7,
+      "À toi : mène l'enquête"
+     ],
+     [
+      524.0,
+      "Correction"
+     ],
+     [
+      556.1,
+      "Received: \"0 produit\""
+     ],
+     [
+      593.4,
+      "À retenir"
+     ]
+    ]
    },
    {
     "n": 12,
@@ -7176,8 +8051,81 @@
       "Ce que tu sais faire maintenant"
      ]
     ],
-    "duree3": 0,
-    "chapitres3": []
+    "duree3": 652,
+    "chapitres3": [
+     [
+      0,
+      "Intégration continue"
+     ],
+     [
+      33.7,
+      "L'intégration continue"
+     ],
+     [
+      62.5,
+      "Le chemin d'un changement"
+     ],
+     [
+      98.8,
+      "S'entraîner comme le serveur"
+     ],
+     [
+      140.2,
+      "GitHub Actions : le déclencheur"
+     ],
+     [
+      181.9,
+      "GitHub Actions : les étapes"
+     ],
+     [
+      220.3,
+      "Trois machines, un seul rapport"
+     ],
+     [
+      242.1,
+      "Partager puis réunir, en local"
+     ],
+     [
+      276.4,
+      "La même idée avec GitLab"
+     ],
+     [
+      316.7,
+      "Et avec Jenkins ?"
+     ],
+     [
+      360.7,
+      "Les secrets"
+     ],
+     [
+      398.2,
+      "Que lancer, et quand ?"
+     ],
+     [
+      433.3,
+      "Un rapport pour chaque lecteur"
+     ],
+     [
+      464.2,
+      "Rouge dans la CI, vert chez toi"
+     ],
+     [
+      502.0,
+      "Étude de cas : une suite que l'on n'écoute plus"
+     ],
+     [
+      533.5,
+      "Une réponse possible"
+     ],
+     [
+      570.4,
+      "Le rapport introuvable"
+     ],
+     [
+      612.9,
+      "Ce que tu sais faire maintenant"
+     ]
+    ]
    }
   ]
  },
